@@ -1,0 +1,499 @@
+bs_year,kind,source,url,status,readable,note
+1975,handwritten,EAP1485: विसं १९७५ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-8,local,unchecked,
+1975,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1975&month=Baishakh,online,yes,same data as nepali-calendar.com
+1975,online,nepali-calendar.com,https://nepali-calendar.com/1975/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1975,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1976,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1976&month=Baishakh,online,yes,same data as nepali-calendar.com
+1976,online,nepali-calendar.com,https://nepali-calendar.com/1976/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1976,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1977,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1977&month=Baishakh,online,yes,same data as nepali-calendar.com
+1977,online,nepali-calendar.com,https://nepali-calendar.com/1977/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1977,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1978,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1978&month=Baishakh,online,yes,same data as nepali-calendar.com
+1978,online,nepali-calendar.com,https://nepali-calendar.com/1978/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1978,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1979,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1979&month=Baishakh,online,yes,same data as nepali-calendar.com
+1979,online,nepali-calendar.com,https://nepali-calendar.com/1979/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1979,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1980,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1980&month=Baishakh,online,yes,same data as nepali-calendar.com
+1980,online,nepali-calendar.com,https://nepali-calendar.com/1980/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1980,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1981,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1981&month=Baishakh,online,yes,same data as nepali-calendar.com
+1981,online,nepali-calendar.com,https://nepali-calendar.com/1981/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1981,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1982,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1982&month=Baishakh,online,yes,same data as nepali-calendar.com
+1982,online,nepali-calendar.com,https://nepali-calendar.com/1982/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1982,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1983,handwritten,EAP1485: विसं १९८३ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-12,local,unchecked,
+1983,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1983&month=Baishakh,online,yes,same data as nepali-calendar.com
+1983,online,nepali-calendar.com,https://nepali-calendar.com/1983/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1983,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1984,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1984&month=Baishakh,online,yes,same data as nepali-calendar.com
+1984,online,nepali-calendar.com,https://nepali-calendar.com/1984/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1984,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1985,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1985&month=Baishakh,online,yes,same data as nepali-calendar.com
+1985,online,nepali-calendar.com,https://nepali-calendar.com/1985/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1985,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1986,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-3-127,local,yes,sankrantis read; दिनमान fits Kathmandu
+1986,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1986&month=Baishakh,online,yes,same data as nepali-calendar.com
+1986,online,nepali-calendar.com,https://nepali-calendar.com/1986/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1986,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1987,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-6-123,local,yes,sankrantis read; दिनमान fits Kathmandu
+1987,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1987&month=Baishakh,online,yes,same data as nepali-calendar.com
+1987,online,nepali-calendar.com,https://nepali-calendar.com/1987/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1987,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1988,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1988&month=Baishakh,online,yes,same data as nepali-calendar.com
+1988,online,nepali-calendar.com,https://nepali-calendar.com/1988/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1988,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1989,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1989&month=Baishakh,online,yes,same data as nepali-calendar.com
+1989,online,nepali-calendar.com,https://nepali-calendar.com/1989/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1989,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1990,handwritten,EAP1485: विसं १९९० को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-9,local,unchecked,
+1990,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1990&month=Baishakh,online,yes,same data as nepali-calendar.com
+1990,online,nepali-calendar.com,https://nepali-calendar.com/1990/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1990,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1991,handwritten,EAP1485: पात्रो (cover: श्रीशाके १८५६ श्रीसम्वत् १९९१),https://eap.bl.uk/archive-file/EAP1485-1-1-95,local,unchecked,
+1991,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1991&month=Baishakh,online,yes,same data as nepali-calendar.com
+1991,online,nepali-calendar.com,https://nepali-calendar.com/1991/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1991,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1992,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1992&month=Baishakh,online,yes,same data as nepali-calendar.com
+1992,online,nepali-calendar.com,https://nepali-calendar.com/1992/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1992,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1993,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1993&month=Baishakh,online,yes,same data as nepali-calendar.com
+1993,online,nepali-calendar.com,https://nepali-calendar.com/1993/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1993,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1994,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1994&month=Baishakh,online,yes,same data as nepali-calendar.com
+1994,online,nepali-calendar.com,https://nepali-calendar.com/1994/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1994,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1995,printed,EAP1485: पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-77,local,unchecked,"computed for far-western Nepal (~81° E), not Kathmandu"
+1995,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1995&month=Baishakh,online,yes,same data as nepali-calendar.com
+1995,online,nepali-calendar.com,https://nepali-calendar.com/1995/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1995,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1996,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1996&month=Baishakh,online,yes,same data as nepali-calendar.com
+1996,online,nepali-calendar.com,https://nepali-calendar.com/1996/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1996,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1997,printed,archive.org: Bikram Samvat 1997,https://archive.org/details/BikramSamvat1997,online,unchecked,
+1997,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1997&month=Baishakh,online,yes,same data as nepali-calendar.com
+1997,online,nepali-calendar.com,https://nepali-calendar.com/1997/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1997,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1998,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1998&month=Baishakh,online,yes,same data as nepali-calendar.com
+1998,online,nepali-calendar.com,https://nepali-calendar.com/1998/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1998,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1999,handwritten,EAP1485: विसं १९९९ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-13,local,unchecked,
+1999,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1999&month=Baishakh,online,yes,same data as nepali-calendar.com
+1999,online,nepali-calendar.com,https://nepali-calendar.com/1999/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+1999,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2000,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2000&month=Baishakh,online,yes,same data as nepali-calendar.com
+2000,online,nepali-calendar.com,https://nepali-calendar.com/2000/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2000,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2000,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2001,handwritten,EAP1485: विसं २००१ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-9,local,unchecked,
+2001,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2001&month=Baishakh,online,yes,same data as nepali-calendar.com
+2001,online,nepali-calendar.com,https://nepali-calendar.com/2001/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2001,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2001,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2002,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2002&month=Baishakh,online,yes,same data as nepali-calendar.com
+2002,online,nepali-calendar.com,https://nepali-calendar.com/2002/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2002,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2002,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2003,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2003&month=Baishakh,online,yes,same data as nepali-calendar.com
+2003,online,nepali-calendar.com,https://nepali-calendar.com/2003/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2003,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2003,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2004,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2004&month=Baishakh,online,yes,same data as nepali-calendar.com
+2004,online,nepali-calendar.com,https://nepali-calendar.com/2004/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2004,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2004,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2005,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2005&month=Baishakh,online,yes,same data as nepali-calendar.com
+2005,online,nepali-calendar.com,https://nepali-calendar.com/2005/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2005,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2005,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2006,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2006&month=Baishakh,online,yes,same data as nepali-calendar.com
+2006,online,nepali-calendar.com,https://nepali-calendar.com/2006/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2006,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2006,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2007,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2007&month=Baishakh,online,yes,same data as nepali-calendar.com
+2007,online,nepali-calendar.com,https://nepali-calendar.com/2007/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2007,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2007,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2008,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2008&month=Baishakh,online,yes,same data as nepali-calendar.com
+2008,online,nepali-calendar.com,https://nepali-calendar.com/2008/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2008,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2008,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2009,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2009&month=Baishakh,online,yes,same data as nepali-calendar.com
+2009,online,nepali-calendar.com,https://nepali-calendar.com/2009/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2009,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2009,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2010,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2010&month=Baishakh,online,yes,same data as nepali-calendar.com
+2010,online,nepali-calendar.com,https://nepali-calendar.com/2010/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2010,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2010,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2011,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2011&month=Baishakh,online,yes,same data as nepali-calendar.com
+2011,online,nepali-calendar.com,https://nepali-calendar.com/2011/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2011,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2011,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2012,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2012&month=Baishakh,online,yes,same data as nepali-calendar.com
+2012,online,nepali-calendar.com,https://nepali-calendar.com/2012/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2012,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2012,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2013,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2013&month=Baishakh,online,yes,same data as nepali-calendar.com
+2013,online,nepali-calendar.com,https://nepali-calendar.com/2013/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2013,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2013,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2014,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2014&month=Baishakh,online,yes,same data as nepali-calendar.com
+2014,online,nepali-calendar.com,https://nepali-calendar.com/2014/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2014,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2014,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2015,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2015&month=Baishakh,online,yes,same data as nepali-calendar.com
+2015,online,nepali-calendar.com,https://nepali-calendar.com/2015/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2015,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2015,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2016,printed,EAP1485: विसं २०१६ को छाया पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-45,local,yes,sankrantis read; दिनमान fits Kathmandu
+2016,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2016.pdf,local,coarse,
+2016,printed,archive.org: Himal panchanga 2016,https://archive.org/details/2016_20260123,online,unchecked,
+2016,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2016&month=Baishakh,online,yes,same data as nepali-calendar.com
+2016,online,nepali-calendar.com,https://nepali-calendar.com/2016/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2016,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2016,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2017,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2017&month=Baishakh,online,yes,same data as nepali-calendar.com
+2017,online,nepali-calendar.com,https://nepali-calendar.com/2017/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2017,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2017,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2018,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2018&month=Baishakh,online,yes,same data as nepali-calendar.com
+2018,online,nepali-calendar.com,https://nepali-calendar.com/2018/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2018,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2018,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2019,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2019&month=Baishakh,online,yes,same data as nepali-calendar.com
+2019,online,nepali-calendar.com,https://nepali-calendar.com/2019/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2019,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2019,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2020,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2020.pdf,local,coarse,
+2020,printed,archive.org: nepali 2020,https://archive.org/details/2020_20260123,online,unchecked,
+2020,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2020&month=Baishakh,online,yes,same data as nepali-calendar.com
+2020,online,nepali-calendar.com,https://nepali-calendar.com/2020/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2020,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2020,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2021,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2021&month=Baishakh,online,yes,same data as nepali-calendar.com
+2021,online,nepali-calendar.com,https://nepali-calendar.com/2021/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2021,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2021,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2022,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2022.pdf,local,coarse,
+2022,printed,archive.org: जेबी पात्रो 2022,https://archive.org/details/patra2022,online,unchecked,
+2022,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2022&month=Baishakh,online,yes,same data as nepali-calendar.com
+2022,online,nepali-calendar.com,https://nepali-calendar.com/2022/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2022,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2022,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2023,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2023&month=Baishakh,online,yes,same data as nepali-calendar.com
+2023,online,nepali-calendar.com,https://nepali-calendar.com/2023/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2023,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2023,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2024,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2024&month=Baishakh,online,yes,same data as nepali-calendar.com
+2024,online,nepali-calendar.com,https://nepali-calendar.com/2024/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2024,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2024,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2025,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2025.pdf,local,coarse,
+2025,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2025&month=Baishakh,online,yes,same data as nepali-calendar.com
+2025,online,nepali-calendar.com,https://nepali-calendar.com/2025/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2025,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2025,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2026,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2026&month=Baishakh,online,yes,same data as nepali-calendar.com
+2026,online,nepali-calendar.com,https://nepali-calendar.com/2026/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2026,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2026,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2027,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2027&month=Baishakh,online,yes,same data as nepali-calendar.com
+2027,online,nepali-calendar.com,https://nepali-calendar.com/2027/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2027,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2027,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2028,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2028.pdf,local,coarse,
+2028,printed,archive.org: Nepali Patro 2028 Panchanga,https://archive.org/details/nepali-patro-2028,online,unchecked,
+2028,printed,archive.org: जेबी पात्रो 2028,https://archive.org/details/JebiPatro2028,online,unchecked,
+2028,printed,archive.org: जेबी पात्रो 2028 (second copy),https://archive.org/details/JebiPatroBS2028,online,unchecked,
+2028,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2028&month=Baishakh,online,yes,same data as nepali-calendar.com
+2028,online,nepali-calendar.com,https://nepali-calendar.com/2028/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2028,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2028,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2029,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2029.pdf,local,coarse,
+2029,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2029&month=Baishakh,online,yes,same data as nepali-calendar.com
+2029,online,nepali-calendar.com,https://nepali-calendar.com/2029/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2029,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2029,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2030,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2030&month=Baishakh,online,yes,same data as nepali-calendar.com
+2030,online,nepali-calendar.com,https://nepali-calendar.com/2030/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2030,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2030,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2031,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2031.pdf,local,yes,sankrantis read
+2031,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2031&month=Baishakh,online,yes,same data as nepali-calendar.com
+2031,online,nepali-calendar.com,https://nepali-calendar.com/2031/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2031,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2031,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2032,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2032.pdf,local,yes,sankrantis read
+2032,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2032&month=Baishakh,online,yes,same data as nepali-calendar.com
+2032,online,nepali-calendar.com,https://nepali-calendar.com/2032/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2032,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2032,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2033,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2033.pdf,local,yes,sankrantis read
+2033,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2033&month=Baishakh,online,yes,same data as nepali-calendar.com
+2033,online,nepali-calendar.com,https://nepali-calendar.com/2033/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2033,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2033,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2034,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2034&month=Baishakh,online,yes,same data as nepali-calendar.com
+2034,online,nepali-calendar.com,https://nepali-calendar.com/2034/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2034,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2034,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2035,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2035.pdf,local,yes,sankrantis read
+2035,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2035&month=Baishakh,online,yes,same data as nepali-calendar.com
+2035,online,nepali-calendar.com,https://nepali-calendar.com/2035/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2035,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2035,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2036,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2036.pdf,online,unchecked,
+2036,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2036&month=Baishakh,online,yes,same data as nepali-calendar.com
+2036,online,nepali-calendar.com,https://nepali-calendar.com/2036/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2036,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2036,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2037,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2037.pdf,online,unchecked,
+2037,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2037&month=Baishakh,online,yes,same data as nepali-calendar.com
+2037,online,nepali-calendar.com,https://nepali-calendar.com/2037/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2037,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2037,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2038,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2038.pdf,local,yes,sankrantis read
+2038,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2038&month=Baishakh,online,yes,same data as nepali-calendar.com
+2038,online,nepali-calendar.com,https://nepali-calendar.com/2038/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2038,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2038,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2039,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2039.pdf,local,yes,sankrantis read
+2039,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2039&month=Baishakh,online,yes,same data as nepali-calendar.com
+2039,online,nepali-calendar.com,https://nepali-calendar.com/2039/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2039,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2039,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2040,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2040.pdf,local,yes,sankrantis read
+2040,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2040&month=Baishakh,online,yes,same data as nepali-calendar.com
+2040,online,nepali-calendar.com,https://nepali-calendar.com/2040/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2040,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2040,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2041,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2041.pdf,local,yes,sankrantis read
+2041,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2041&month=Baishakh,online,yes,same data as nepali-calendar.com
+2041,online,nepali-calendar.com,https://nepali-calendar.com/2041/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2041,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2041,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2042,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2042.pdf,local,yes,sankrantis read
+2042,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2042&month=Baishakh,online,yes,same data as nepali-calendar.com
+2042,online,nepali-calendar.com,https://nepali-calendar.com/2042/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2042,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2042,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2043,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2043.pdf,online,yes,sankrantis read
+2043,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2043&month=Baishakh,online,yes,same data as nepali-calendar.com
+2043,online,nepali-calendar.com,https://nepali-calendar.com/2043/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2043,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2043,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2044,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2044.pdf,local,yes,sankrantis read
+2044,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2044&month=Baishakh,online,yes,same data as nepali-calendar.com
+2044,online,nepali-calendar.com,https://nepali-calendar.com/2044/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2044,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2044,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2045,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2045.pdf,local,yes,sankrantis read
+2045,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2045&month=Baishakh,online,yes,same data as nepali-calendar.com
+2045,online,nepali-calendar.com,https://nepali-calendar.com/2045/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2045,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2045,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2046,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2046.pdf,local,yes,sankrantis read
+2046,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2046&month=Baishakh,online,yes,same data as nepali-calendar.com
+2046,online,nepali-calendar.com,https://nepali-calendar.com/2046/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2046,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2046,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2047,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2047.pdf,online,unchecked,
+2047,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2047&month=Baishakh,online,yes,same data as nepali-calendar.com
+2047,online,nepali-calendar.com,https://nepali-calendar.com/2047/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2047,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2047,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2048,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2048.pdf,online,unchecked,
+2048,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2048&month=Baishakh,online,yes,same data as nepali-calendar.com
+2048,online,nepali-calendar.com,https://nepali-calendar.com/2048/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2048,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2048,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2049,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2049.pdf,online,unchecked,
+2049,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2049&month=Baishakh,online,yes,same data as nepali-calendar.com
+2049,online,nepali-calendar.com,https://nepali-calendar.com/2049/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2049,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2049,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2050,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2050.pdf,online,unchecked,
+2050,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2050&month=Baishakh,online,yes,same data as nepali-calendar.com
+2050,online,nepali-calendar.com,https://nepali-calendar.com/2050/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2050,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2050,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2051,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2051.pdf,local,yes,sankrantis read
+2051,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2051&month=Baishakh,online,yes,same data as nepali-calendar.com
+2051,online,nepali-calendar.com,https://nepali-calendar.com/2051/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2051,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2051,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2052,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2052.pdf,online,unchecked,
+2052,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2052&month=Baishakh,online,yes,same data as nepali-calendar.com
+2052,online,nepali-calendar.com,https://nepali-calendar.com/2052/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2052,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2052,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2053,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2053.pdf,online,unchecked,
+2053,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2053&month=Baishakh,online,yes,same data as nepali-calendar.com
+2053,online,nepali-calendar.com,https://nepali-calendar.com/2053/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2053,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2053,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2054,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2054.pdf,online,unchecked,
+2054,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2054&month=Baishakh,online,yes,same data as nepali-calendar.com
+2054,online,nepali-calendar.com,https://nepali-calendar.com/2054/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2054,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2054,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2055,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2055.pdf,online,unchecked,
+2055,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2055&month=Baishakh,online,yes,same data as nepali-calendar.com
+2055,online,nepali-calendar.com,https://nepali-calendar.com/2055/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2055,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2055,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2056,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2056.pdf,online,unchecked,
+2056,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2056&month=Baishakh,online,yes,same data as nepali-calendar.com
+2056,online,nepali-calendar.com,https://nepali-calendar.com/2056/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2056,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2056,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2057,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2057.pdf,online,unchecked,
+2057,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2057&month=Baishakh,online,yes,same data as nepali-calendar.com
+2057,online,nepali-calendar.com,https://nepali-calendar.com/2057/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2057,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2057,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2058,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2058.pdf,local,yes,sankrantis read
+2058,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2058&month=Baishakh,online,yes,same data as nepali-calendar.com
+2058,online,nepali-calendar.com,https://nepali-calendar.com/2058/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2058,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2058,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2059,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2059.pdf,local,yes,sankrantis read
+2059,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2059&month=Baishakh,online,yes,same data as nepali-calendar.com
+2059,online,nepali-calendar.com,https://nepali-calendar.com/2059/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2059,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2059,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2060,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2060.pdf,local,yes,sankrantis read
+2060,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2060&month=Baishakh,online,yes,same data as nepali-calendar.com
+2060,online,nepali-calendar.com,https://nepali-calendar.com/2060/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2060,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2060,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2061,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2061.pdf,local,yes,sankrantis read
+2061,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2061&month=Baishakh,online,yes,same data as nepali-calendar.com
+2061,online,nepali-calendar.com,https://nepali-calendar.com/2061/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2061,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2061,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2062,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2062.pdf,local,yes,sankrantis read
+2062,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2062&month=Baishakh,online,yes,same data as nepali-calendar.com
+2062,online,nepali-calendar.com,https://nepali-calendar.com/2062/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2062,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2062,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2063,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2063.pdf,local,yes,sankrantis read
+2063,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2063&month=Baishakh,online,yes,same data as nepali-calendar.com
+2063,online,nepali-calendar.com,https://nepali-calendar.com/2063/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2063,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2063,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2064,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2064.pdf,local,yes,
+2064,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2064&month=Baishakh,online,yes,same data as nepali-calendar.com
+2064,online,nepali-calendar.com,https://nepali-calendar.com/2064/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2064,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2064,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2065,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2065.pdf,local,yes,sankrantis read
+2065,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2065&month=Baishakh,online,yes,same data as nepali-calendar.com
+2065,online,nepali-calendar.com,https://nepali-calendar.com/2065/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2065,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2065,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2066,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2066.pdf,local,yes,sankrantis read
+2066,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2066&month=Baishakh,online,yes,same data as nepali-calendar.com
+2066,online,nepali-calendar.com,https://nepali-calendar.com/2066/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2066,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2066,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2067,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2067.pdf,local,yes,sankrantis read
+2067,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2067&month=Baishakh,online,yes,same data as nepali-calendar.com
+2067,online,nepali-calendar.com,https://nepali-calendar.com/2067/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2067,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2067,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2068,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2068.pdf,local,yes,sankrantis read
+2068,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2068&month=Baishakh,online,yes,same data as nepali-calendar.com
+2068,online,nepali-calendar.com,https://nepali-calendar.com/2068/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2068,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2068,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2069,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2069.pdf,local,yes,sankrantis read
+2069,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2069&month=Baishakh,online,yes,same data as nepali-calendar.com
+2069,online,nepali-calendar.com,https://nepali-calendar.com/2069/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2069,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2069,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2070,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2070&month=Baishakh,online,yes,same data as nepali-calendar.com
+2070,online,nepali-calendar.com,https://nepali-calendar.com/2070/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2070,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2070,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2071,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2071.pdf,local,yes,sankrantis read
+2071,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2071&month=Baishakh,online,yes,same data as nepali-calendar.com
+2071,online,nepali-calendar.com,https://nepali-calendar.com/2071/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2071,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2071,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2072,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2072.pdf,local,yes,sankrantis read
+2072,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2072&month=Baishakh,online,yes,same data as nepali-calendar.com
+2072,online,nepali-calendar.com,https://nepali-calendar.com/2072/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2072,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2072,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2073,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2073.pdf,local,yes,sankrantis read
+2073,printed,archive.org: तोयनाथ पञ्चाङ्ग 2073,https://archive.org/details/Nepali-Panchanga-2073,online,unchecked,private almanac
+2073,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2073&month=Baishakh,online,yes,same data as nepali-calendar.com
+2073,online,nepali-calendar.com,https://nepali-calendar.com/2073/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2073,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2073,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2074,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2074.pdf,online,unchecked,
+2074,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2074&month=Baishakh,online,yes,same data as nepali-calendar.com
+2074,online,nepali-calendar.com,https://nepali-calendar.com/2074/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2074,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2074,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2075,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2075.pdf,online,unchecked,
+2075,printed,archive.org: तोयनाथ पञ्चाङ्ग 2075,https://archive.org/details/toyanath-panchanga-2075,online,unchecked,private almanac
+2075,printed,archive.org: सूर्य पञ्चाङ्ग 2075,https://archive.org/details/surya-panchanga-bs-2075,online,unchecked,private almanac
+2075,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2075&month=Baishakh,online,yes,same data as nepali-calendar.com
+2075,online,nepali-calendar.com,https://nepali-calendar.com/2075/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2075,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2075,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2076,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2076.pdf,local,yes,sankrantis read
+2076,printed,archive.org: सूर्य पञ्चाङ्ग 2076,https://archive.org/details/surya-panchanga-bs-2076,online,unchecked,private almanac
+2076,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2076&month=Baishakh,online,yes,same data as nepali-calendar.com
+2076,online,nepali-calendar.com,https://nepali-calendar.com/2076/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2076,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2076,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2077,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2077.pdf,online,unchecked,
+2077,printed,archive.org: patro 2077,https://archive.org/details/patro_2077,online,unchecked,private almanac
+2077,printed,archive.org: सूर्य पञ्चाङ्ग 2077,https://archive.org/details/surya-panchanga-bs-2077,online,unchecked,private almanac
+2077,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2077&month=Baishakh,online,yes,same data as nepali-calendar.com
+2077,online,nepali-calendar.com,https://nepali-calendar.com/2077/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2077,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2077,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2078,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2078.pdf,online,unchecked,
+2078,printed,archive.org: Nepal Sanskrit University calendar 2078,https://archive.org/details/nsu-calendar-patro-2078-nepal-sanskrit-university,online,unchecked,private almanac
+2078,printed,archive.org: पञ्चाङ्ग 2078,https://archive.org/details/2078_20211224,online,unchecked,private almanac
+2078,printed,archive.org: सूर्य पञ्चाङ्ग 2078,https://archive.org/details/surya-panchanga-bs-2078,online,unchecked,private almanac
+2078,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2078&month=Baishakh,online,yes,same data as nepali-calendar.com
+2078,online,nepali-calendar.com,https://nepali-calendar.com/2078/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2078,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2078,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2079,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2079.pdf,online,unchecked,
+2079,printed,archive.org: तोयनाथ पञ्चाङ्ग 2079,https://archive.org/details/Toyanath-Panchanga-2079,online,unchecked,private almanac
+2079,printed,archive.org: सूर्य पञ्चाङ्ग 2079,https://archive.org/details/surya-panchang-2079,online,unchecked,private almanac
+2079,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2079&month=Baishakh,online,yes,same data as nepali-calendar.com
+2079,online,nepali-calendar.com,https://nepali-calendar.com/2079/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2079,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2079,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2080,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2080,https://archive.org/details/surya-panchanga-2080-vs,online,unchecked,private almanac
+2080,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2080&month=Baishakh,online,yes,same data as nepali-calendar.com
+2080,online,nepali-calendar.com,https://nepali-calendar.com/2080/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2080,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2080,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2081,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2081,https://archive.org/details/Nepali-panchanga-2081-vs,online,unchecked,private almanac
+2081,printed,archive.org: सूर्य पञ्चाङ्ग सजिलो पात्रो 2081,https://archive.org/download/2081_20240828/सूर्य_पञ्चाङ्ग_विक्रम_संवत्_2081२०८१_सजिलो_पात्रो.pdf,online,unchecked,private almanac
+2081,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2081&month=Baishakh,online,yes,same data as nepali-calendar.com
+2081,online,nepali-calendar.com,https://nepali-calendar.com/2081/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2081,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2081,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2082,committee,राष्ट्रिय पञ्चाङ्ग 2082,https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf,local,yes,read in detail (test_panchanga)
+2082,printed,archive.org: Nepali Panchanga 2082 collection,https://archive.org/details/NepaliPanchanga2082,online,unchecked,private almanac
+2082,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2082&month=Baishakh,online,yes,same data as nepali-calendar.com
+2082,online,nepali-calendar.com,https://nepali-calendar.com/2082/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2082,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2082,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2083,committee,राष्ट्रिय पञ्चाङ्ग 2083 (FORMAT-2083-A),https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf,local,yes,read in detail
+2083,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2083&month=Baishakh,online,yes,same data as nepali-calendar.com
+2083,online,nepali-calendar.com,https://nepali-calendar.com/2083/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
+2083,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+2083,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,

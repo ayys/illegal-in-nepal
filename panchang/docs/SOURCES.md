@@ -128,6 +128,38 @@ The value counts from the sunrise of the row it is printed in, so each row
 of `book_sankrantis.csv` stores it with `sunrise_day`, the Gregorian date of
 that row.
 
+## Month-start coverage, BS 1975-2083
+
+Phase 1 of verifying every month start against a primary source:
+`research/sources/inventory.py` writes [`data/sources.csv`](../data/sources.csv),
+one row per (year, source), with whether we have the file and whether it
+reads. By the best source a year has:
+
+| Best source | Years | Which |
+|---|---|---|
+| The committee's own book | 2 | 2082-2083 |
+| A printed almanac | 59 | 1986-87, 1995, 1997, 2016, 2020, 2022, 2025, 2028-29, 2031-33, 2035-69, 2071-81 |
+| A handwritten almanac only | 6 | 1975, 1983, 1990, 1991, 1999, 2001 (EAP1485) |
+| No book found | 42 | 1976-82, 1984-85, 1988-89, 1992-94, 1996, 1998, 2000, 2002-15, 2017-19, 2021, 2023-24, 2026-27, 2030, 2034, 2070 |
+
+Notes on the sources:
+
+- **The committee** (formed by the 2077 order in research/npns/) publishes
+  only 2082 and 2083 online. Earlier years are other publishers' almanacs.
+- **The printed almanacs** of 2016, 2020, 2022, 2025, 2028 and 2029 in the
+  archive.org collection are too coarse to read pala, but गते and dates may
+  still read. The 2073-2081 uploads are private almanacs (तोयनाथ, सूर्य, हिमाल).
+- **EAP1485** lists 28 more almanacs without a year. 11 are on disk
+  (handwritten; the year is in a sideways title line), 17 are listed only.
+  eap.bl.uk now answers scripts with a bot challenge, so further files need
+  downloading by hand in a browser.
+- **The online calendars are not independent.** nepali-calendar.com and
+  ashesh.com.np print the same tithis day for day, and both give 2018 पुस 1
+  as 1961-12-15, as both Python tables do. They count as one witness of
+  unknown provenance.
+- **The three unexplained misses** against the tables (1977/7, 1989/8,
+  2018/9) all fall in years with no book.
+
 ## Online calendars (checked by hand)
 
 | Site | URL pattern | Used for |
