@@ -503,6 +503,14 @@ class MonthStartTest(unittest.TestCase):
             with self.subTest(bs_year=bs_year, month=month, source=row["source"]):
                 self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), row["first_day"])
 
+    def test_month_starts_read_from_books(self):
+        # data/month_starts_verified.csv: गते 1 and its Gregorian date read off
+        # each book's day table, page by page (research/sources/sheets.py).
+        for row in read_csv("month_starts_verified.csv"):
+            bs_year, month = int(row["bs_year"]), int(row["month"])
+            with self.subTest(bs_year=bs_year, month=month, page=row["pdf_page"]):
+                self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), row["first_day"])
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change

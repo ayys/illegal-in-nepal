@@ -160,6 +160,23 @@ Notes on the sources:
 - **The three unexplained misses** against the tables (1977/7, 1989/8,
   2018/9) all fall in years with no book.
 
+**Phase 2: reading the month starts from the books.** Each fortnight page
+prints गते in its first column and the Gregorian day (ता., in Latin digits)
+in its last. So a month start is the row where गते returns to १, and any
+row of a month fixes it: गते g beside day d puts गते 1 at d − (g − 1).
+
+Automatic OCR fails on these scans: they are photographs, with skew, ruled
+lines and Devanagari beside Latin digits. `research/sources/sheets.py YEAR`
+instead stacks the day tables three pages to a sheet and prints our
+predicted dates, and the readings are made by eye. Each one is recorded in
+[`data/month_starts_verified.csv`](../data/month_starts_verified.csv) with
+its book, PDF page and what the row says, and
+`test_month_starts_read_from_books` holds the generator to all of them.
+
+So far: the 2045 book, all 13 month starts (2045 बैशाख to 2046 बैशाख),
+every one as predicted. That is 9 sheets per book. 36 more local books are
+ready, and about 30 more need downloading from archive.org.
+
 ## Online calendars (checked by hand)
 
 | Site | URL pattern | Used for |
