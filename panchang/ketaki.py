@@ -210,9 +210,27 @@ def _shaka_new_year(year: int) -> float:
 
 
 def shaka(jd: float) -> int:
-    """Elapsed Shaka year at `jd`."""
+    """Elapsed Shaka year at `jd`, from चैत्र शुक्ल प्रतिपदा, as Ketaki counts."""
     year = surya.from_julian_day(jd).year
     return year - 78 - (jd < _shaka_new_year(year))
+
+
+@lru_cache(maxsize=None)
+def _bs_new_year(bs_year: int) -> date:
+    import panchanga  # here: panchanga imports ketaki
+    return panchanga.month_starts(bs_year)[0]
+
+
+def solar_shaka(jd: float) -> int:
+    """The Shaka year the books' कर्ष uses: BS year − 135, turning on बैशाख 1,
+    not at चैत्र शुक्ल. 2083 book p27: Saturn on 2027-04-07 to -12, after चैत्र
+    शुक्ल प्रतिपदा, still has the old year's कर्ष (24″ below the new one); p2:
+    Jupiter at sunrise on बैशाख 1 (2026-04-14) already has the new year's,
+    though the Mesha sankranti is at 12:04. Jupiter and Saturn values more
+    than 3″ off: 11 and 16 by चैत्र, none by बैशाख 1 (worst 0.8″)."""
+    day = surya.from_julian_day(jd).date()
+    bs_year = day.year + 57 if day >= _bs_new_year(day.year + 57) else day.year + 56
+    return bs_year - 135
 
 
 def _bhuja(k: float) -> float:
@@ -220,12 +238,14 @@ def _bhuja(k: float) -> float:
     return min(k, abs(180 - k), 360 - k)
 
 
-def karsha(jd: float) -> tuple[float, float]:
+def karsha(jd: float, year: int | None = None) -> tuple[float, float]:
     """(Jupiter, Saturn) corrections to the mean longitude in degrees, p75:
     the केन्द्र is (Shaka − 1481) mod 918 years at 2/153 sign a year; with b
     its भुज in degrees, f = (b/9)(20 − b/9) कला; Jupiter gets +f/5, Saturn
-    −f/2, signs reversed past 180°. Ketaki's example: +15′51″, −39′39″."""
-    k = ((shaka(jd) - 1481) % 918) * 2 / 153 * 30
+    −f/2, signs reversed past 180°. Ketaki's example: +15′51″, −39′39″.
+    The year is the books' solar_shaka unless `year` is given (Ketaki's own
+    example counts from चैत्र, `shaka`)."""
+    k = (((solar_shaka(jd) if year is None else year) - 1481) % 918) * 2 / 153 * 30
     b = _bhuja(k)
     f = (b / 9) * (20 - b / 9)
     s = 1 if k < 180 else -1

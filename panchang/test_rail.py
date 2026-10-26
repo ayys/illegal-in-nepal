@@ -22,9 +22,9 @@ DATA = Path(__file__).resolve().parent / "data" / "book_rail.csv"
 # arc-seconds is off by (arc-seconds / its speed) in time: Mars near its
 # January 2027 station moves 3′ a day. Allowed: POSITION arc-seconds at the
 # planet's speed that day, and at least MINUTES (2 for Mars to Saturn: the
-# book rounds its own way, 138 of 164 lines are within one minute). Venus
-# near inferior conjunction (2083 pp15-17) and Saturn on 2027-04-07 are
-# 25-30″ out.
+# book rounds its own way, 145 of 164 lines are within one minute). Venus
+# near inferior conjunction (2083 pp15-17) is 25-30″ out
+# (docs/CALIBRATION.md §10).
 POSITION = 30
 MINUTES = {}
 # The book's own Mars runs 40.2′ a day from 2026-09-05 to 09-13 (2083 pp12-13)
@@ -202,7 +202,7 @@ class RailTest(unittest.TestCase):
 
     def test_rail_minutes(self):
         # Mars to Saturn timed by ketaki.table_longitude, राहु linearly from
-        # the geometric sunrise: 144 of 164 lines within a minute, 78 exact.
+        # the geometric sunrise: 145 of 164 lines within a minute, 78 exact.
         # Linear between geometric sunrises for all, 17.
         within = exact = 0
         for line in self.lines:
@@ -217,7 +217,7 @@ class RailTest(unittest.TestCase):
             gap = abs(entry["clock"][0] * 60 + entry["clock"][1] - (hours * 60 + minutes))
             within += gap <= 1
             exact += gap == 0
-        self.assertGreaterEqual(within, 144)
+        self.assertGreaterEqual(within, 145)
         self.assertGreaterEqual(exact, 78)
 
     def test_boxes(self):

@@ -317,6 +317,17 @@ whole-number table, interpolated.
 | Venus | 1.4 | 5.8 | ≤1 |
 | Mercury | 1.8 | 4.5 | ≤4 (49 values, including the July 2025 station) |
 
+**The कर्ष year.** Jupiter's and Saturn's 918-year term is counted in
+Shaka years. Ketaki's example counts them from चैत्र शुक्ल प्रतिपदा. The books
+use the BS year, Shaka = BS − 135, turning on बैशाख 1 (`ketaki.solar_shaka`).
+2083 p27 shows it: Saturn on 2027-04-07 to -12, after चैत्र शुक्ल, is 24″
+below a चैत्र-counted कर्ष and exact with the old year's. And p2's Jupiter on
+बैशाख 1 (2026-04-14) already has the new year's कर्ष at sunrise, though the
+Mesha sankranti is at 12:04 that day. Jupiter and Saturn
+values more than 3″ off went from 11 and 16 to none: all 370 and 401 are
+within 0.8″, the printing's rounding. The rail line
+"२४ रेवती ३ मा शनि २९:६" went from 80 minutes off to 1.
+
 The books print whole arc-seconds, so most of this is rounding. Two
 "misses" were the data: a hand-read ३४ taken for ३८ (2025-07-22) and an OCR
 ७ taken for १ (2025-09-10), both now corrected in `book_planets.csv`.
@@ -443,4 +454,32 @@ planet and the Sun differing by 110, 150, 110, 90, 66, 130 पल for the Moon
 to Saturn, divided by cos φ · cos δ). That rule puts the crossings 1-5
 days from the book's dates, even for the seven exact ones. Open;
 `test_rail.HELIACAL_OPEN` pins the ten offsets.
+
+## 10. Venus near inferior conjunction: open
+
+Venus is the one planet left with residuals over 5″: 38 of 358 values, up
+to 25″, all where the शीघ्र row is steep (केन्द्र 150°-200°, slope up to
+2.36). The page agrees with the OCR: 2083 p16 prints 6:5:30:39, 6:5:5:2,
+6:4:39:30, 6:4:14:5 for Oct 27-30, 2026, each 15″ below ours with identical
+daily steps.
+
+Divided by that slope, the residual is a heliocentric error that is constant
+within each 10° segment of the मन्दकेन्द्र and jumps exactly when it crosses a
+row (10°, 20°, 100°, 110°, 120°, 130°, 280°, 290°, 300°). In every segment it
+is c + 4.4″ × the मन्द row's slope there, with c drifting from −4″ (April
+2025) to +6″ (October 2026). That is an apogee about 7′ ahead of ours plus
+a slow drift in the mean longitude. But no single change explains it:
+
+| Tried | Venus median / 90% / worst |
+|---|---|
+| as now | 1.35 / 5.8 / 25.5″ |
+| the commentary's series 47.3′ sin g + 0.2′ sin 2g for the मन्दफल | 17.7 / 92 / — |
+| each मन्द or शीघ्र entry ±1 असु | no entry below 25 values over 5″ |
+| the मन्द or शीघ्र rows fitted continuously | corrections under 0.03 असु; 90% 5.8″ → 4.0″ at best |
+| apogee moving forward (verse 15 says backward, as we have it) | 1.52 / 6.1 / 15.3″ |
+| apogee, mean and mean rate fitted together | 1.61 / 3.0 / 4.6″, but the median worsens |
+
+The last fit removes the conjunction misses at the cost of everything else,
+so the real cause is something none of these models has. Two rail lines,
+2026-10-24 and 11-12, are 25-27 minutes off because of it.
 

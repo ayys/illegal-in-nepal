@@ -206,6 +206,8 @@ MUTATIONS = [
     ("mercury mean distance", "ketaki.py", '"mercury": 39}', '"mercury": 38}'),
     ("mars eccentricity", "ketaki.py", "MARS_ECCENTRIC = 14", "MARS_ECCENTRIC = 13"),
     ("mars distance without half phala", "ketaki.py", "math.cos(math.radians(k + phala / 2))", "math.cos(math.radians(k))"),
+    ("karsha year from chaitra", "ketaki.py", "k = (((solar_shaka(jd) if year is None else year)",
+     "k = (((shaka(jd) if year is None else year)"),
     ("karsha formula", "ketaki.py", "f = (b / 9) * (20 - b / 9)", "f = (b / 9) * (21 - b / 9)"),
     ("mars mean motion", "ketaki.py", '"mars": 10 / 19 - 10 / (73 * 60),', '"mars": 10 / 19 - 10 / (74 * 60),'),
     ("mercury epoch", "ketaki.py", '"mercury": _arc(1, 22, 30),', '"mercury": _arc(1, 22, 31),'),

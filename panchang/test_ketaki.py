@@ -50,6 +50,15 @@ class WorkedExampleTest(unittest.TestCase):
     # Bagalkot mean morning (on the Ujjain meridian, so the epoch moment).
     jd = ketaki.EPOCH + 5477
 
+    def setUp(self):
+        # Ketaki counts the कर्ष year from चैत्र, the books from the Mesha
+        # sankranti; the example is Ketaki's.
+        self.solar_shaka = ketaki.solar_shaka
+        ketaki.solar_shaka = ketaki.shaka
+
+    def tearDown(self):
+        ketaki.solar_shaka = self.solar_shaka
+
     def test_mean_longitudes(self):
         for body, printed in (("mars", "1:29:19:37"), ("mercury", "4:26:14:0"), ("venus", "11:0:19:50")):
             with self.subTest(body=body):
@@ -79,6 +88,16 @@ class WorkedExampleTest(unittest.TestCase):
         self.assertEqual(ketaki.shaka(surya.sunrise(date(2026, 3, 18))), 1947)
         self.assertEqual(ketaki.shaka(surya.sunrise(date(2026, 3, 20))), 1948)
 
+    def test_books_karsha_year(self):
+        # The books' कर्ष turns with the BS year on बैशाख 1, not at चैत्र शुक्ल
+        # प्रतिपदा: 2083 p27 (2027-04-07 to -13 the old year) and p2 (2026-04-14,
+        # बैशाख 1, the new year before that day's 12:04 Mesha sankranti).
+        self.assertEqual(self.solar_shaka(surya.sunrise(date(2026, 4, 13))), 1947)
+        self.assertEqual(self.solar_shaka(surya.sunrise(date(2026, 4, 14))), 1948)
+        self.assertEqual(self.solar_shaka(surya.sunrise(date(2027, 4, 7))), 1948)
+        self.assertEqual(self.solar_shaka(surya.sunrise(date(2027, 4, 13))), 1948)
+        self.assertEqual(self.solar_shaka(surya.sunrise(date(2027, 4, 15))), 1949)
+
 
 class BookTest(unittest.TestCase):
     # Hand-read values, arc-seconds: the books print whole seconds.
@@ -99,6 +118,10 @@ class BookTest(unittest.TestCase):
                 self.assertGreater(len(errors), 300)
                 self.assertLessEqual(statistics.median(errors), bounds[body][0])
                 self.assertLessEqual(errors[int(len(errors) * 0.9)], bounds[body][1])
+                if body in ("jupiter", "saturn"):
+                    # Every one within the printing's rounding (the कर्ष year,
+                    # ketaki.solar_shaka).
+                    self.assertLessEqual(errors[-1], 1)
 
 
 class InterpolationTest(unittest.TestCase):
