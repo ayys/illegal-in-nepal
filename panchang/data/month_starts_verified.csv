@@ -511,3 +511,16 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2048,11,1992-02-13,2048,23,"गते २९ beside 12, गते १ (बृ.) beside 13 (February)",https://archive.org/download/2081_20240828/2048.pdf
 2048,12,1992-03-14,2048,25,"गते ३० beside 13, गते १ (श.) beside 14 (March)",https://archive.org/download/2081_20240828/2048.pdf
 2049,1,1992-04-13,2048,27,"गते ३० (आ.) beside 12, गते १ (सो.) beside 13 (April), the book's last row",https://archive.org/download/2081_20240828/2048.pdf
+2049,1,1992-04-13,2049,1,"गते १ (सो.) beside 13 (April)",https://archive.org/download/2081_20240828/2049.pdf
+2049,2,1992-05-14,2049,3,"गते ३१ beside 13, गते १ (बृ.) beside 14 (May)",https://archive.org/download/2081_20240828/2049.pdf
+2049,3,1992-06-15,2049,5,"गते ३२ (आ.) beside 14, गते १ (सो.) beside 15 (June)",https://archive.org/download/2081_20240828/2049.pdf
+2049,4,1992-07-16,2049,8,"गते ३१ (बु.) beside 15, गते १ (बृ.) beside 16 (July)",https://archive.org/download/2081_20240828/2049.pdf
+2049,5,1992-08-17,2049,11,"गते १३ (श.) beside 29 (August) on p11, counting back to गते १ on 17 August (p10's गते column is cut off; its वा. runs मं. on 18)",https://archive.org/download/2081_20240828/2049.pdf
+2049,6,1992-09-17,2049,12,"गते ३१ (बु.) beside 16, गते १ (बृ.) beside 17 (September)",https://archive.org/download/2081_20240828/2049.pdf
+2049,7,1992-10-17,2049,14,"गते ३० (शु.) beside 16, गते १ (श.) beside 17 (October)",https://archive.org/download/2081_20240828/2049.pdf
+2049,8,1992-11-16,2049,16,"गते ३० (आ.) beside 15, गते १ (सो.) beside 16 (November)",https://archive.org/download/2081_20240828/2049.pdf
+2049,9,1992-12-16,2049,18,"गते ३० (मं.) beside 15, गते १ (बु.) beside 16 (December)",https://archive.org/download/2081_20240828/2049.pdf
+2049,10,1993-01-14,2049,20,"गते २९ (बु.) beside 13, गते १ (बृ.) beside 14 (January)",https://archive.org/download/2081_20240828/2049.pdf
+2049,11,1993-02-12,2049,22,"गते २९ (बृ.) beside 11, गते १ (शु.) beside 12 (February)",https://archive.org/download/2081_20240828/2049.pdf
+2049,12,1993-03-14,2049,24,"गते ३० (श.) beside 13, गते १ (आ.) beside 14 (March)",https://archive.org/download/2081_20240828/2049.pdf
+2050,1,1993-04-13,2049,26,"गते ३० (सो.) beside 12, गते १ (मं.) beside 13 (April), the book's last row",https://archive.org/download/2081_20240828/2049.pdf
