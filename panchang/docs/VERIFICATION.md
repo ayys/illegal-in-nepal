@@ -95,6 +95,27 @@ own criterion (rising-time gaps of 110 पल for Mercury, p290-292) fits only
   by 7 hours in ours.
 - The राशि प्रवेश box disagrees with the book's own rail on pp18, 20, 21, 22.
 
+## A book against the model: 2031 माघ
+
+- **Who says what.** The 2031 book (archive.org 2031.pdf, PDF page 22)
+  ends पौष with गते ३० on January 14, 1975 and puts माघ 1 on January 15.
+  This code puts it on January 14. It is the one month of the 195 read
+  from the books (`data/month_starts_verified.csv`) that disagrees, and
+  it is left out of that file.
+- **The sankranti.** The book prints मकरेऽर्कः 24।54 on the January 14 row
+  (ours 24।50) with a दिनमान of about 26।01. The sankranti falls about 70
+  pala before sunset, so by the Makara rule the month starts that day. The
+  book moves its पुण्यकाल to the next day ("परेद्यु") and starts माघ there.
+- **The same case, decided the other way.** The 2062 book (PDF page 21)
+  prints मकरेऽर्कः 24।48 on January 14, 2006 with a दिनमान of 26।02, about
+  75 pala before sunset. That book counts from the same geometric sunrise
+  (to 2063), and it starts माघ on January 14, as this code does.
+- **Why the rule stays.** No cutoff before sunset can separate two
+  sankrantis 5 pala apart that the books decide differently. The other 33
+  attested माघ starts (2032–2082, books and tables) all follow the sunset
+  rule, the nearest being 2035 and 2066, about 50 pala after sunset, both
+  moved to the next day. So the 2031 date is taken as that book's choice.
+
 ## The one open case: 2093 माघ
 
 - **Who says what.** Drik Panchang puts 2093 माघ 1 on January 14, 2037.
