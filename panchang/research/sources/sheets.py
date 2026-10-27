@@ -1,6 +1,6 @@
 """Reading sheets for checking a book's month starts by eye.
 
-    python3 research/sources/sheets.py YEAR [OUTDIR]
+    python3 research/sources/sheets.py YEAR [OUTDIR [WIDTH [PER_SHEET]]]
 
 Takes the page images of research/oldbooks/h<YEAR>/ (fetch_ocr.sh extracts
 them) and stacks the left half of each page, the day table with its गते
@@ -30,14 +30,18 @@ out = Path(sys.argv[2] if len(sys.argv) > 2 else f"sheets{year}")
 # half the width in most books, at the right edge in some (2060), so pass
 # e.g. 1.0 as a third argument for those.
 width = float(sys.argv[3]) if len(sys.argv) > 3 else .52
+# Pages to a sheet. The coarse scans (inventory.COARSE: 2016-2029, pages of
+# about 700 px) need fewer to a sheet, e.g. 2, and a width of .6 for the
+# skewed ones, to keep their digits legible.
+per_sheet = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 out.mkdir(parents=True, exist_ok=True)
 pages = ROOT / "research" / "oldbooks" / f"h{year}"
 files = sorted(f for f in os.listdir(pages) if re.fullmatch(r"i-\d{3}\.(jpg|png)", f))
 
 print("predicted:", ", ".join(d.isoformat() for d in panchanga.month_starts(year)))
-for k in range(0, len(files), 3):
+for k in range(0, len(files), per_sheet):
     crops = []
-    for f in files[k:k + 3]:
+    for f in files[k:k + per_sheet]:
         im = Image.open(pages / f).convert("RGB")
         w, h = im.size
         if w < h:  # a portrait page: a cover or text, not a fortnight
