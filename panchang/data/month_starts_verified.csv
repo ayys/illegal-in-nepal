@@ -346,3 +346,16 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2041,11,1985-02-12,2041,23,"गते २९ beside 11, गते १ beside 12 (February)",https://archive.org/download/2081_20240828/2041.pdf
 2041,12,1985-03-14,2041,25,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2041.pdf
 2042,1,1985-04-13,2041,27,"गते ३० beside 12, गते १ beside 13 (April), the book's last row",https://archive.org/download/2081_20240828/2041.pdf
+2042,1,1985-04-13,2042,3,"गते ९ beside 21 (April), so गते १ on 13; p2's गते column is cut off",https://archive.org/download/2081_20240828/2042.pdf
+2042,2,1985-05-14,2042,4,"गते ३१ beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2042.pdf
+2042,3,1985-06-15,2042,6,"गते १ (श.) on 15 June: the ता. column is cut off, counted on from गते २१ beside 3 on p5",https://archive.org/download/2081_20240828/2042.pdf
+2042,4,1985-07-16,2042,8,"गते ३१ beside 15, गते १ beside 16 (July)",https://archive.org/download/2081_20240828/2042.pdf
+2042,5,1985-08-17,2042,11,"गते १ beside 17 (August), after गते ३२ beside 16 on p10",https://archive.org/download/2081_20240828/2042.pdf
+2042,6,1985-09-17,2042,13,"गते ३१ beside 16, गते १ beside 17 (September)",https://archive.org/download/2081_20240828/2042.pdf
+2042,7,1985-10-17,2042,15,"गते ३० beside 16, गते १ beside 17 (October)",https://archive.org/download/2081_20240828/2042.pdf
+2042,8,1985-11-16,2042,17,"गते ३० beside 15, गते १ beside 16 (November)",https://archive.org/download/2081_20240828/2042.pdf
+2042,9,1985-12-16,2042,19,"गते ३० beside 15, गते १ beside 16 (December)",https://archive.org/download/2081_20240828/2042.pdf
+2042,10,1986-01-14,2042,21,"गते २९ beside 13, गते १ beside 14 (January)",https://archive.org/download/2081_20240828/2042.pdf
+2042,11,1986-02-12,2042,23,"गते २९ beside 11, गते १ beside 12 (February)",https://archive.org/download/2081_20240828/2042.pdf
+2042,12,1986-03-14,2042,25,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2042.pdf
+2043,1,1986-04-14,2042,27,"गते ३१ beside 13, गते १ beside 14 (April), the book's last row",https://archive.org/download/2081_20240828/2042.pdf
