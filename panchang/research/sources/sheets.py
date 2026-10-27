@@ -26,6 +26,10 @@ import panchanga  # noqa: E402
 
 year = int(sys.argv[1])
 out = Path(sys.argv[2] if len(sys.argv) > 2 else f"sheets{year}")
+# Fraction of the page width to keep: the day table's ता. column is at about
+# half the width in most books, at the right edge in some (2060), so pass
+# e.g. 1.0 as a third argument for those.
+width = float(sys.argv[3]) if len(sys.argv) > 3 else .52
 out.mkdir(parents=True, exist_ok=True)
 pages = ROOT / "research" / "oldbooks" / f"h{year}"
 files = sorted(f for f in os.listdir(pages) if re.fullmatch(r"i-\d{3}\.(jpg|png)", f))
@@ -38,7 +42,7 @@ for k in range(0, len(files), 3):
         w, h = im.size
         if w < h:  # a portrait page: a cover or text, not a fortnight
             continue
-        c = im.crop((0, 0, int(w * .52), int(h * .82)))
+        c = im.crop((0, 0, int(w * width), int(h * .82)))
         c = c.resize((1040, int(c.size[1] * 1040 / c.size[0])))
         # PDF page = image index + 1 (pdfimages numbers from 0).
         label = f"{f}  PDF p{int(f.split('-')[1].split('.')[0]) + 1}"
