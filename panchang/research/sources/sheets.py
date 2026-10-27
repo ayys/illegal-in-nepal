@@ -14,6 +14,7 @@ by eye and recorded in data/month_starts_verified.csv with the PDF page.
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ year = int(sys.argv[1])
 out = Path(sys.argv[2] if len(sys.argv) > 2 else f"sheets{year}")
 out.mkdir(parents=True, exist_ok=True)
 pages = ROOT / "research" / "oldbooks" / f"h{year}"
-files = sorted(f for f in os.listdir(pages) if f.endswith((".jpg", ".png")))
+files = sorted(f for f in os.listdir(pages) if re.fullmatch(r"i-\d{3}\.(jpg|png)", f))
 
 print("predicted:", ", ".join(d.isoformat() for d in panchanga.month_starts(year)))
 for k in range(0, len(files), 3):
