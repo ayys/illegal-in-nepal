@@ -638,3 +638,16 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2075,11,2019-02-13,2075,24,"गते २९ (मं.) beside 12, फा १ (बु.) beside 13 (February)",https://archive.org/download/2081_20240828/2075.pdf
 2075,12,2019-03-15,2075,26,"गते ३० (बृ.) beside 14, चै १ (शु.) beside 15 (March)",https://archive.org/download/2081_20240828/2075.pdf
 2076,1,2019-04-14,2075,28,"गते ३० (श.) beside 13, वै १ (आ.) beside 14 (April), the book's last row",https://archive.org/download/2081_20240828/2075.pdf
+2077,1,2020-04-13,2077,2,"वै १ (सो.) beside 13 (April)",https://archive.org/download/2081_20240828/2077.pdf
+2077,2,2020-05-14,2077,4,"गते ३१ (बु.) beside 13, ज्ये १ (बृ.) beside 14 (May)",https://archive.org/download/2081_20240828/2077.pdf
+2077,3,2020-06-15,2077,6,"गते ३२ (आ.) beside 14, आ १ (सो.) beside 15 (June)",https://archive.org/download/2081_20240828/2077.pdf
+2077,4,2020-07-16,2077,8,"गते ३१ (बु.) beside 15, श्रा १ (बृ.) beside 16 (July)",https://archive.org/download/2081_20240828/2077.pdf
+2077,5,2020-08-17,2077,10,"गते ३२ (आ.) beside 16, भा १ (सो.) beside 17 (August)",https://archive.org/download/2081_20240828/2077.pdf
+2077,6,2020-09-17,2077,12,"गते ३१ (बु.) beside 16, आ १ (बृ.) beside 17 (September)",https://archive.org/download/2081_20240828/2077.pdf
+2077,7,2020-10-17,2077,15,"का १ (श.) beside 17 (October), after गते ३० (शु.) beside 16 on p14",https://archive.org/download/2081_20240828/2077.pdf
+2077,8,2020-11-16,2077,17,"मा १ (सो.) beside 16 (November), after गते ३० (आ.) beside 15 on p16",https://archive.org/download/2081_20240828/2077.pdf
+2077,9,2020-12-16,2077,19,"गते ३० (मं.) beside 15, पौ. १ (बु.) beside 16 (December)",https://archive.org/download/2081_20240828/2077.pdf
+2077,10,2021-01-14,2077,21,"मा १ (बृ.) beside 14 (January), after गते २९ (बु.) beside 13 on p20",https://archive.org/download/2081_20240828/2077.pdf
+2077,11,2021-02-13,2077,23,"गते ३० (शु.) beside 12, फा १ (श.) beside 13 (February)",https://archive.org/download/2081_20240828/2077.pdf
+2077,12,2021-03-14,2077,25,"चै १ (आ.) beside 14 (March), after गते २९ (श.) beside 13 on p24",https://archive.org/download/2081_20240828/2077.pdf
+2078,1,2021-04-14,2077,27,"गते ३१ (मं) beside 13, १ (बु) beside 14 (April), the book's last row",https://archive.org/download/2081_20240828/2077.pdf
