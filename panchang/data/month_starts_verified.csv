@@ -664,3 +664,16 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2078,11,2022-02-13,2078,44,"गते २९ (श.) beside 12, फा १ (आ.) beside 13 (February)",https://archive.org/download/2081_20240828/2078.pdf
 2078,12,2022-03-15,2078,46,"गते ३० (सो.) beside 14, चै १ (मं.) beside 15 (March)",https://archive.org/download/2081_20240828/2078.pdf
 2079,1,2022-04-14,2078,48,"गते ३० (बु.) beside 13, १ (बृ.) beside 14 (April), the last row of the year",https://archive.org/download/2081_20240828/2078.pdf
+2079,1,2022-04-14,2079,10,"वै १ (बृ.) beside 14 (April)",https://archive.org/download/2081_20240828/2079.pdf
+2079,2,2022-05-15,2079,12,"गते ३१ (श.) beside 14, ज्ये १ (आ.) beside 15 (May)",https://archive.org/download/2081_20240828/2079.pdf
+2079,3,2022-06-15,2079,15,"आ १ (बु.) beside 15 (June), after गते ३१ (मं.) beside 14 on p14",https://archive.org/download/2081_20240828/2079.pdf
+2079,4,2022-07-17,2079,17,"गते ३२ (श.) beside 16, श्रा १ (आ.) beside 17 (July)",https://archive.org/download/2081_20240828/2079.pdf
+2079,5,2022-08-17,2079,19,"गते ३१ (मं.) beside 16, भा १ (बु.) beside 17 (August)",https://archive.org/download/2081_20240828/2079.pdf
+2079,6,2022-09-17,2079,21,"गते ३१ (शु.) beside 16, आ १ (श.) beside 17 (September)",https://archive.org/download/2081_20240828/2079.pdf
+2079,7,2022-10-18,2079,23,"गते ३१ (सो.) beside 17, का १ (मं.) beside 18 (October)",https://archive.org/download/2081_20240828/2079.pdf
+2079,8,2022-11-17,2079,25,"गते ३० (बु.) beside 16, मा. १ (बृ.) beside 17 (November)",https://archive.org/download/2081_20240828/2079.pdf
+2079,9,2022-12-16,2079,27,"गते २९ (बृ.) beside 15, पौ १ (शु.) beside 16 (December)",https://archive.org/download/2081_20240828/2079.pdf
+2079,10,2023-01-15,2079,29,"गते ३० (श.) beside 14, मा १ (आ.) beside 15 (January)",https://archive.org/download/2081_20240828/2079.pdf
+2079,11,2023-02-13,2079,31,"गते २९ (आ.) beside 12, फा १ (सो.) beside 13 (February)",https://archive.org/download/2081_20240828/2079.pdf
+2079,12,2023-03-15,2079,33,"गते ३० (मं.) beside 14, चै १ (बु.) beside 15 (March)",https://archive.org/download/2081_20240828/2079.pdf
+2080,1,2023-04-14,2079,35,"गते ३० (बृ.) beside 13, १ (शु.) beside 14 (April), the last row of the year",https://archive.org/download/2081_20240828/2079.pdf
