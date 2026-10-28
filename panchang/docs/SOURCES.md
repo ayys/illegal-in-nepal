@@ -156,9 +156,11 @@ Notes on the sources:
 - **The online calendars are not independent.** nepali-calendar.com and
   ashesh.com.np print the same tithis day for day, and both give 2018 पुस 1
   as 1961-12-15, as both Python tables do. They count as one witness of
-  unknown provenance.
+  unknown provenance. Their week grids are drawn separately, though, and in
+  9 of the 504 no-book months they put गते १ on different days (phase 3
+  below).
 - **The three unexplained misses** against the tables (1977/7, 1989/8,
-  2018/9) all fall in years with no book.
+  2018/9) all fall in years with no book. Phase 3 below works through them.
 
 **Phase 2: reading the month starts from the books.** Each fortnight page
 prints गते in its first column and the Gregorian day (ता., in Latin digits)
@@ -176,6 +178,106 @@ its book, PDF page and what the row says, and
 So far: the 2045 book, all 13 month starts (2045 बैशाख to 2046 बैशाख),
 every one as predicted. That is 9 sheets per book. 36 more local books are
 ready, and about 30 more need downloading from archive.org.
+
+**Phase 3: the years with no book.** For the 42 years in the last row of
+the coverage table, `research/sources/online.py` reads every month of both
+online calendars (504 months each; the pages are cached in
+`research/sources/cache/`, not in git) into
+[`research/sources/online.csv`](../research/sources/online.csv), and
+`research/sources/phase3.py` compares them with `panchanga.month_starts`
+and the two Python tables (nepali-datetime for all 42 years, py-nepali from
+2000, as in `research/bscmp/starts.json`). Both sites wrap the last days of
+a long month into the first row of the grid, so the start is read from the
+cell whose गते is १, not from the first cell.
+
+All five sources agree in 491 of the 504 months. These are the 13 others:
+
+| Month | Ours | nepali-calendar.com | ashesh.com.np | nepali-datetime | py-nepali | Sankranti vs. its boundary |
+|---|---|---|---|---|---|---|
+| 1977 कात्तिक | Oct 17, 1920 | 17 | 17 | **16** | – | 25 pala past the night midpoint |
+| 1989 भदौ | Aug 16, 1932 | **17** | 16 | 16 | – | 21 ghati before it |
+| 1989 मंसिर | Nov 16, 1932 | 16 | 16 | **15** | – | 15 pala past it |
+| 1993 साउन | Jul 15, 1936 | 15 | 15 | **16** | – | कर्कट, 39 pala after sunrise |
+| 2005 फागुन | Feb 12, 1949 | 12 | **13** | 12 | 12 | 36 ghati before it |
+| 2006 फागुन | Feb 12, 1950 | 12 | **13** | 12 | 12 | 21 ghati before it |
+| 2007 फागुन | Feb 12, 1951 | 12 | **13** | 12 | 12 | 5 ghati before it |
+| 2010 साउन | Jul 16, 1953 | **15** | 16 | 16 | 16 | कर्कट, 23 ghati after sunrise |
+| 2010 भदौ | Aug 17, 1953 | **16** | 17 | 17 | 17 | 6 ghati past it |
+| 2010 माघ | Jan 14, 1954 | **13** | 14 | 14 | 14 | मकर, 32 ghati after sunset |
+| 2010 चैत | Mar 14, 1954 | **13** | 14 | 14 | 14 | 30 ghati before it |
+| 2014 असार | Jun 14, 1957 | 14 | **15** | 14 | 14 | 21 pala before the night midpoint |
+| 2018 पुस | **Dec 16, 1961** | 15 | 15 | 15 | 15 | 54 pala past the night midpoint |
+
+Bold marks the odd one out. What they come to:
+
+- **Site grid slips (1989 भदौ, 2005–2007 फागुन, 2010 ×4).** Each sankranti is
+  hours from its boundary, so no convention could move the month. Each
+  is also contradicted by the same site's previous page: its last गते, plus
+  one, falls on our date (except 2010 भदौ, where nepali-calendar.com's
+  साउन page ends two days short). These are errors in drawing the grid.
+- **Table errors already known (1993 साउन).** In
+  [VERIFICATION.md](VERIFICATION.md#known-errors-in-the-reference-tables).
+- **2014 असार, a close call.** ashesh alone puts it on the 15th, and its
+  जेठ page agrees with it; nepali-calendar.com and both tables say the 14th,
+  as we do. The मिथुन sankranti is 21 pala before the night midpoint under
+  the 2005 era (offset −0.386 ghati, from the 2016 book's −0.40). An offset
+  of −0.034 or later would flip it; the 2060 and 2063 eras would, but no
+  book of 1975–2059 reads one. One witness against three: left as it is.
+- **The three table misses (1977 कात्तिक, 1989 मंसिर, 2018 पुस).** Below.
+
+Every other no-book month agrees across all five, including the बैशाख
+1 of 2021, 2023, 2026, 2030 and 2034, which the previous year's book also
+prints (`data/month_starts_verified.csv`).
+
+**The three table misses.** All three are night-midpoint cases (none is a
+कर्कट or मकर sankranti), so the rule in `panchanga._month_start` that
+decides them is "a sankranti after the midpoint of the night belongs to the
+next day". The horizon can't matter: the midpoint is sunrise + 30 ghati +
+half the दिनमान, and a lower horizon moves sunrise earlier by exactly as
+much as it lengthens half the day. So each case turns on one number, the
+era's offset for that sign, and the books' value for it.
+
+| Month | Sign, era | Our sankranti (NST) | Past the midpoint | Offset now | Offset that would flip it | Who says what |
+|---|---|---|---|---|---|---|
+| 1977 कात्तिक | तुला, 1975 | 23:58 on Oct 16 | 25.1 pala | −0.687 | −1.106 or earlier | sites: 17th (ours); nepali-datetime: 16th |
+| 1989 मंसिर | वृश्चिक, 1975 | 23:53 on Nov 15 | 14.8 pala | −0.826 | −1.072 or earlier | sites: 16th (ours); nepali-datetime: 15th |
+| 2018 पुस | धनु, 2017 | 00:19 on Dec 16 | 53.7 pala | +0.594 | −0.301 or earlier | sites and both tables: 15th |
+
+- **1977 कात्तिक.** The 1975 era's तुला offset is the 1987 book's alone
+  (the 1986 book prints "४।" with no pala). No era's तुला offset reaches
+  −1.106; the nearest is the 2017 era (−0.867), still 14 pala past. Moving
+  तुला across the whole 1975 era (1975–2004) by 25 to 151 pala earlier
+  would fix 1977 and break no other table month, so the tables don't rule
+  the change out; the 1987 book does, unless the 1977 book used something
+  else.
+  The online witness agrees with us.
+- **1989 मंसिर.** वृश्चिक is read in both the 1986 and 1987 books, which
+  agree to 4 pala, two years before. It would need to be 15 pala earlier in
+  1989. Again the online witness agrees with us, and only nepali-datetime
+  has the 15th.
+- **2018 पुस.** Every witness says the 15th. Our धनु offset comes from the
+  2028–2044 books (2028 +0.63, 2033 +0.58); the 2016 book's +0.02 still
+  gives the 16th (18 pala past). Only the 1975 era (−0.526, 13.5 pala
+  before) and the 2045 era (−0.456, 9.3 pala before) give the 15th. Moving
+  the 2017 era boundary can't help, since 2018 falls after it whichever
+  of 2017–2027 the boundary is in, and the 2005 era also gives the 16th. So the 2018 book used a धनु offset at
+  least 0.9 ghati earlier than the 2028–2044 books and 0.3 earlier than the
+  2016 book, or a different rule.
+  This is the case a 2017–2027 book would settle.
+
+*Clock midnight instead of the night midpoint?* 1977 कात्तिक (23:58 NST) and
+1989 मंसिर (23:53) both fall just before civil midnight, so a rule on the
+clock would give nepali-datetime's dates. Against all 1308 months of
+1975–2083, NST midnight leaves 6 misses (1988 फागुन, 1993 साउन, 2018 पुस,
+2046 फागुन, 2066 चैत, 2073 फागुन) where the night midpoint leaves 4,
+and it breaks three months read from books (2046 फागुन, 2066 चैत, 2073
+फागुन, all printed at or before the night midpoint but after 00:00 NST). Indian time
+(UTC+5:30) and Kathmandu mean time do worse (15 and 6). Between 1975 and
+2044 only three months outside कर्कट and मकर separate the two rules: 1977 कात्तिक, 1988 फागुन
+and 1989 मंसिर. No book we have covers them, and the online witness takes
+the night midpoint's side in all three. So the night midpoint stays, and
+none of the three misses gives a reason to change the generator. Only a book
+of 1977, 1989 or 2017–2027 would.
 
 ## Online calendars (checked by hand)
 

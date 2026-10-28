@@ -14,3 +14,6 @@ research/**/*.tif
 research/**/*.jp2
 research/**/*.zip
 research/**/jar
+
+# Online calendar pages fetched by research/sources/online.py.
+research/sources/cache/

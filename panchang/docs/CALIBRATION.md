@@ -212,12 +212,14 @@ matched. Every split in the ranges shown leaves the same 3 misses in
 
 | Month | Ours | Tables | Margin |
 |---|---|---|---|
-| 1977/7 | 1920-10-17 | 1920-10-16 (nepali-datetime only) | 3 pala past the night midpoint |
-| 1989/8 | 1932-11-16 | 1932-11-15 (nepali-datetime only) | 12 pala past it |
+| 1977/7 | 1920-10-17 | 1920-10-16 (nepali-datetime only) | 25 pala past the night midpoint |
+| 1989/8 | 1932-11-16 | 1932-11-15 (nepali-datetime only) | 15 pala past it |
 | 2018/9 | 1961-12-16 | 1961-12-15 (both tables) | 54 pala past it |
 
-2018/9 is the clear one: only the 1975 era's table puts it on the 15th, so the
-2018 book probably follows yet another convention. The 2017–2027 books
+The online calendars give our dates for 1977/7 and 1989/8. 2018/9 is the clear
+one: only the 1975 and 2045 eras' tables put it on the 15th, so the 2018 book
+probably follows yet another convention. Each case is worked through in
+[SOURCES.md](SOURCES.md) (phase 3). The 2017–2027 books
 (not yet found in a readable copy) would settle it. The fitted curves the
 model used before had none of these misses, but they were fitted to these
 very tables; the eras now come from the books instead.
