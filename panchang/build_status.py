@@ -159,6 +159,18 @@ def table_comparison() -> list[dict]:
     return out
 
 
+def month_start_coverage() -> dict:
+    """BS 1975-2083 years with a book in data/sources.csv vs month starts read off one."""
+    book_years = {int(r["bs_year"]) for r in book.read_csv("sources.csv")
+                  if r["kind"] in ("printed", "handwritten", "committee") and 1975 <= int(r["bs_year"]) <= 2083}
+    readings = [r for r in book.read_csv("month_starts_verified.csv") if 1975 <= int(r["book"]) <= 2083]
+    read_years = {int(r["book"]) for r in readings}
+    matched = sum(panchanga.month_starts(int(r["bs_year"]))[int(r["month"]) - 1].isoformat() == r["first_day"]
+                  for r in readings)
+    return {"book_years": len(book_years), "read_years": len(read_years & book_years),
+            "unread": sorted(book_years - read_years), "months": len(readings), "matched": matched}
+
+
 def run_tests() -> tuple[bool, str, int]:
     buf = io.StringIO()
     loader = unittest.TestLoader()
@@ -436,6 +448,7 @@ def html_report(data: dict) -> str:
     <div class="card"><h2>Limb ends</h2><div class="metric">{data['limb']['exact']}/{data['limb']['total']}<small>exact minute match (calibration set)</small></div></div>
     <div class="card"><h2>Sun times</h2><div class="metric">{data['sun']['exact']}/{data['sun']['total']}<small>printed sunrise/sunset exact</small></div></div>
     <div class="card"><h2>Dinamana</h2><div class="metric">{data['dinamana']['exact']}/{data['dinamana']['total']}<small>exact to the pala (Apr–Jan)</small></div></div>
+    <div class="card"><h2>Month starts</h2><div class="metric">{data['coverage']['read_years']}/{data['coverage']['book_years']}<small>BS 1975–2083 book years read · {data['coverage']['matched']}/{data['coverage']['months']} months match</small></div></div>
   </section>
   </details>
 
@@ -490,6 +503,10 @@ def html_report(data: dict) -> str:
        A ✓ marks a miss where a book or Drik Panchang confirms the computed date, i.e. the table is wrong
        (sources in <code>data/month_starts.csv</code>; see <code>docs/VERIFICATION.md</code>). The one open case is
        2093/10, a Makara sankranti about 1 pala after sunset, where Drik sides with nepali-datetime.</p>
+    <p>Coverage, BS 1975–2083: of the {data['coverage']['book_years']} years with a book in <code>data/sources.csv</code>,
+       {data['coverage']['read_years']} have their month starts read off the book (<code>data/month_starts_verified.csv</code>),
+       and {data['coverage']['matched']} of those {data['coverage']['months']} months match the computed date.
+       Not yet read: {', '.join(map(str, data['coverage']['unread'])) or 'none'}.</p>
     <table class="scan"><tr><th>Table</th><th>Years</th><th>Match</th><th></th><th>Table wrong</th><th>Misses (computed vs table)</th></tr>{table_rows}</table>
   </details>
 
@@ -537,6 +554,7 @@ def main() -> None:
         "apogee": apogee_fits(),
         "rahu": rahu_residuals(),
         "tables": table_comparison(),
+        "coverage": month_start_coverage(),
         "timeline": page_timeline(pages),
         "tests_pass": ok,
         "test_count": ntests,
