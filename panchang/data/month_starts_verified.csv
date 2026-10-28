@@ -586,3 +586,16 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2055,11,1999-02-13,2055,23,"गते २९ (शु.) beside 12, गते १ (श.) beside 13 (February)",https://archive.org/download/2081_20240828/2055.pdf
 2055,12,1999-03-15,2055,25,"गते ३० (आ.) beside 14, गते १ (सो.) beside 15 (March)",https://archive.org/download/2081_20240828/2055.pdf
 2056,1,1999-04-14,2055,27,"गते ३० (मं.) beside 13, गते १ (बु.) beside 14 (April), the book's last row",https://archive.org/download/2081_20240828/2055.pdf
+2056,1,1999-04-14,2056,2,"गते १ (बुध) beside Dt 14 (April)",https://archive.org/download/2081_20240828/2056.pdf
+2056,2,1999-05-15,2056,4,"गते ३१ (शुक्र) beside 14, ज्ये १ (शनि) beside Dt 15 (May)",https://archive.org/download/2081_20240828/2056.pdf
+2056,3,1999-06-15,2056,6,"गते १५ (मंगल) beside Dt 29 (June) on p6, counting back to गते १ on 15 June (the pages for 31 May to 28 June are missing from the scan)",https://archive.org/download/2081_20240828/2056.pdf
+2056,4,1999-07-17,2056,7,"गते ३२ (शुक्र) beside 16, श्रा १ (शनि) beside Dt 17 (July)",https://archive.org/download/2081_20240828/2056.pdf
+2056,5,1999-08-17,2056,9,"गते ३१ (सोम) beside 16, भा १ (मंगल) beside Dt 17 (August)",https://archive.org/download/2081_20240828/2056.pdf
+2056,6,1999-09-18,2056,11,"गते ३२ (शुक्र) beside 17, आ १ (शनि) beside Dt 18 (September)",https://archive.org/download/2081_20240828/2056.pdf
+2056,7,1999-10-18,2056,13,"गते ३० (आइत) beside 17, का १ (सोम) beside Dt 18 (October)",https://archive.org/download/2081_20240828/2056.pdf
+2056,8,1999-11-17,2056,15,"गते ३० (मंगल) beside 16, मं. १ (बुध) beside Dt 17 (November)",https://archive.org/download/2081_20240828/2056.pdf
+2056,9,1999-12-16,2056,17,"गते २९ (बुध) beside 15, पौ १ (बिही) beside Dt 16 (December)",https://archive.org/download/2081_20240828/2056.pdf
+2056,10,2000-01-15,2056,19,"गते ३० (शुक्र) beside 14, मा १ (शनि) beside Dt 15 (January)",https://archive.org/download/2081_20240828/2056.pdf
+2056,11,2000-02-13,2056,21,"गते २९ (शनि) beside 12, फा १ (आइत) beside Dt 13 (February)",https://archive.org/download/2081_20240828/2056.pdf
+2056,12,2000-03-14,2056,23,"गते ३० (सोम) beside 13, चै १ (मंगल) beside Dt 14 (March)",https://archive.org/download/2081_20240828/2056.pdf
+2057,1,2000-04-13,2056,25,"गते ३० (बुध) beside 12, वै १ (बिही) beside Dt 13 (April), the book's last row",https://archive.org/download/2081_20240828/2056.pdf
