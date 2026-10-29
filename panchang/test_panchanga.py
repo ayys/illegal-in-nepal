@@ -545,6 +545,28 @@ class MonthStartTest(unittest.TestCase):
                     (listed[key]["first_day"], listed[key]["status"], listed[key]["reason"]),
                     (row["first_day"], row["status"], row["reason"]))
 
+    def test_unanimous_witnesses_where_no_book(self):
+        # Era boundaries in unread years (1988-2015, 2017-2019, 2021) are
+        # placed by the month starts every calendar and table agrees on
+        # (docs/CALIBRATION.md §3.3): 2004 कात्तिक bounds the 2005 era, 2018
+        # पुस the 2017 one, 2024 साउन the 2021 one. So every month of
+        # 1975-2083 with no book and at least two witnesses, all agreeing,
+        # must come out on their date.
+        spec = importlib.util.spec_from_file_location("margins", DATA.parent / "research" / "sources" / "margins.py")
+        margins = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(margins)
+        checked = 0
+        for (bs_year, month), seen in margins.witnesses().items():
+            if not panchanga.VERIFIED_FROM <= bs_year <= 2083 or "book" in seen or "documented" in seen:
+                continue
+            dates = {d for v in seen.values() for d in v.split("/")}
+            if len(seen) < 2 or len(dates) != 1:
+                continue
+            checked += 1
+            with self.subTest(bs_year=bs_year, month=month):
+                self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), dates.pop())
+        self.assertGreater(checked, 450)
+
     def test_year_chains_into_the_next(self):
         # The 13th start (next वैशाख 1) must equal the next year's first, even
         # across a change of era in SANKRANTI_ERAS.

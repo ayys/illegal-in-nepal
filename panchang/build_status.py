@@ -187,7 +187,7 @@ def run_tests() -> tuple[bool, str, int]:
 def components() -> list[dict]:
     return [
         {"area": "Year layout (26 pages, 365 days)", "status": "ok", "note": "Matches FORMAT-2083-A structure"},
-        {"area": "Solar month starts (sankranti date rule)", "status": "ok", "note": "1304/1308 vs nepali-datetime 1975–2083 (1993/4 is its error; 1977/7, 1989/8, 2018/9 open); nishitha day, Karka/Makara rule, per-era offsets read from books, geometric sunrise before 2064"},
+        {"area": "Solar month starts (sankranti date rule)", "status": "ok", "note": "1305/1308 vs nepali-datetime 1975–2083 (1993/4 is its error; 1977/7, 1989/8 open); nishitha day, Karka/Makara rule, per-era offsets read from books, geometric sunrise before 2064"},
         {"area": "Adhik maas naming", "status": "ok", "note": "Adhik Jyeshtha pages 5–6"},
         {"area": "Page headers (month, NS, Gregorian, ayana, ritu)", "status": "ok", "note": "7 pages regression-tested"},
         {"area": "Tithi / nakshatra / yoga end times", "status": "ok", "note": "±1 min on calibrated fortnights"},

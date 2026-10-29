@@ -48,16 +48,16 @@ compares with the lookup tables in two Python libraries:
 
 | Table | BS years | Match |
 |---|---|---|
-| nepali-datetime | 1975–2083 | 1304/1308 |
-| py-nepali | 2000–2083 | 1006/1008 |
+| nepali-datetime | 1975–2083 | 1305/1308 |
+| py-nepali | 2000–2083 | 1007/1008 |
 | py-nepali | 2084–2099 | 192/192 |
 | nepali-datetime | 2084–2100 | 139/204 |
 
 Two of the disagreements up to 2083 (1993 साउन, 2062 जेठ) were checked
 against a book or an independent calendar, and the library is wrong. The
-other three (1977/7, 1989/8 and 2018/9) fall in years with no book read;
-the eras there come from the nearest books (1986–1987, 2016, 2028), so these are
-the model's open cases, listed in
+other two (1977/7 and 1989/8) fall in years with no book read; the era
+there comes from the nearest books (1986–1987), so these are the model's
+open cases, listed in
 [CALIBRATION.md](CALIBRATION.md#33-the-eras).
 
 ## Known errors in the reference tables
@@ -116,6 +116,21 @@ better; CALIBRATION.md §9 has the numbers.
   attested माघ starts (2032–2082, books and tables) all follow the sunset
   rule, the nearest being 2035 and 2066, about 50 pala after sunset, both
   moved to the next day. So the 2031 date is taken as that book's choice.
+- **What was tried.** Every way the model could have given January 15:
+  - a different मकर offset in the 2017–2044 books (15 readings, 6 pala of
+    scatter, this one among them);
+  - another sunrise, longitude or boundary;
+  - the sāyaṃ-sandhyā rule, which runs the other way;
+  - a cutoff X ghati before sunset. That one fits the 2017–2044 books for
+    X between 1.2 and 10.4, but 2058 (3.8 ghati before sunset) and 2062
+    (1.25) refute it.
+
+  2031 is also the only book read that prints a पुण्यकाल day ("परेद्यु")
+  beside its मकर sankranti. The details are in
+  [CALIBRATION.md](CALIBRATION.md#36-मकर-near-sunset-2031-माघ-is-the-books-own-choice).
+  A book of 2019, 2023 or 2027, the next daytime मकर sankrantis within
+  10 ghati of sunset in that series, would show whether the series had
+  such a rule.
 
 ## The one open case: 2093 माघ
 

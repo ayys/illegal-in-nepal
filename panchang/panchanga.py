@@ -519,13 +519,17 @@ SHAPE_2045 = (0.047, -0.140, 0.054, 0.094, 0.004, 0.164, -0.017, -0.075, -0.026,
 # book's own sunrise (see book_horizon), per sign from Mesha. Each era applies
 # from its year until the next one. Every era is read from books: 1975 from
 # the 1986 and 1987 books (EAP1485-1-3-127, EAP1485-1-6-123; the 1986 book
-# prints तुला as "४।" with no pala, so तुला is the 1987 book's alone), 2016 from
-# the 2016 book (EAP1485-1-3-45),
-# 2028 from the 2028 and 2031-2044 books, the rest from the books of their
-# years. The boundaries from 2045 on are bracketed by books of consecutive
-# years (2044/2045, 2059/2060, 2062/2063); the two earlier ones fall in the
-# unread years 1987-2015 and 2017-2027 and are placed by the published month
-# tables. Book readings, with page numbers and sources, are in
+# prints तुला as "४।" with no pala, so तुला is the 1987 book's alone), 2005 from
+# the 2016 book (EAP1485-1-3-45), 2017 from the 2020 book (its सिंह, २६।२६, has
+# a doubtful pala, and its कुम्भ prints ५६।५३, 3 ghati off every other sign, so
+# कुम्भ is the 1975 era's; no month start depends on either), 2021 from the 2022, 2025,
+# 2028, 2029 and 2031-2044 books, the rest from the books of their years. The
+# boundaries from 2045 on are bracketed by books of consecutive years
+# (2044/2045, 2059/2060, 2062/2063). The earlier ones fall in unread years
+# and are placed by the published month tables: 2005 anywhere in 2005-2016
+# (2004 कात्तिक rules out earlier), 2017 in 2017-2018 (2018 पुस, 1961-12-15 in
+# every table and calendar, needs the 2020 book's धनु), 2021 in 2021-2022.
+# Book readings, with page numbers and sources, are in
 # data/book_sankrantis.csv; most books are at
 #   https://archive.org/download/2081_20240828/{year}.pdf
 # From 2063 the printed sankrantis are plain SS, with exact sines in the
@@ -535,7 +539,8 @@ SHAPE_2045 = (0.047, -0.140, 0.054, 0.094, 0.004, 0.164, -0.017, -0.075, -0.026,
 SANKRANTI_ERAS = [
     (1975, (-0.713, -0.960, -0.536, -0.106, -0.056, -0.426, -0.687, -0.826, -0.526, -0.129, -0.063, -0.316)),
     (2005, (-0.613, -0.790, -0.386, -0.826, 0.544, 0.414, -0.147, -0.465, 0.004, 0.221, 0.117, -0.206)),
-    (2017, (-0.403, -2.350, -1.926, -2.826, -1.876, -1.166, -0.867, 0.365, 0.594, 1.221, 0.187, -0.056)),
+    (2017, (-0.602, -0.792, -0.288, 0.111, -0.072, -0.253, -0.765, -0.881, -0.900, -0.431, -0.063, -0.306)),
+    (2021, (-0.403, -2.350, -1.926, -2.826, -1.876, -1.166, -0.867, 0.365, 0.594, 1.221, 0.187, -0.056)),
     (2045, tuple(s - 0.43 for s in SHAPE_2045)),
     (2060, SHAPE_2045),
     (2063, (0,) * 12),

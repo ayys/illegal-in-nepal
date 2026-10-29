@@ -147,8 +147,13 @@ sunrise, in ghati (sign 0 = Mesha):
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1986 | −0.76 | −0.93 | −0.55 | −0.10 | −0.04 | −0.34 | | −0.83 | −0.52 | −0.13 | −0.01 | −0.34 |
 | 1987 | −0.78 | −1.00 | −0.56 | −0.10 | −0.00 | −0.46 | −0.66 | −0.75 | −0.50 | −0.12 | −0.11 | −0.37 |
+| 1997 (not modelled) | −0.59 | −0.35 | −0.36 | +0.07 | +0.13 | −0.14 | −0.52 | −0.29 | −0.29 | +0.22 | +0.03 | |
 | 2016 | −0.67 | −0.80 | −0.40 | −0.82 | +0.58 | +0.44 | −0.12 | −0.43 | +0.02 | +0.22 | +0.12 | −0.24 |
+| 2020 | −0.60 | −0.79 | −0.29 | +0.11 | (−0.07) | −0.25 | −0.76 | −0.88 | −0.90 | −0.43 | | −0.31 |
+| 2022 | | −2.32 | −1.92 | −2.86 | | | | | | | | |
+| 2025 | −0.45 | | | −2.88 | | | | | +0.53 | +1.19 | | |
 | 2028 | −0.44 | −2.31 | −1.90 | −2.80 | −1.84 | −1.13 | −0.82 | +0.43 | +0.63 | +1.26 | +0.22 | −0.04 |
+| 2029 | | | | −2.80 | | | | | +0.60 | +1.26 | | |
 | 2033 | | −2.37 | −1.95 | −2.83 | | | −0.85 | +0.42 | +0.58 | +1.22 | +0.18 | −0.12 |
 | 2041 | | −2.39 | −1.97 | −2.85 | | | | +0.40 | | +1.20 | | |
 | 2044 | | −2.37 | −1.94 | −2.81 | | | | +0.40 | | +1.22 | | |
@@ -164,6 +169,17 @@ sunrise, in ghati (sign 0 = Mesha):
 
 (A selection; the 2031–2044, 2061 and 2066–2073 books repeat their
 neighbours to within 2 pala. `research/oldbooks/` has the reading scripts.)
+
+The 2020, 2022, 2025 and 2029 rows come from the archive.org scans once
+thought too coarse to read (pages of about 730 px). Upscaled 2–3 times, the
+sankranti line of the notes column is legible on most pages. Only rows
+whose pala is clear are in the CSV. Left out: the 2020 book's सिंह (२६।२?,
+pala doubtful), its कुम्भ (it prints ५६।५३, 3.2 ghati before every other
+sign's pattern, so a misprint), and the 2022 धनु and मकर (४५।?७, ५।१?).
+The 1997 row is the archive.org book "Bikram Samvat 1997" (its scan ends at
+फाल्गुन, so no मीन). It fits no era and is kept apart, in
+[`data/book_sankrantis_other.csv`](../data/book_sankrantis_other.csv); see
+3.5.
 
 These offsets were measured against the SS Sun computed with the SS's
 interpolated sine table. The generator now uses exact sines (section 7),
@@ -182,12 +198,17 @@ archive.org item `nepali-patro-2028`. See [SOURCES.md](SOURCES.md).
 
 What the readings show:
 
-- **1986–1987 and 2016.** Each has its own per-sign pattern; the 1986 and
-  1987 books agree to within 4 pala in every sign. With no books in between,
-  1986–1987 and 2016 get separate eras.
-- **2028–2044.** One per-sign table, repeated book to book to within
-  2 pala (2028 sits 2 pala later than the rest): Karka −2.82,
-  Makara +1.22.
+- **1986–1987, 2016 and 2020.** Each has its own per-sign pattern; the 1986
+  and 1987 books agree to within 4 pala in every sign. The 2020 book is
+  closest to 1986–1987 (within 22 pala in every sign) and 54 pala earlier
+  than the 2016 book in धनु. Each gets its own era.
+- **2022–2044.** One per-sign table, repeated book to book to within
+  6 pala (2028 sits 2 pala later than the rest): Karka −2.83 (15 books),
+  Makara +1.23 (15 books). The 2022, 2025 and 2029 books, newly read, sit
+  on it; refitting the era to all its readings moves no sign by more than
+  0.8 pala, so the offsets are unchanged. The 2020 book is not on it: its
+  Karka is +0.11, 2.9 ghati from this table's −2.83, so the change of table
+  falls between the 2020 and 2022 books.
 - **2045–2059.** The 2060–2062 shape minus 0.43 ghati (fitted, −0.431).
 - **2060–2062.** A small per-sign shape, mean 0, up to ±0.19.
 - **2063 on.** Plain SS with exact sines, to within about a pala (rms
@@ -199,30 +220,53 @@ What the readings show:
 | From BS | Offset | Read from | Boundary set by |
 |---|---|---|---|
 | 1975 | 1986–1987 table | 1986 and 1987 books | first verified year |
-| 2005 | 2016 table | 2016 book | month tables (any of 2005–2016 fits equally) |
-| 2017 | 2028–2044 table | 2028, 2031–2044 books | month tables (any of 2017–2027 fits equally) |
+| 2005 | 2016 table | 2016 book | month tables (any of 2005–2016 fits; 2004 कात्तिक rules out earlier) |
+| 2017 | 2020 table | 2020 book | month tables (2017 or 2018; 2018 पुस rules out later) |
+| 2021 | 2022–2044 table | 2022, 2025, 2028, 2029, 2031–2044 books | 2020 and 2022 books (2021 or 2022 fits) |
 | 2045 | shape − 0.43 | 2045–2059 books | 2044 and 2045 books |
 | 2060 | shape | 2060–2062 books | 2059 and 2060 books |
 | 2063 | none | 2063–2076 books | 2062 and 2063 books |
 
-The two pre-2045 boundaries fall in years with no book read (1988–2015,
-2017–2027). They are placed where the published month tables are best
-matched. Every split in the ranges shown leaves the same 3 misses in
-1975–2044 against `nepali-datetime`:
+Where no book brackets a boundary to one year, it is placed by the month
+starts that all the online calendars and lookup tables agree on
+(`research/sources/online.csv`, `research/bscmp/starts.json`). Running
+every table over 1986–2028 (each year under each table, scored against
+those witnesses), only six months separate the tables:
+
+| Month | 1975 | 1997 book | 2005 | 2017 | 2021 | Witnesses |
+|---|---|---|---|---|---|---|
+| 1998 असोज | Sep 16 | Sep 17 | Sep 17 | Sep 16 | Sep 16 | Sep 16 (both sites, nepali-datetime) |
+| 2002 भदौ | Aug 17 | Aug 17 | Aug 17 | Aug 17 | Aug 16 | Aug 17 (all three) |
+| 2004 कात्तिक | Oct 17 | Oct 17 | Oct 18 | Oct 17 | Oct 17 | Oct 17 (all three) |
+| 2008 जेठ | May 15 | May 15 | May 15 | May 15 | May 14 | May 15 (all three) |
+| 2018 पुस | Dec 15 | Dec 16 | Dec 16 | Dec 15 | Dec 16 | Dec 15 (all three) |
+| 2024 साउन | Jul 17 | Jul 17 | Jul 16 | Jul 17 | Jul 16 | Jul 16 (all three) |
+
+(1987 असार, 1997 साउन and 2016 मंसिर also separate the 2021 table from the
+rest; their books reject it.) So the 2005 era can't start before 2005, the
+2017 era must start by 2018, and the 2021 era by 2024; the 2020 and 2022
+books pin the last to 2021 or 2022. Each boundary is put at the first year
+after the previous era's last book (2005 is kept where it was).
+
+**2018 पुस, settled.** The 2028–2044 table was used for 2017–2027 because
+no book of those years had been read. It put the धनु sankranti of
+1961-12-16 54 pala past the night midpoint, so पुस started on the 16th,
+against every calendar and table (which say the 15th). The 2020 book
+prints धनुष्यर्कः १३।१६ on 1963-12-16 (p17), a raw offset of −0.90 ghati:
+90 pala earlier than the 2022–2044 table and 54 pala earlier than the 2016
+book. Under its table 2018 पुस starts on the 15th, 36 pala before the
+midpoint. Nothing else in 2014–2023 moves. With that, the misses against
+`nepali-datetime` in 1975–2044 are two:
 
 | Month | Ours | Tables | Margin |
 |---|---|---|---|
 | 1977/7 | 1920-10-17 | 1920-10-16 (nepali-datetime only) | 25 pala past the night midpoint |
 | 1989/8 | 1932-11-16 | 1932-11-15 (nepali-datetime only) | 15 pala past it |
-| 2018/9 | 1961-12-16 | 1961-12-15 (both tables) | 54 pala past it |
 
-The online calendars give our dates for 1977/7 and 1989/8. 2018/9 is the clear
-one: only the 1975 and 2045 eras' tables put it on the 15th, so the 2018 book
-probably follows yet another convention. Each case is worked through in
-[SOURCES.md](SOURCES.md) (phase 3). The 2017–2027 books
-(not yet found in a readable copy) would settle it. The fitted curves the
-model used before had none of these misses, but they were fitted to these
-very tables; the eras now come from the books instead.
+The online calendars give our dates for both. They are worked through in
+[SOURCES.md](SOURCES.md) (phase 3). The fitted curves the model used before
+the books had no misses, but they were fitted to these very tables; the
+eras now come from the books instead.
 
 To reproduce the comparison (needs `nepali-datetime` and `nepali`):
 
@@ -239,7 +283,72 @@ for y in range(1975, 2084):
 `test_book_sankrantis` checks every CSV row against the model to 4 pala.
 That covers each book's scatter about its era's values; the largest are the
 2028 book's 2-pala lean against the other 2028–2044 books and the 2062
-book against the 2060 shape.
+book against the 2060 shape. The largest single residual is the 2031 book's
+मकर (२४।५४ printed, ours 24:50), 4.0 pala.
+
+### 3.5 The 1997 book: a table no era follows
+
+The archive.org "Bikram Samvat 1997" (read for its month starts already)
+prints 11 sankrantis. Against the 1975 era they run 8 to 39 pala late
+(मेष +8, वृष +37, कर्क +11, कन्या +17, वृश्चिक +33, मकर +21), and they
+match neither the 2016 book nor the 2020 book (which agrees with it in मेष,
+मिथुन and कर्क to 4 pala, but is 35–39 pala earlier in वृश्चिक, धनु and
+मकर). Its own month starts are the same under every era, so it tests no
+era.
+
+It is not made an era. Applied to 1998, its कन्या would put 1998 असोज on
+Sep 17 against all three witnesses (Sep 16); applied to 1997 alone, it
+would be a one-year era that changes no date. Instead,
+`research/sources/margins.py` treats it as a possible table for the
+neighbouring unread years (1988–1996 and 1998–2015). That flags only
+1998 असोज, which was at risk already. What the book does show is that the
+books of 1988–2015 did not all follow one table. A month in those years
+with a margin under 40 pala rests on the calendars and tables agreeing
+with us, not on a book.
+
+### 3.6 मकर near sunset: 2031 माघ is the book's own choice
+
+The 2031 book (p22) prints मकरेऽर्कः २४।५४ on the January 14, 1975 row,
+with a दिनमान of २६।५ on that row, and the note "परेद्यु पुण्यकालः" (the
+पुण्यकाल falls the next day). It starts माघ on January 15. Ours is 24:50,
+71.7 pala before sunset, so we start माघ on the 14th. Every hypothesis
+below was tested against all the books:
+
+- **Our sankranti or sunset is off.** No. The book's own numbers put the
+  sankranti 71 pala before its own sunset (26:05 − 24:54), and ours differ
+  from them by 4 pala. No offset, longitude or sunrise convention can move
+  a moment the book itself places 71 pala before its sunset.
+- **A different मकर offset in the 2017 or 2021 era.** No. The 2021 era's
+  15 मकर readings (2025–2044) scatter by 6 pala and include this one.
+- **A different boundary (clock midnight, night midpoint, the sunset rule
+  not yet in force).** All of them keep 24:54 on the 14th, since it falls
+  before sunset.
+- **The sāyaṃ-sandhyā rule** (a मकर sankranti in the 3 ghati of evening
+  twilight counts for that day). It runs the wrong way (after sunset,
+  toward the same day). The 2035 book (२६।५६, 51 pala after sunset) and
+  the 2066 book (51 pala after) both move to the next day against it.
+- **A cutoff before sunset, "a मकर sankranti in the last X ghati of the
+  day counts for the next day".** Within the 2021 era's books it is
+  consistent for 1.2 < X < 10.4 ghati: the nearest kept cases are 2042
+  (15:36, 10.4 ghati before sunset) and 2038 (13:31, 12.5). It flips
+  nothing else there for X up to 3.3 ghati (2027 माघ, no book, is next at
+  3.3). But the later books reject it: 2058 keeps one 3.8 ghati before
+  sunset, 2062 one 1.25 ghati before (24:48 with a दिनमान of 26:03,
+  p21). So the cutoff would have to be a rule of 2021–2044 alone. Its only
+  evidence would be this one book, and it has no text behind it.
+- **The पुण्यकाल note.** 2031 is the only book read that prints a
+  पुण्यकाल day beside a मकर sankranti. The 2035, 2038, 2058 and 2062 pages
+  print the sankranti and "उत्तरायणारम्भ" with no पुण्यकाल note. The
+  Dharmasindhu rule for a daytime मकर sankranti (पुण्यकाल 40 ghati after
+  it) puts nearly all of that window in the next day when the sankranti is
+  one ghati before sunset. That fits the 2031 note, but it fits 2062 just
+  as well (1.25 ghati), and 2062 kept the day.
+
+So no consistent rule gives 2031 and 2062 their printed dates. The rule
+stays, and 2031 माघ stays the one book-read month we don't reproduce
+(`margins.BOOK_DISAGREES`). The case would be settled by one more book of
+the 2017–2044 series with a daytime मकर sankranti in its last 10 ghati:
+2019 (7.5 ghati before sunset), 2023 (5.4) or 2027 (3.3) (none found).
 
 ## 4. Things tried and rejected
 

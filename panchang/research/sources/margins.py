@@ -6,19 +6,22 @@ docs/SOURCES.md ("Month-start margins"), and test_month_start_margins holds
 the generator to it.
 
 The error bound (BOUND_PALA) comes from every printed sankranti we have:
-  - the 198 readings in data/book_sankrantis.csv (books 1986-2076): ours
-    minus book is at most 3.5 pala (1987 सिंह), rms 1.0;
+  - the 224 readings in data/book_sankrantis.csv (books 1986-2076): ours
+    minus book is at most 4.0 pala (2031 मकर), rms 1.1;
   - the 2083 committee book's five sign entries (test_panchanga.SUN_PADAS),
     printed to the minute: within 0.4 minutes (1 pala).
 To that add how far the boundary itself can be off: the books' दिनमान
 differs from ours by up to 3.2 pala (CALIBRATION.md §3.1), which moves
-sunset by as much and the night midpoint by half. 3.5 + 3.2 = 6.7 pala,
-times 1.5 for safety: 10 pala, 4 minutes.
+sunset by as much and the night midpoint by half. 4.0 + 3.2 = 7.2 pala,
+times 1.5 for safety: 11 pala, 4.4 minutes.
 
 That bound holds where a book fixes the era. A year between two books of
-different eras (1988-2015, 2017-2027) could follow either, so each month
-there is also computed with both eras' offsets; a month whose day depends
-on that is at risk whatever its margin. So is a month a book contradicts,
+different eras (1988-2015, 2017-2019, 2021) could follow either, so each
+month there is also computed with both eras' offsets; a month whose day
+depends on that is at risk whatever its margin. Books read for their
+sankrantis but not modelled by any era (data/book_sankrantis_other.csv: the
+1997 book, its own table, up to 39 pala off the 1975 era) count as a
+neighbour too, with their own offsets. So is a month a book contradicts,
 or one every witness puts on another day.
 
 Run from the panchang directory: python3 research/sources/margins.py
@@ -38,7 +41,7 @@ import surya  # noqa: E402
 DATA = ROOT / "data"
 HERE = Path(__file__).resolve().parent
 FIRST, LAST = 1975, 2100
-BOUND_PALA = 10
+BOUND_PALA = 11
 # Read from a book and contradicted by it (docs/VERIFICATION.md, "A book
 # against the model: 2031 माघ"); not in month_starts_verified.csv.
 BOOK_DISAGREES = {(2031, 10): ("1975-01-15", "2031 book p22: पौष गते ३० on Jan 14, माघ 1 on Jan 15")}
@@ -49,12 +52,32 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def other_tables() -> dict:
+    """Book year -> its own per-sign offsets, for the books in
+    book_sankrantis_other.csv. A sign the book doesn't print takes its
+    year's era offset."""
+    out = {}
+    for r in read_csv(DATA / "book_sankrantis_other.csv"):
+        y, sign = int(r["bs_year"]), int(r["sign"])
+        g = y - 57
+        start = panchanga._gregorian_jd(g, 4, 1)
+        _, jd = surya.crossings(surya.true_sun, panchanga.SIGN_WIDTH, start, start + 370)[sign]
+        day = date.fromisoformat(r["sunrise_day"])
+        printed = (int(r["ghati"]) * 60 + int(r["pala"])) / 3600
+        table = out.setdefault(f"{y} book", list(offsets(era_of(y))))
+        table[sign] = (surya.sunrise(day, panchanga.book_horizon(y)) + printed - jd) * 60
+    return {k: tuple(v) for k, v in out.items()}
+
+
 def era_of(bs_year: int) -> int:
     starts = [e[0] for e in panchanga.SANKRANTI_ERAS]
     return max([y for y in starts if y <= bs_year] or starts[:1])
 
 
-def offsets(era: int) -> tuple:
+def offsets(era) -> tuple:
+    """An era's offsets, or an unmodelled book's ("1997 book")."""
+    if isinstance(era, str):
+        return OTHER[era]
     return dict(panchanga.SANKRANTI_ERAS)[era]
 
 
@@ -63,16 +86,19 @@ def sankranti_books() -> set[int]:
     return {int(r["book"]) for r in read_csv(DATA / "book_sankrantis.csv")} | {2082, 2083}
 
 
-def candidate_eras(bs_year: int, books: set[int]) -> list[int]:
+def candidate_eras(bs_year: int, books: set[int]) -> list:
     """The eras a year could follow: those of the nearest read books on
-    either side. One era unless the two differ."""
+    either side, an unmodelled book standing for its own table. One era
+    unless they differ."""
     if bs_year in books:
         return [era_of(bs_year)]
-    before = [y for y in books if y < bs_year]
-    after = [y for y in books if y > bs_year]
-    eras = {era_of(max(before))} if before else set()
-    eras |= {era_of(min(after))} if after else set()
-    return sorted(eras | {era_of(bs_year)})
+    other = {int(k.split()[0]) for k in OTHER}
+    near = []
+    for side in ([y for y in books | other if y < bs_year], [y for y in books | other if y > bs_year]):
+        if side:
+            near.append(max(side) if side[0] < bs_year else min(side))
+    eras = {f"{y} book" if y in other else era_of(y) for y in near}
+    return sorted(eras | {era_of(bs_year)}, key=str)
 
 
 def crossings(bs_year: int) -> list[tuple[int, float]]:
@@ -110,6 +136,9 @@ def day_and_margin(bs_year: int, sign: int, jd: float, era: int) -> tuple[date, 
         start = day if jd <= edges[1] else day + timedelta(days=1)
     nearest = min(edges, key=lambda e: abs(jd - e))
     return start, kind, (jd - nearest) * 3600
+
+
+OTHER = {}
 
 
 def witnesses() -> dict:
@@ -164,6 +193,7 @@ def evidence(first: str, seen: dict) -> str:
 
 
 def rows() -> list[dict]:
+    OTHER.update(other_tables())
     books = sankranti_books()
     seen_all = witnesses()
     sources = books_to_read()
