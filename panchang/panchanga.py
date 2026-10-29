@@ -300,17 +300,41 @@ def planet_events(day: date, gate: int) -> list[dict]:
 
 # Heliacal arcs: how far from the Sun in longitude a planet appears or
 # disappears, in direct and in वक्री motion. These are the Surya Siddhanta's
-# कालांश; the 2083 book's rail hits them to the hour on 7 of its 17 उदय/अस्त
-# (Mercury 14.00° and 12.00°, Saturn 15.00°) and misses the others by days
-# (docs/VERIFICATION.md).
+# कालांश; the 2083 book's rail hits them within 4 minutes on 7 of its 17
+# उदय/अस्त (Mercury 14.00° and 12.00°, Saturn 15.00°) and misses the others
+# by days; the 2082 book follows no constant arc (docs/CALIBRATION.md §9).
 HELIACAL_ARCS = {"mars": (17, 17), "mercury": (14, 12), "jupiter": (11, 11), "venus": (10, 8), "saturn": (15, 15)}
+
+
+def _refine_heliacal(body: str, sign: int, arc: float, jd: float) -> float:
+    """When `body`'s elongation, the planet by ketaki.table_longitude as the
+    rail times it, reaches `arc` on its `sign` side, starting from the linear
+    estimate `jd`; `jd` itself if the search wanders off (a planet at its
+    station, whose elongation barely moves). The linear moment was up to 47
+    minutes off the book (2083 p17); this one is 0-4 minutes early on all
+    seven the arcs reproduce (docs/CALIBRATION.md §9)."""
+    def gap(t: float) -> float:
+        return sign * ((ketaki.table_longitude(body, t) - surya.true_sun(t) + 180) % 360 - 180) - arc
+    t = jd
+    for _ in range(20):
+        g = gap(t)
+        rate = (gap(t + 1e-3) - g) / 1e-3
+        if rate == 0:
+            return jd
+        step = g / rate
+        t -= step
+        if abs(t - jd) > 0.25:
+            return jd
+        if abs(step) < 1e-7:
+            return t
+    return jd
 
 
 def heliacal_events(day: date) -> list[dict]:
     """उदय and अस्त on `day`: the moment a planet's elongation from the Sun
     crosses its arc, east (पूर्व, a morning star) or west (पश्चिम, evening).
-    Growing elongation is उदय, shrinking अस्त. Planet and Sun are linear
-    between this sunrise and the next."""
+    Growing elongation is उदय, shrinking अस्त. The day's स्पष्ट ग्रह rows find
+    the crossing, _refine_heliacal times it."""
     rise, after = ketaki.sunrise(day), ketaki.sunrise(day + timedelta(days=1))
     sun0, sun1 = surya.true_sun(rise), surya.true_sun(after)
     found = []
@@ -326,7 +350,7 @@ def heliacal_events(day: date) -> list[dict]:
         for side, sign in (("पूर्व", -1), ("पश्चिम", 1)):
             f0, f1 = sign * e0 - arc, sign * e1 - arc
             if f0 * f1 < 0 and sign * e0 > 0:
-                jd = rise + f0 / (f0 - f1) * (after - rise)
+                jd = _refine_heliacal(body, sign, arc, rise + f0 / (f0 - f1) * (after - rise))
                 entry = _ending(0, None, jd, day)
                 entry.pop("index")
                 entry.update(body=body, heliacal="उदय" if f1 > f0 else "अस्त", side=side)

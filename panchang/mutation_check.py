@@ -141,6 +141,8 @@ MUTATIONS = [
     ("heliacal venus retro 9", "panchanga.py", '"venus": (10, 8)', '"venus": (10, 9)'),
     ("heliacal at opposition", "panchanga.py", "        if e0 * e1 <= 0:\n", "        if e0 * e1 <= 0 and abs(e0) + abs(e1) < 90:\n"),
     ("august spelling", "panchanga.py", '"जुलाई", "अगस्त",', '"जुलाई", "अगस्ट",'),
+    ("heliacal timed linearly", "panchanga.py", "jd = _refine_heliacal(body, sign, arc, rise + f0 / (f0 - f1) * (after - rise))",
+     "jd = rise + f0 / (f0 - f1) * (after - rise)"),
     ("heliacal udaya/asta swapped", "panchanga.py", 'heliacal="उदय" if f1 > f0 else "अस्त"', 'heliacal="अस्त" if f1 > f0 else "उदय"'),
     ("rashi pravesh order", "panchanga.py", 'RAIL_ORDER = ["sun", "mars", "mercury", "jupiter", "venus", "saturn", "rahu"]',
      'RAIL_ORDER = ["sun", "mercury", "mars", "jupiter", "venus", "saturn", "rahu"]'),
@@ -263,7 +265,6 @@ MUTATIONS = [
 EXPECTED_SURVIVORS: dict[str, str] = {
     "night midpoint tie to later day": "`<=` and `<` differ only when a sankranti lands on the night midpoint "
                                         "to the last bit; the 2066 चैत tie is exact in pala, not in floats",
-    "heliacal rail text": "no Mars उदय/अस्त falls in 2082 or 2083; मङ्गल follows the station lines (p21)",
 }
 
 
