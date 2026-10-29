@@ -26,7 +26,7 @@ python3 mutation_check.py                          # every rule must fail a test
 | Rail planet lines, 2083 pp2-27 (179) | every line found on the same गते; 145/164 within a minute, 78 exact (Rahu 6/6), all within 30″ of position; the misses are Venus near inferior conjunction ([CALIBRATION.md §10](CALIBRATION.md#10-venus-near-inferior-conjunction-open)) |
 | वक्री/मार्गी (13) | exactly the book's 13, none extra; Mars p21 within 8 min, the rest 2-14 hours off (open, each pinned; some printed times contradict the book's own rows, [CALIBRATION.md §8](CALIBRATION.md#8-वक्रीमार्गी-times-open)) | `data/book_rail.csv`, `test_rail.py` |
 | राशि प्रवेश box (22 pages) | 18 exact; the other 4 are where the book's box disagrees with its own rail | `test_rail.py` |
-| उदय/अस्त (17) | exactly the book's 17, none extra; 7 within an hour, 10 one to eight days off, six of them at our clock time a whole number of days away (open, each pinned; [CALIBRATION.md §9](CALIBRATION.md#9-उदयअस्त-the-moment-matches-the-date-often-doesnt)) | `test_rail.py` |
+| उदय/अस्त (17 + 20) | exactly each book's events, none extra. 2083: 7 within 4 minutes; 10 one to eight days off, six of them at our clock a whole number of days away within 10 minutes (20 for one). 2082: none within an hour, its arcs not constant (open, each pinned; [CALIBRATION.md §9](CALIBRATION.md#9-उदयअस्त-the-moment-matches-the-date-often-doesnt)) | `test_rail.py` |
 | Printed text, 2083 pp2, 21 and two पुष्य rows, 11 headers | every cell but 12 (each listed: 1 pala or minute, or 2 at a rounding edge, one misprint, one end the book files a day early) | `test_render.py` |
 | Planet status box (pp2, 27) | both exact | `test_rail.py` |
 | Kundali (21 charts) | 18 exact; on pp16, 17, 24 the book draws a planet at a fortnight end | `test_rail.py` |
@@ -78,14 +78,15 @@ one.
 
 ## Open: उदय and अस्त
 
-The book's heliacal events follow the classic arcs (Mercury 14° direct, 12°
-वक्री; Saturn 15°) to the hour on 7 of 17: 2083 pp3, 5, 8 and 16 (Mercury),
-17 and 23 (Mercury), 25 (Saturn). The other ten are one to eight days off
-with no common rule. Around a single superior conjunction the book's
-Mercury uses 14° on both sides (pp3, 5), around the next 9.4° and 14.75°
-(pp11, 13), and around the one after 12.5° and 8.9° (pp19, 21). Ketaki's
-own criterion (rising-time gaps of 110 पल for Mercury, p290-292) fits only
-4, none of them the arcs' misses consistently.
+The 2083 book's heliacal events follow the classic arcs (Mercury 14° direct,
+12° वक्री; Saturn 15°) on 7 of 17, within 4 minutes: pp3, 5, 8, 16, 17 and
+23 (Mercury), 25 (Saturn). The other ten are one to eight days off; six of
+them are a whole number of days from ours within 10-20 minutes, so the book
+times them as we do and dates them some other way. The 2082 book follows no
+constant arc (Mercury 10.5-17.7°, Venus 5.4° and 5.7°), and none of its 20 is
+within an hour. No date rule tried (time-degrees, a modern ephemeris,
+arcus visionis, Ketaki's पल criterion, sunrise/sunset visibility) does
+better; CALIBRATION.md §9 has the numbers.
 
 ## Book anomalies
 
@@ -147,13 +148,14 @@ checks the result: it breaks each constant, table entry and rule (about
 160 of them) in a scratch copy, and each must fail a book test, or at least
 a snapshot.
 
-Last run: 164 mutations. 158 fail a book test. Four fail only a snapshot:
+Last full run: 164 mutations. 158 fail a book test. Four fail only a snapshot:
 the Saturn मन्दफल and Jupiter शीघ्रफल rows the 2082-83 books never reach,
 Venus's apogee motion (under 0.1″ in two years), and the rail's linear
-fallback near a station. Two survive, as expected:
-
-- a `<=` that differs from `<` only at float equality;
-- the spelling of a Mars उदय/अस्त line, of which there is none in 2082-83.
+fallback near a station. One survives, as expected: a `<=` that differs from
+`<` only at float equality. The उदय/अस्त mutations were rerun since
+(`mutation_check.py heliacal`, 11 with the new "heliacal timed linearly"):
+all fail a book test, including the मङ्गल spelling, which the 2082 book's
+two Mars lines now check.
 
 **`test_surya.py`**: the astronomy primitives.
 
@@ -198,7 +200,7 @@ fallback near a station. Two survive, as expected:
 - At least 145 of 164 within a minute.
 - Exactly the book's 13 stations, each at its documented offset (open but
   pinned).
-- Every उदय/अस्त within an hour, or at its documented offset.
+- Every उदय/अस्त within 5 minutes, or at its documented offset (both books).
 - The राशि प्रवेश, status and kundali boxes.
 
 **`test_render.py`**: the printed text.

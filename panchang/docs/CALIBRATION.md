@@ -451,32 +451,67 @@ prints 11:54. The 2082 Mercury lines contradict the rows outright.
 
 `panchanga.heliacal_events` puts an उदय or अस्त where Ketaki's elongation
 crosses the Surya Siddhanta's arc (Mars 17°, Mercury 14°/12°, Jupiter 11°,
-Venus 10°/8°, Saturn 15°). Seven of the book's 17 are there to the
-minute: the book's elongation at them is 14.00°, 14.00°, 12.00°, 12.01°,
-11.95°, 12.00° and 15.00°.
+Venus 10°/8°, Saturn 15°). The day's स्पष्ट ग्रह rows find the crossing and
+`_refine_heliacal` times it with the planet by `ketaki.table_longitude`, as
+the rail's other lines are timed, against the SS true Sun. Both books'
+rails are read: 2083 in `data/book_rail.csv` (17), 2082 in
+`data/book_heliacal_2082.csv` (20, pp4-26, including two Mars lines).
 
-The other ten are a different kind of miss. For six of the eight Mercury
-and Jupiter ones, the book's clock is ours within 2-42 minutes, and the date
-is off by a whole number of days:
+**The moment.** Linear between the sunrises, the seven 2083 events the arcs
+reproduce were 0.6-5 minutes off and p17's Mercury उदय 47. Timed by
+`table_longitude` all seven are 0.2-3.7 minutes early, and the misses that
+sit a whole number of days away sit closer to it:
 
-| Page | Event | Ours − book |
+| 2083, ours − book | linear (before) | `table_longitude` (now) |
 |---|---|---|
-| 11 | Mercury पूर्व अस्त | −5 days, +2 min |
-| 13 | Mercury पश्चिम उदय | −1 day, +2 min |
-| 19 | Mercury पूर्व अस्त | −3 days, −9 min |
-| 21 | Mercury पश्चिम उदय | +8 days, +15 min |
-| 10 | Jupiter पूर्व उदय | +5 days, −20 min |
-| 24 | Mercury पूर्व उदय | −2 days, +34 min |
+| the seven exact, minutes | −4.4, +2.9, +1.7, +5.2, **+47**, −2.2, −0.6 | −1.4, −2.6, −1.8, −3.2, −3.5, −3.7, −0.2 |
+| p11, p13, p19, p21, p24 Mercury; p10 Jupiter, minutes from a whole day | +2, +2, −10, +15, +34; −20 | −4, −4, −9, −6, −2; −19 |
 
-A random arc would land at a random time of day, so the book times the
-event as we do and dates it some other way. Tested for the date and
-rejected: time-degrees (कालांश, oblique ascension) against the same arcs; a
-modern ephemeris (pyephem) for elongation and for separation with latitude;
-and Ketaki's own लोपदर्शन rule (p290-291: the rising or setting times of the
-planet and the Sun differing by 110, 150, 110, 90, 66, 130 पल for the Moon
-to Saturn, divided by cos φ · cos δ). That rule puts the crossings 1-5
-days from the book's dates, even for the seven exact ones. Open;
-`test_rail.HELIACAL_OPEN` pins the ten offsets.
+So the book times these crossings exactly as we do: six of its ten 2083
+misses are 1, 2, 3, 5, 5 and 8 days from ours within 10 minutes (Jupiter's
+within 20). A random date would put the clock anywhere in the day. The
+seven exact ones are 2.7 minutes early on average, the gap between the
+printed and the geometric sunrise. Shifting every heliacal moment by that
+gap puts Mercury's six within 1.3 minutes but Saturn's 2.5 out. It is a
+constant fitted to seven points with no mechanism, since the planet's own
+lag (`table_longitude` at `jd ± 3 min`) and the Sun's (±10″, ±20″) both
+make the spread worse, so it is not applied.
+
+**The date.** Nothing tried picks the book's day. In 2083 the arcs give the
+day for 7 of 17. The other ten are 1-8 days off (`test_rail.HELIACAL_OPEN`).
+The 2082 book follows no constant arc at all: none of its 20 is within an
+hour of ours (`test_rail.HELIACAL_2082`), and its own elongations at the
+printed moments are Mercury 10.5-17.7° (retrograde पश्चिम अस्त 13.1, 13.9,
+13.4° where 2083 has 12.00° three times), Venus at superior conjunction 5.4°
+and 5.7° (SS 10°), Jupiter 9.2°/7.9°, Mars 17.2°/16.3°, Saturn 15.5°/15.1°.
+Only 2082 p10 sits on a whole arc, Mercury retrograde पूर्व उदय at 14.00°
+(SS 12°). The notice says 2082 was computed from "ज्योतिर्गणितम् तथा केतकी"
+and 2083 from Ketaki alone, so the two books need not share a rule.
+
+By date alone the moment's day is the book's for 7 of 17 in 2083 and 4 of
+20 in 2082, and within a day for 10 of each.
+
+Tried for the date and rejected, on both books unless noted:
+
+| Rule | Result |
+|---|---|
+| Dated by visibility: the arc checked at each sunrise (पूर्व) or sunset (पश्चिम), the event on the last day in the old state | same day 6 of 17 (2083) and 7 of 20 (2082), against 7 and 4 by the moment; within a day 18 of 37 against 20. It redates 2083 p8 and p25, two of the seven exact to the minute |
+| Time-degrees (कालांश): oblique ascension at Kathmandu, Ketaki's planet, at the event's sunrise or sunset | at the book's day, Mercury 7.1-17.9 (2082) and 9.4-16.7 (2083), no constant |
+| The same with a modern ephemeris (pyephem): rising or setting-time gap with latitude | Mercury 7.8-17.9 at the book's day |
+| Arcus visionis (the Sun's altitude when the planet is on the horizon), pyephem | Mercury −6.3° to −16.4°, Venus −3.9° to −6.9° |
+| Elongation or angular separation, pyephem | Mercury 10.4-18.9° |
+| Ketaki's लोपदर्शन rule (p290-291: rising or setting times differing by 110, 150, 110, 90, 66, 130 पल for the Moon to Saturn, divided by cos φ · cos δ) | 2083 only: 1-5 days from the book's dates, even for the seven exact ones |
+| Linear extrapolation from the book's day (the date a coarse search found, the clock solved from that day's rows) | clocks 2-148 minutes off; the true crossing's clock fits far better |
+| A fixed number of days from the conjunction | Mercury's अस्त 4-23 days before, उदय 5-17 after |
+| The book's day as the later (उदय) or earlier (अस्त) of the arc and कालांश crossings | fits p5 and p13, not p21 |
+
+Ketaki's own procedure explains why no moment-based rule works. Its worked
+example (p291) assumes a day, finds the पल gap there, and counts whole days
+to the event by the daily motions ("लब्धानि दिनानि ३"), so the date depends
+on the day the calculator started from. A program that prints the clock of
+the true crossing and the date of such a count would produce exactly the
+2083 pattern. That is the best explanation, but it can't be reproduced
+without the starting days. Open; both books' offsets are pinned.
 
 ## 10. Venus near inferior conjunction: open
 

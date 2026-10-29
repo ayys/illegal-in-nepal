@@ -204,7 +204,7 @@ def components() -> list[dict]:
         {"area": "Tithi / nakshatra / yoga end minutes", "status": "ok", "note": "226/228 exact in 2082 and 2083; the other 2 are 4 s past a half-minute"},
         {"area": "Mars – Saturn spashta", "status": "ok", "note": "ketaki.py: median 0.2–1.8″ over 1841 book values (2082, 2083)"},
         {"area": "Planet rail: entries, stations, राशि प्रवेश", "status": "ok", "note": "179 rail lines (pp2-27) found on their गते, Mars–Saturn 138/164 within a minute; 18/22 boxes exact"},
-        {"area": "Heliacal rising/setting (उदयास्त)", "status": "warn", "note": "Classic arcs: 7/17 book events to the hour, 10 off by days"},
+        {"area": "Heliacal rising/setting (उदयास्त)", "status": "warn", "note": "Classic arcs: 2083 7/17 within 4 min, 10 off by days; 2082 0/20 (no constant arc)"},
         {"area": "Kundali chart", "status": "warn", "note": "Sunrise of the first षष्ठी: 18/21 charts; the book draws the other 3 at a fortnight end"},
         {"area": "Festival / vrat notes column", "status": "fail", "note": "Editorial; optional JSON config"},
         {"area": "Samvatsara, papakshani, papamsha", "status": "ok", "note": "editorial.py; papakshani 50/51 pages, papamsha Mars 80/82, Saturn 32/33"},

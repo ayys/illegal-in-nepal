@@ -304,9 +304,11 @@ arc: Mars 17°, Mercury 14° (12° in वक्री motion), Jupiter 11°, Ven
 (8°), Saturn 15°, the Surya Siddhanta's कालांश. East of the arc on the
 morning side is पूर्व, on the evening side पश्चिम; a growing elongation is
 उदय. A sign change of the elongation is a conjunction or the ±180° wrap at
-opposition, and neither is a crossing. The book follows these to the hour for 7 of its 17 events and misses
-the others by one to eight days with no single rule (Ketaki's own पल
-criterion, p290-292, fits only 4); see VERIFICATION.md.
+opposition, and neither is a crossing. The स्पष्ट ग्रह rows find the day; the
+moment is where the planet by `ketaki.table_longitude`, as the rail times
+it, reaches the arc from the SS true Sun. The 2083 book follows this within
+4 minutes for 7 of its 17 events and dates the others one to eight days off
+with no rule found; the 2082 book uses no constant arc. See VERIFICATION.md.
 
 The first and last pages also print each planet's state at the page's
 first sunrise: "मं.मा.उ." is Mars मार्गी (direct, वक्री व) and उदित (visible,
