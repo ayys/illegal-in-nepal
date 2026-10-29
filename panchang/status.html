@@ -71,12 +71,12 @@
   <details class="card" open>
     <summary>Summary</summary>
   <section class="grid">
-    <div class="card"><h2>Tests</h2><div class="metric tests">PASS<small>98 unittest methods</small></div></div>
+    <div class="card"><h2>Tests</h2><div class="metric tests">PASS<small>100 unittest methods</small></div></div>
     <div class="card"><h2>Year</h2><div class="metric">26<small>fortnight pages · 365 civil days</small></div></div>
     <div class="card"><h2>Limb ends</h2><div class="metric">137/139<small>exact minute match (calibration set)</small></div></div>
     <div class="card"><h2>Sun times</h2><div class="metric">61/66<small>printed sunrise/sunset exact</small></div></div>
     <div class="card"><h2>Dinamana</h2><div class="metric">79/79<small>exact to the pala (Apr–Jan)</small></div></div>
-    <div class="card"><h2>Month starts</h2><div class="metric">53/67<small>BS 1975–2083 book years read · 678/678 months match</small></div></div>
+    <div class="card"><h2>Month starts</h2><div class="metric">60/67<small>BS 1975–2083 book years read · 784/784 months match</small></div></div>
   </section>
   </details>
 
@@ -132,9 +132,9 @@
        (sources in <code>data/month_starts.csv</code>; see <code>docs/VERIFICATION.md</code>). The one open case is
        2093/10, a Makara sankranti about 1 pala after sunset, where Drik sides with nepali-datetime.</p>
     <p>Coverage, BS 1975–2083: of the 67 years with a book in <code>data/sources.csv</code>,
-       53 have their month starts read off the book (<code>data/month_starts_verified.csv</code>),
-       and 678 of those 678 months match the computed date.
-       Not yet read: 1975, 1983, 1986, 1987, 1990, 1991, 1995, 1997, 1999, 2001, 2080, 2081, 2082, 2083.</p>
+       60 have their month starts read off the book (<code>data/month_starts_verified.csv</code>),
+       and 784 of those 784 months match the computed date.
+       Not yet read: 1975, 1983, 1990, 1991, 1995, 1999, 2001.</p>
     <table class="scan"><tr><th>Table</th><th>Years</th><th>Match</th><th></th><th>Table wrong</th><th>Misses (computed vs table)</th></tr><tr><td>nepali-datetime</td><td>BS 1975–2083</td><td>1304/1308</td><td>99.7%</td><td>1/4</td><td style='font-size:.78rem'>1977/7: 10-17 vs 10-16, 1989/8: 11-16 vs 11-15, 1993/4: 07-15 vs 07-16 ✓, 2018/9: 12-16 vs 12-15</td></tr><tr><td>py-nepali</td><td>BS 2000–2083</td><td>1006/1008</td><td>99.8%</td><td>1/2</td><td style='font-size:.78rem'>2018/9: 12-16 vs 12-15, 2062/2: 05-15 vs 05-14 ✓</td></tr><tr><td>nepali-datetime</td><td>BS 2084–2100</td><td>139/204</td><td>68.1%</td><td>64/65</td><td style='font-size:.78rem'>2084/3: 06-16 vs 06-15 ✓, 2084/5: 08-18 vs 08-17 ✓, 2084/6: 09-18 vs 09-17 ✓, 2084/7: 10-18 vs 10-17 ✓, 2084/8: 11-17 vs 11-16 ✓, 2084/9: 12-17 vs 12-16 ✓, 2084/10: 01-15 vs 01-14 ✓, 2085/1: 04-14 vs 04-13 ✓, 2085/6: 09-17 vs 09-16 ✓, 2085/12: 03-14 vs 03-15 ✓, 2086/2: 05-15 vs 05-14 ✓, 2086/4: 07-17 vs 07-16 ✓, 2086/7: 10-18 vs 10-17 ✓, 2086/8: 11-17 vs 11-16 ✓, 2086/10: 01-15 vs 01-14 ✓, 2087/5: 08-18 vs 08-17 ✓, 2087/6: 09-18 vs 09-17 ✓, 2087/11: 02-13 vs 02-14 ✓, 2087/12: 03-15 vs 03-16 ✓, 2088/1: 04-14 vs 04-15 ✓ …</td></tr><tr><td>py-nepali</td><td>BS 2084–2099</td><td>192/192</td><td>100.0%</td><td>0/0</td><td style='font-size:.78rem'></td></tr></table>
   </details>
 
@@ -248,7 +248,9 @@ test_heliacal_offsets (test_rail.RailTest.test_heliacal_offsets) ... ok
 test_kundali (test_rail.RailTest.test_kundali) ... ok
 test_rail_minutes (test_rail.RailTest.test_rail_minutes) ... ok
 test_rail_text (test_rail.RailTest.test_rail_text) ... ok
+test_station_rule (test_rail.RailTest.test_station_rule) ... ok
 test_stations (test_rail.RailTest.test_stations) ... ok
+test_stations_2082 (test_rail.RailTest.test_stations_2082) ... ok
 test_status_boxes (test_rail.RailTest.test_status_boxes) ... ok
 test_belantar_text (test_render.RenderTest.test_belantar_text) ... ok
 test_day_rows (test_render.RenderTest.test_day_rows) ... ok
@@ -261,7 +263,7 @@ test_book_2083 (test_snapshot.SnapshotTest.test_book_2083) ... ok
 test_planets_1970_2100 (test_snapshot.SnapshotTest.test_planets_1970_2100) ... ok
 
 ----------------------------------------------------------------------
-Ran 98 tests in 23.066s
+Ran 100 tests in 24.654s
 
 OK
 </pre>

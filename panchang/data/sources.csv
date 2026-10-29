@@ -34,11 +34,11 @@ bs_year,kind,source,url,status,readable,note
 1985,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1985&month=Baishakh,online,yes,same data as nepali-calendar.com
 1985,online,nepali-calendar.com,https://nepali-calendar.com/1985/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1985,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1986,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-3-127,local,yes,sankrantis read; दिनमान fits Kathmandu
+1986,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-3-127,local,yes,sankrantis and month starts read; दिनमान fits Kathmandu
 1986,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1986&month=Baishakh,online,yes,same data as nepali-calendar.com
 1986,online,nepali-calendar.com,https://nepali-calendar.com/1986/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1986,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1987,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-6-123,local,yes,sankrantis read; दिनमान fits Kathmandu
+1987,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-6-123,local,yes,sankrantis and month starts read; दिनमान fits Kathmandu
 1987,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1987&month=Baishakh,online,yes,same data as nepali-calendar.com
 1987,online,nepali-calendar.com,https://nepali-calendar.com/1987/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1987,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
@@ -72,7 +72,7 @@ bs_year,kind,source,url,status,readable,note
 1996,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1996&month=Baishakh,online,yes,same data as nepali-calendar.com
 1996,online,nepali-calendar.com,https://nepali-calendar.com/1996/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1996,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1997,printed,archive.org: Bikram Samvat 1997,https://archive.org/details/BikramSamvat1997,online,unchecked,
+1997,printed,archive.org: Bikram Samvat 1997,https://archive.org/details/BikramSamvat1997,local,yes,month starts read (to फाल्गुन; the scan ends there)
 1997,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1997&month=Baishakh,online,yes,same data as nepali-calendar.com
 1997,online,nepali-calendar.com,https://nepali-calendar.com/1997/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1997,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
@@ -475,24 +475,24 @@ bs_year,kind,source,url,status,readable,note
 2079,online,nepali-calendar.com,https://nepali-calendar.com/2079/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2079,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2079,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
-2080,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2080,https://archive.org/details/surya-panchanga-2080-vs,online,unchecked,private almanac
+2080,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2080,https://archive.org/details/surya-panchanga-2080-vs,local,yes,private almanac; month starts read from the सूर्य पञ्चाङ्ग
 2080,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2080&month=Baishakh,online,yes,same data as nepali-calendar.com
 2080,online,nepali-calendar.com,https://nepali-calendar.com/2080/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2080,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2080,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
-2081,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2081,https://archive.org/details/Nepali-panchanga-2081-vs,online,unchecked,private almanac
-2081,printed,archive.org: सूर्य पञ्चाङ्ग सजिलो पात्रो 2081,https://archive.org/download/2081_20240828/सूर्य_पञ्चाङ्ग_विक्रम_संवत्_2081२०८१_सजिलो_पात्रो.pdf,online,unchecked,private almanac
+2081,printed,archive.org: तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2081,https://archive.org/details/Nepali-panchanga-2081-vs,local,yes,private almanac; month starts read from the तोयनाथ पञ्चाङ्ग
+2081,printed,archive.org: सूर्य पञ्चाङ्ग सजिलो पात्रो 2081,https://archive.org/download/2081_20240828/सूर्य_पञ्चाङ्ग_विक्रम_संवत्_2081२०८१_सजिलो_पात्रो.pdf,local,yes,private almanac; month starts read
 2081,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2081&month=Baishakh,online,yes,same data as nepali-calendar.com
 2081,online,nepali-calendar.com,https://nepali-calendar.com/2081/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2081,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2081,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
-2082,committee,राष्ट्रिय पञ्चाङ्ग 2082,https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf,local,yes,read in detail (test_panchanga)
+2082,committee,राष्ट्रिय पञ्चाङ्ग 2082,https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf,local,yes,read in detail (test_panchanga); month starts read
 2082,printed,archive.org: Nepali Panchanga 2082 collection,https://archive.org/details/NepaliPanchanga2082,online,unchecked,private almanac
 2082,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2082&month=Baishakh,online,yes,same data as nepali-calendar.com
 2082,online,nepali-calendar.com,https://nepali-calendar.com/2082/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2082,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2082,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
-2083,committee,राष्ट्रिय पञ्चाङ्ग 2083 (FORMAT-2083-A),https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf,local,yes,read in detail
+2083,committee,राष्ट्रिय पञ्चाङ्ग 2083 (FORMAT-2083-A),https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf,local,yes,read in detail; month starts read
 2083,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2083&month=Baishakh,online,yes,same data as nepali-calendar.com
 2083,online,nepali-calendar.com,https://nepali-calendar.com/2083/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2083,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,

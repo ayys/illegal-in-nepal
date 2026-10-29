@@ -33,9 +33,9 @@ def add(year, kind, source, url, status, readable, note=""):
 
 # ---- The committee's books ----------------------------------------------------
 add(2082, "committee", "राष्ट्रिय पञ्चाङ्ग 2082", "https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf",
-    "local", "yes", "read in detail (test_panchanga)")
+    "local", "yes", "read in detail (test_panchanga); month starts read")
 add(2083, "committee", "राष्ट्रिय पञ्चाङ्ग 2083 (FORMAT-2083-A)",
-    "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf", "local", "yes", "read in detail")
+    "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf", "local", "yes", "read in detail; month starts read")
 
 # ---- archive.org "Nepali patro collection" (item 2081_20240828) ---------------
 COLLECTION = [2016, 2020, 2022, 2025, 2028, 2029, 2031, 2032, 2033] + list(range(2035, 2070)) + list(range(2071, 2080))
@@ -51,7 +51,7 @@ for y in COLLECTION:
         "local" if local else "online", readable, note)
 add(2081, "printed", "archive.org: सूर्य पञ्चाङ्ग सजिलो पात्रो 2081",
     "https://archive.org/download/2081_20240828/सूर्य_पञ्चाङ्ग_विक्रम_संवत्_2081२०८१_सजिलो_पात्रो.pdf",
-    "online", "unchecked", "private almanac")
+    "local", "yes", "private almanac; month starts read")
 
 # ---- Other archive.org uploads ------------------------------------------------
 OTHER_IA = [
@@ -77,9 +77,14 @@ OTHER_IA = [
     (2081, "Nepali-panchanga-2081-vs", "तोयनाथ/सूर्य/हिमाल पञ्चाङ्ग 2081"),
     (2082, "NepaliPanchanga2082", "Nepali Panchanga 2082 collection"),
 ]
+# Downloaded to research/oldbooks/ia<YEAR> and their month starts read.
+IA_READ = {"BikramSamvat1997": "month starts read (to फाल्गुन; the scan ends there)",
+           "surya-panchanga-2080-vs": "month starts read from the सूर्य पञ्चाङ्ग",
+           "Nepali-panchanga-2081-vs": "month starts read from the तोयनाथ पञ्चाङ्ग"}
 for y, ident, title in OTHER_IA:
-    add(y, "printed", f"archive.org: {title}", f"https://archive.org/details/{ident}", "online", "unchecked",
-        "private almanac" if y >= 2073 else "")
+    note = "; ".join(n for n in ("private almanac" if y >= 2073 else "", IA_READ.get(ident, "")) if n)
+    add(y, "printed", f"archive.org: {title}", f"https://archive.org/details/{ident}",
+        "local" if ident in IA_READ else "online", "yes" if ident in IA_READ else "unchecked", note)
 
 # ---- British Library EAP1485 ---------------------------------------------------
 # Catalogue from research/oldbooks/eap1485.txt (a crawl of the IIIF manifests).
@@ -97,7 +102,8 @@ EAP = [
     (2001, "EAP1485-1-3-9", "विसं २००१ को पात्रो", "handwritten"),
     (2016, "EAP1485-1-3-45", "विसं २०१६ को छाया पात्रो", "printed"),
 ]
-EAP_NOTES = {"EAP1485-1-3-127": "sankrantis read; दिनमान fits Kathmandu", "EAP1485-1-6-123": "sankrantis read; दिनमान fits Kathmandu",
+EAP_NOTES = {"EAP1485-1-3-127": "sankrantis and month starts read; दिनमान fits Kathmandu",
+             "EAP1485-1-6-123": "sankrantis and month starts read; दिनमान fits Kathmandu",
              "EAP1485-1-3-77": "computed for far-western Nepal (~81° E), not Kathmandu",
              "EAP1485-1-3-45": "sankrantis read; दिनमान fits Kathmandu"}
 for y, pid, title, kind in EAP:
