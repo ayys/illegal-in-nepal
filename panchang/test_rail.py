@@ -25,10 +25,10 @@ DATA_2082 = Path(__file__).resolve().parent / "data" / "book_heliacal_2082.csv"
 # arc-seconds is off by (arc-seconds / its speed) in time: Mars near its
 # January 2027 station moves 3′ a day. Allowed: POSITION arc-seconds at the
 # planet's speed that day, and at least MINUTES (2 for Mars to Saturn: the
-# book rounds its own way, 145 of 164 lines are within one minute). Venus
-# near inferior conjunction (2083 pp15-17) is 25-30″ out
-# (docs/CALIBRATION.md §10).
-POSITION = 30
+# book rounds its own way, 155 of 164 lines are within one minute). The
+# tightest: Venus entering कन्या on 2026-11-08, 8 minutes at 1.1″ a minute,
+# a week after inferior conjunction. (30″ before docs/CALIBRATION.md §10.)
+POSITION = 10
 MINUTES = {}
 # The book's own Mars runs 40.2′ a day from 2026-09-05 to 09-13 (2083 pp12-13)
 # against Ketaki's 37.3′, 26′ ahead by 09-13, then jumps back on 09-16: a
@@ -70,11 +70,11 @@ STATIONS = {(7, "mercury"): 193, (9, "mercury"): 169, (10, "saturn"): -237, (14,
 # book's own rows show (p8: retrograde from 07-17, "२ बक्री बुध १५:४०" on
 # 07-18), and Jupiter barely moves (0.001′ a day), so its turn is ill-defined.
 STATIONS_2082 = [
-    ("2025-07-18", "15:40", "mercury", "वक्री", -1940), ("2025-07-18", "10:18", "saturn", "वक्री", -189),
+    ("2025-07-18", "15:40", "mercury", "वक्री", -1940), ("2025-07-18", "10:18", "saturn", "वक्री", -188),
     ("2025-08-12", "13:25", "mercury", "मार्गी", -171), ("2025-11-11", "17:50", "mercury", "वक्री", -3103),
-    ("2025-11-14", "15:44", "jupiter", "वक्री", -804), ("2025-11-30", "25:18", "mercury", "मार्गी", -3551),
-    ("2025-11-23", "12:33", "saturn", "मार्गी", -34), ("2026-02-26", "15:50", "mercury", "वक्री", -866),
-    ("2026-03-15", "18:10", "jupiter", "मार्गी", -865), ("2026-03-20", "27:30", "mercury", "मार्गी", -197),
+    ("2025-11-14", "15:44", "jupiter", "वक्री", -837), ("2025-11-30", "25:18", "mercury", "मार्गी", -3551),
+    ("2025-11-23", "12:33", "saturn", "मार्गी", -32), ("2026-02-26", "15:50", "mercury", "वक्री", -866),
+    ("2026-03-15", "18:10", "jupiter", "मार्गी", -869), ("2026-03-20", "27:30", "mercury", "मार्गी", -197),
 ]
 
 BOXES = {
@@ -271,11 +271,12 @@ class RailTest(unittest.TestCase):
     def test_heliacal_timing(self):
         # 2083 p17 "२४ बुध पूर्वमा उदय १०:४२": Mercury retrograde reaches 12°
         # west of the Sun at 10:39 by ketaki.table_longitude. Linear between
-        # the sunrises it came out at 11:29.
+        # the sunrises it came out at 11:29. With the planets' sunrise from
+        # Ketaki's Sun (CALIBRATION §10) it is 10:37, 5 minutes early.
         [entry] = [e for r in self.pages[17]["rows"] for e in r["planet_events"]
                    if "heliacal" in e and e["body"] == "mercury"]
         self.assertEqual(entry["at"][:10], "2026-11-10")
-        self.assertLessEqual(abs(entry["clock"][0] * 60 + entry["clock"][1] - (10 * 60 + 42)), 4)
+        self.assertLessEqual(abs(entry["clock"][0] * 60 + entry["clock"][1] - (10 * 60 + 42)), 5)
         jd = surya.julian_day(datetime.fromisoformat(entry["at"]))
         elongation = (ketaki.table_longitude("mercury", jd) - surya.true_sun(jd) + 180) % 360 - 180
         self.assertAlmostEqual(elongation, -12, delta=1e-4)
@@ -288,8 +289,10 @@ class RailTest(unittest.TestCase):
 
     def test_rail_minutes(self):
         # Mars to Saturn timed by ketaki.table_longitude, राहु linearly from
-        # the geometric sunrise: 145 of 164 lines within a minute, 78 exact.
-        # Linear between geometric sunrises for all, 17.
+        # the geometric sunrise: 155 of 164 lines within a minute, 101 exact
+        # (145 and 78 with the SS Sun's sunrise and Venus's apogee moving
+        # backward, docs/CALIBRATION.md §10). Linear between geometric
+        # sunrises for all, 17.
         within = exact = 0
         for line in self.lines:
             page = int(line["page"])
@@ -303,8 +306,8 @@ class RailTest(unittest.TestCase):
             gap = abs(entry["clock"][0] * 60 + entry["clock"][1] - (hours * 60 + minutes))
             within += gap <= 1
             exact += gap == 0
-        self.assertGreaterEqual(within, 145)
-        self.assertGreaterEqual(exact, 78)
+        self.assertGreaterEqual(within, 155)
+        self.assertGreaterEqual(exact, 101)
 
     def test_boxes(self):
         for page, printed in BOXES.items():

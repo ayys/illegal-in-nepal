@@ -101,7 +101,7 @@ class WorkedExampleTest(unittest.TestCase):
 
 class BookTest(unittest.TestCase):
     # Hand-read values, arc-seconds: the books print whole seconds.
-    TOLERANCE = 4
+    TOLERANCE = 2
 
     def test_hand_read(self):
         for body, values in residuals("hand").items():
@@ -111,17 +111,48 @@ class BookTest(unittest.TestCase):
 
     def test_ocr(self):
         # (median, 90th percentile) bounds, arc-seconds, over two years.
-        bounds = {"saturn": (1, 1), "jupiter": (1, 1), "mars": (1.5, 3), "venus": (2, 7), "mercury": (3, 6), "rahu": (0.5, 1)}
+        bounds = {"saturn": (0.5, 1), "jupiter": (0.5, 1), "mars": (0.5, 1), "venus": (0.5, 1), "mercury": (0.5, 1), "rahu": (0.5, 1)}
         for body, values in residuals("ocr").items():
             errors = sorted(abs(e) for _, e in values)
             with self.subTest(body=body, n=len(errors)):
                 self.assertGreater(len(errors), 300)
                 self.assertLessEqual(statistics.median(errors), bounds[body][0])
                 self.assertLessEqual(errors[int(len(errors) * 0.9)], bounds[body][1])
+                if body == "venus":
+                    # Near inferior conjunction too, where the शीघ्र row is
+                    # 2.36 times steeper than the planet (25.5″ before
+                    # docs/CALIBRATION.md §10).
+                    self.assertLessEqual(errors[-1], 4)
                 if body in ("jupiter", "saturn"):
                     # Every one within the printing's rounding (the कर्ष year,
                     # ketaki.solar_shaka).
                     self.assertLessEqual(errors[-1], 1)
+
+
+class InferiorConjunctionTest(unittest.TestCase):
+    # 2083 p16, read off the page: Venus three days after inferior
+    # conjunction, 15″ below the SS Sun's sunrise and the backward apogee.
+    PRINTED = {date(2026, 10, 27): "6:5:30:39", date(2026, 10, 28): "6:5:5:2",
+               date(2026, 10, 29): "6:4:39:30", date(2026, 10, 30): "6:4:14:5"}
+
+    def test_venus_p16(self):
+        for day, printed in self.PRINTED.items():
+            with self.subTest(day=day):
+                self.assertLessEqual(abs(seconds(degrees(printed), ketaki.at_sunrise("venus", day))), 3)
+
+    def test_apogee_moves_forward(self):
+        # Ketaki p52 has Venus's apogee move backward; the books' moves
+        # forward, 28.5″ a चक्र like the text's rate.
+        self.assertEqual(ketaki.APOGEE_PER_CYCLE["venus"], 28.5)
+        self.assertGreater(ketaki.apogee("venus", surya.sunrise(date(2026, 10, 24))), ketaki.APOGEE_AT_EPOCH["venus"])
+
+    def test_sunrise_with_ketaki_sun(self):
+        # Later than the SS Sun's sunrise without refraction by about
+        # 1.3 sin k minutes: k near 270° in April, near 110° in October.
+        def minutes(day):
+            return (ketaki.sunrise(day) - surya.sunrise(day, surya.GEOMETRIC)) * 1440
+        self.assertAlmostEqual(minutes(date(2025, 4, 14)), -1.08, delta=0.05)
+        self.assertAlmostEqual(minutes(date(2026, 10, 24)), 1.31, delta=0.05)
 
 
 class InterpolationTest(unittest.TestCase):

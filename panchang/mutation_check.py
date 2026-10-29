@@ -192,7 +192,10 @@ MUTATIONS = [
     ("sun equation no e2", "ketaki.py", "SUN_EQUATION = (115.2, 1.2)", "SUN_EQUATION = (115.2, 0.0)"),
     ("sun equation e2 sign", "ketaki.py", "SUN_EQUATION = (115.2, 1.2)", "SUN_EQUATION = (115.2, -1.2)"),
     ("sun at true sunrise", "ketaki.py", "    return _sun(mean_sunrise(jd))", "    return _sun(jd)"),
-    ("planets at refracted sunrise", "ketaki.py", "return surya.sunrise(day, surya.GEOMETRIC)", "return surya.sunrise(day)"),
+    ("planets at the SS sunrise", "ketaki.py", "    jd = surya.local_julian_day(day, 6.0)\n    lat", "    return surya.sunrise(day, surya.GEOMETRIC)\n    lat"),
+    ("planets at refracted sunrise", "ketaki.py", "half_day = math.degrees(math.acos(-math.tan(lat) * math.tan(declination)))",
+     "half_day = math.degrees(math.acos((math.sin(math.radians(-34 / 60)) - math.sin(lat) * math.sin(declination)) / (math.cos(lat) * math.cos(declination))))"),
+    ("sunrise with the SS mean sun", "ketaki.py", 'equation = -((surya.norm(mean("sun", jd) + shift', "equation = -((surya.norm(surya.mean_sun(jd) + shift"),
     ("mercury manda 30 = 97", "ketaki.py", '"mercury": [0, 32, 65, 96,', '"mercury": [0, 32, 65, 97,'),
     ("mars manda entry", "ketaki.py", '"mars": [0, 17, 33, 48, 63, 76,', '"mars": [0, 17, 33, 48, 63, 77,'),
     ("jupiter manda entry", "ketaki.py", '"jupiter": [0, 9, 18, 26, 34, 41,', '"jupiter": [0, 9, 18, 26, 34, 42,'),
@@ -213,7 +216,7 @@ MUTATIONS = [
     ("karsha formula", "ketaki.py", "f = (b / 9) * (20 - b / 9)", "f = (b / 9) * (21 - b / 9)"),
     ("mars mean motion", "ketaki.py", '"mars": 10 / 19 - 10 / (73 * 60),', '"mars": 10 / 19 - 10 / (74 * 60),'),
     ("mercury epoch", "ketaki.py", '"mercury": _arc(1, 22, 30),', '"mercury": _arc(1, 22, 31),'),
-    ("venus apogee motion", "ketaki.py", '"venus": -28.5,', '"venus": 28.5,'),
+    ("venus apogee backward", "ketaki.py", '"venus": 28.5,', '"venus": -28.5,'),
     ("table longitude without shift", "ketaki.py",
      "return _shighra(body, jd + rise - printed, _sun(mean_sunrise(rise) + jd - printed))",
      "return _shighra(body, jd, _sun(mean_sunrise(rise) + jd - printed))"),
@@ -265,6 +268,8 @@ MUTATIONS = [
 EXPECTED_SURVIVORS: dict[str, str] = {
     "night midpoint tie to later day": "`<=` and `<` differ only when a sankranti lands on the night midpoint "
                                         "to the last bit; the 2066 चैत tie is exact in pala, not in floats",
+    "rail day from geometric sunrise": "the planets' sunrise is 1.4-3.9 minutes after the printed one, and no "
+                                       "boundary in 2083 falls in between (with the SS Sun's, 2.7, one did)",
 }
 
 

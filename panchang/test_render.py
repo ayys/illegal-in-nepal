@@ -166,10 +166,11 @@ class RenderTest(unittest.TestCase):
                         self.assertEqual(got[j], cell)
 
     def test_graha_row(self):
-        # 2083 p21, पौष २४ (Jan 8, 2027): Mars to Saturn as printed.
+        # 2083 p21, पौष २४ (Jan 8, 2027): Mars to Saturn as printed, but for
+        # Mars, ४:१६:२६:४१ in the book: ours is 40.45″, 0.55″ below it.
         html = render.graha_table(self.pages[21]["rows"])
         first = cells(re.findall(r"<tr>(.*?)</tr>", html)[1])
-        self.assertEqual(first[2:7], ["४:१६:२६:४१", "८:२७:१४:४७", "४:१:५९:२७", "७:७:९:३५", "११:१४:१६:५०"])
+        self.assertEqual(first[2:7], ["४:१६:२६:४०", "८:२७:१४:४७", "४:१:५९:२७", "७:७:९:३५", "११:१४:१६:५०"])
         self.assertEqual(first[-1], "२४")
 
     def test_belantar_text(self):

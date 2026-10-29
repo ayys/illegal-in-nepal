@@ -20,9 +20,10 @@ The method, step by step:
    distances (p180-181). Mercury and Venus: true Sun ± फल; Mars, Jupiter and
    Saturn: planet ∓ फल.
 
-Five conventions are not in the text and were found from the books' स्पष्ट
-ग्रह tables (docs/CALIBRATION.md, "Ketaki planets"): the planets at
-Kathmandu sunrise without refraction but the Sun of step 4 at mean sunrise;
+Six conventions are not in the text and were found from the books' स्पष्ट
+ग्रह tables (docs/CALIBRATION.md §5 and §10): the planets at Kathmandu
+sunrise without refraction, worked out with Ketaki's own Sun, but the Sun of
+step 4 at mean sunrise; Venus's apogee moving forward, not backward;
 the Sun's मन्दफल by a two-term formula instead of its table; Saturn's optional short-period terms (p159)
 left out; Mars's distance by the cosine of verse 8, unrounded; Mercury's by
 the table of verses 11-13.
@@ -87,8 +88,12 @@ PER_DAY = {
     "venus": 8 / 5 + 1 / (8 * 60) + 1 / (6 * 3600),
     "saturn": 1 / 30 + 1 / (132 * 60),
 }
-# p51: apogee motion in arc-seconds per चक्र. Venus's moves backward (p52).
-APOGEE_PER_CYCLE = {"sun": 225, "mars": 321, "mercury": 117, "jupiter": 126, "venus": -28.5, "saturn": 303}
+# p51: apogee motion in arc-seconds per चक्र. Ketaki has Venus's move
+# backward (p52); the books move it forward like the others. Backward, their
+# Venus is up to 13″ off near inferior conjunction, where the शीघ्र row is
+# steepest: an apogee 7′ behind theirs, as the two motions are by 2026.
+# Forward: worst 3.3″ (docs/CALIBRATION.md §10).
+APOGEE_PER_CYCLE = {"sun": 225, "mars": 321, "mercury": 117, "jupiter": 126, "venus": 28.5, "saturn": 303}
 
 # मन्दफल at 0°, 10°, … 180° of the मन्दकेन्द्र: the Sun in कला (p95), the
 # planets in असु (0.1°, p156-158). Beyond 180° the row is read backwards with
@@ -166,10 +171,27 @@ def apogee(body: str, jd: float) -> float:
 
 def sunrise(day: date) -> float:
     """The moment the books' स्पष्ट ग्रह are for: Kathmandu sunrise without
-    refraction (the Sun's centre on the horizon), 2.7-2.8 minutes after the
-    refracted sunrise the book prints. Against 1841 printed values this
-    beats the refracted sunrise for every planet (Mercury 90%: 43″ → 37″)."""
-    return surya.sunrise(day, surya.GEOMETRIC)
+    refraction (the Sun's centre on the horizon), with Ketaki's own Sun, mean
+    and true, in the equation of time and the declination where the printed
+    sunrise has the SS Sun's. Ketaki's equation of centre is 115′ to the
+    SS's 130′, so this sunrise is 0.1 + 1.3 sin k minutes after the SS one
+    without refraction (k the Sun's मन्दकेन्द्र), 1.4-3.9 minutes after the
+    refracted sunrise the book prints. Against 1841 printed values the SS
+    Sun's sunrise left a 1.4-1.5 minute × sin k timing error in every planet;
+    with Ketaki's Sun, Mercury's median goes 1.85″ → 0.32″, Mars's 0.91″ →
+    0.26″ (docs/CALIBRATION.md §10)."""
+    jd = surya.local_julian_day(day, 6.0)
+    lat = math.radians(surya.LATITUDE)
+    for _ in range(6):
+        shift, eps = surya.lahiri(jd), surya.obliquity(jd)
+        true = surya.norm(_sun(jd) + shift)
+        right_ascension = surya._right_ascension(true, eps)
+        equation = -((surya.norm(mean("sun", jd) + shift - right_ascension) + 180) % 360 - 180) * 4
+        declination = surya._declination(true, eps)
+        half_day = math.degrees(math.acos(-math.tan(lat) * math.tan(declination))) * 4
+        noon = 12 * 60 + equation + (86.25 - surya.LONGITUDE) * 4
+        jd = surya.local_julian_day(day, (noon - half_day) / 60)
+    return jd
 
 
 def at_sunrise(body: str, day: date) -> float:

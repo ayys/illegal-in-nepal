@@ -246,7 +246,7 @@ def planet_events(day: date, gate: int) -> list[dict]:
     one, and "again" when a planet in वक्री motion re-enters a division it has
     left (printed पुनः; 2083 p21 "२ पुनःपू.फा. १ मा मंगल"). The day runs from
     the printed sunrise; Mars to Saturn are timed by ketaki.table_longitude,
-    Rahu linearly from the geometric sunrise.
+    Rahu linearly from the planets' sunrise.
     """
     rise, after = surya.sunrise(day), surya.sunrise(day + timedelta(days=1))
     events = []
@@ -261,8 +261,10 @@ def planet_events(day: date, gate: int) -> list[dict]:
                 continue
             if body == "rahu":
                 # Linear between the rows, which the book runs from the
-                # geometric sunrise for राहु: all six of its lines in 2083 to
-                # the minute or one off (from the printed sunrise, 2-3 early).
+                # planets' sunrise (ketaki.sunrise) for राहु: all six of its
+                # lines in 2083 to the minute or one off, as from the SS
+                # Sun's sunrise without refraction (from the printed one,
+                # 2-3 early).
                 start, end = ketaki.sunrise(day), ketaki.sunrise(day + timedelta(days=1))
                 jd = start + ahead / abs(step) * (end - start)
             else:
@@ -300,7 +302,7 @@ def planet_events(day: date, gate: int) -> list[dict]:
 
 # Heliacal arcs: how far from the Sun in longitude a planet appears or
 # disappears, in direct and in वक्री motion. These are the Surya Siddhanta's
-# कालांश; the 2083 book's rail hits them within 4 minutes on 7 of its 17
+# कालांश; the 2083 book's rail hits them within 6 minutes on 7 of its 17
 # उदय/अस्त (Mercury 14.00° and 12.00°, Saturn 15.00°) and misses the others
 # by days; the 2082 book follows no constant arc (docs/CALIBRATION.md §9).
 HELIACAL_ARCS = {"mars": (17, 17), "mercury": (14, 12), "jupiter": (11, 11), "venus": (10, 8), "saturn": (15, 15)}
@@ -311,7 +313,7 @@ def _refine_heliacal(body: str, sign: int, arc: float, jd: float) -> float:
     rail times it, reaches `arc` on its `sign` side, starting from the linear
     estimate `jd`; `jd` itself if the search wanders off (a planet at its
     station, whose elongation barely moves). The linear moment was up to 47
-    minutes off the book (2083 p17); this one is 0-4 minutes early on all
+    minutes off the book (2083 p17); this one is 0-6 minutes early on all
     seven the arcs reproduce (docs/CALIBRATION.md §9)."""
     def gap(t: float) -> float:
         return sign * ((ketaki.table_longitude(body, t) - surya.true_sun(t) + 180) % 360 - 180) - arc
