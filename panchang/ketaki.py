@@ -324,38 +324,18 @@ def longitude(body: str, jd: float) -> float:
     return surya.norm(a + step * (jd - rise) / (after - rise))
 
 
-def continuous(body: str, jd: float) -> float:
-    """`body` at any moment by the tables themselves: the heliocentric planet
-    at `jd`, the Sun linear between the sunrises either side. Unlike
-    `longitude` this keeps the kinks where a केन्द्र crosses a 10° row, which
-    is where the tables turn a planet वक्री or मार्गी."""
-    day = surya.from_julian_day(jd).date()
-    rise = sunrise(day)
-    if jd < rise:
-        day -= timedelta(days=1)
-        rise = sunrise(day)
-    after = sunrise(day + timedelta(days=1))
-    s0, s1 = true_sun(rise), true_sun(after)
-    sun = surya.norm(s0 + ((s1 - s0 + 180) % 360 - 180) * (jd - rise) / (after - rise))
-    return _shighra(body, jd, sun)
-
-
-def station(body: str, start: float, end: float) -> tuple[float, str] | None:
-    """The moment in [start, end) where `body` turns वक्री (retrograde) or
-    मार्गी (direct) by the tables, to five minutes then refined. 2083 p21
-    prints "१ वक्री मङ्गल २८:२२"; this gives 28:15."""
-    step = 5 / 1440
-    samples = []
-    t = start
-    while t <= end:
-        samples.append((t, continuous(body, t)))
-        t += step
-    motions = [((b - a + 180) % 360 - 180) for (_, a), (_, b) in zip(samples, samples[1:])]
-    # The net turn: first motion's sign to the last's, at the extreme value.
-    if motions[0] * motions[-1] >= 0:
+def station(body: str, day: date) -> tuple[float, str] | None:
+    """The turn read off the स्पष्ट ग्रह table, where the daily motion from
+    `day` − 1 to `day` and from `day` to `day` + 1 have opposite signs: each
+    day's step stands at the middle of its two sunrises and the motion runs
+    linearly between them. (jd, "वक्री" or "मार्गी"), or None without a sign
+    change. Against the books' 23 printed stations (2082 and 2083) this is
+    within 4 hours for 15; the turn of the tables themselves, where a केन्द्र
+    crosses a 10° row, was for 4 (docs/CALIBRATION.md §8)."""
+    rises = [sunrise(day + timedelta(days=k)) for k in (-1, 0, 1)]
+    values = [geocentric(body, r) for r in rises]
+    before, after = ((b - a + 180) % 360 - 180 for a, b in zip(values, values[1:]))
+    if before * after >= 0:
         return None
-    base = samples[0][1]
-    offsets = [((v - base + 180) % 360 - 180) for _, v in samples]
-    pick = max if motions[0] > 0 else min
-    i = offsets.index(pick(offsets))
-    return samples[i][0], "वक्री" if motions[0] > 0 else "मार्गी"
+    first, second = (rises[0] + rises[1]) / 2, (rises[1] + rises[2]) / 2
+    return first + (second - first) * before / (before - after), "वक्री" if before > 0 else "मार्गी"

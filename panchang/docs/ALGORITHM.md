@@ -294,10 +294,10 @@ Nakshatras are printed in full, the paired ones shortened (पू.फा.) and �
 as तिष्य. A planet re-entering a division in वक्री motion gets पुनः
 ("२ पुनःपू.फा. १ मा मंगल"). The Sun's moments are exact; the planets' are
 linear between the स्पष्ट ग्रह of consecutive sunrises, as one reads the
-daily table. A station is the turning point by the tables themselves
-(`ketaki.station`): where a केन्द्र crosses a 10° row and the motion flips;
-flips a few days apart around one station are printed once, as the net
-turn.
+daily table. A station is read off that table too (`ketaki.station`): each
+day's step stands at the middle of its two sunrises, and the turn is where
+the motion, linear between them, crosses zero. Flips a few days apart around
+one station are printed once, as the net turn.
 
 उदय and अस्त are the moments a planet's elongation from the Sun crosses its
 arc: Mars 17°, Mercury 14° (12° in वक्री motion), Jupiter 11°, Venus 10°

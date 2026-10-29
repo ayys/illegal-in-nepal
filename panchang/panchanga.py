@@ -336,9 +336,9 @@ def heliacal_events(day: date) -> list[dict]:
 
 def _add_stations(rows: list[dict]) -> None:
     """वक्री and मार्गी: where a planet's daily motion in the स्पष्ट ग्रह table
-    changes sign, the turning point by the tables themselves (ketaki.station)
-    near that sunrise, filed under the day it falls in (2083 p21 "१ वक्री
-    मङ्गल २८:२२", p18 "२० मार्गी शनि ६:४३")."""
+    changes sign, the moment read off the table (ketaki.station), filed under
+    the day it falls in (2083 p21 "१ वक्री मङ्गल २८:२२", p18 "२० मार्गी शनि
+    ६:४३")."""
     days = [date.fromisoformat(r["date"]) for r in rows]
     by_day = dict(zip(days, rows))
     span = [days[0] - timedelta(days=2)] + days + [days[-1] + timedelta(days=k) for k in (1, 2)]
@@ -360,7 +360,7 @@ def _add_stations(rows: list[dict]) -> None:
                 continue
             i = group[-1]
             turn = span[i]  # the sunrise between the two opposite steps
-            found = ketaki.station(body, ketaki.sunrise(turn - timedelta(days=1)), ketaki.sunrise(turn + timedelta(days=1)))
+            found = ketaki.station(body, turn)
             if not found:
                 continue
             jd, kind = found

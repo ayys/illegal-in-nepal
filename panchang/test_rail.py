@@ -13,6 +13,7 @@ import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import ketaki
 import panchanga
 import render
 
@@ -38,13 +39,27 @@ BOOK_ANOMALIES = {(12, "mars", "पुनर्वसु|2"), (13, "mars", "प�
 HELIACAL_OPEN = {(9, "jupiter"): -1.10, (10, "jupiter"): 4.99, (9, "mercury"): -1.03, (11, "mercury"): -5.00,
                  (13, "mercury"): -1.00, (19, "mercury"): -3.01, (21, "mercury"): 8.01, (24, "mercury"): -1.98,
                  (15, "venus"): 4.67, (16, "venus"): 1.53}
-# वक्री/मार्गी: ours − book, minutes. The tables' turn (ketaki.station) lands
-# on the book's minute only for Mars on p21; elsewhere it is 2-14 hours off,
-# and neither the kinked nor the daily-motion turn does better. Open.
-STATIONS = {(7, "mercury"): -391, (9, "mercury"): 322, (10, "saturn"): 371, (14, "venus"): 554,
-            (15, "mercury"): 277, (17, "venus"): -341, (17, "mercury"): 506, (18, "saturn"): -865,
-            (19, "jupiter"): -313, (21, "mars"): 8, (23, "mercury"): -115, (24, "mercury"): 624,
-            (26, "mars"): -124}
+# वक्री/मार्गी: ours − book, minutes. The turn read off the स्पष्ट ग्रह table
+# (ketaki.station: each daily step at the middle of its sunrises, the motion
+# linear between them) is within 4 hours for 11 of 13, rms 213 minutes; the
+# turn of the tables themselves, where a केन्द्र crosses a 10° row, was 431
+# (docs/CALIBRATION.md §8).
+STATIONS = {(7, "mercury"): 193, (9, "mercury"): 169, (10, "saturn"): -237, (14, "venus"): -105,
+            (15, "mercury"): -236, (17, "venus"): 241, (17, "mercury"): -234, (18, "saturn"): 135,
+            (19, "jupiter"): 209, (21, "mars"): -407, (23, "mercury"): 182, (24, "mercury"): 41,
+            (26, "mars"): 158}
+# The 2082 book's stations (read off its rail, pp8-25): date and clock as
+# printed, ours − book in minutes. Saturn and Mercury's March 2026 मार्गी are
+# within 4 hours; the other Mercury lines are 0.6-2.5 days after the turn the
+# book's own rows show (p8: retrograde from 07-17, "२ बक्री बुध १५:४०" on
+# 07-18), and Jupiter barely moves (0.001′ a day), so its turn is ill-defined.
+STATIONS_2082 = [
+    ("2025-07-18", "15:40", "mercury", "वक्री", -1940), ("2025-07-18", "10:18", "saturn", "वक्री", -189),
+    ("2025-08-12", "13:25", "mercury", "मार्गी", -171), ("2025-11-11", "17:50", "mercury", "वक्री", -3103),
+    ("2025-11-14", "15:44", "jupiter", "वक्री", -804), ("2025-11-30", "25:18", "mercury", "मार्गी", -3551),
+    ("2025-11-23", "12:33", "saturn", "मार्गी", -34), ("2026-02-26", "15:50", "mercury", "वक्री", -866),
+    ("2026-03-15", "18:10", "jupiter", "मार्गी", -865), ("2026-03-20", "27:30", "mercury", "मार्गी", -197),
+]
 
 BOXES = {
     2: "१सू.१", 3: "१७बु.१, ६शु.२", 4: "१सू.२, २८मं.१, ३१बु.२, ३०शु.३", 5: "१५बु.३",
@@ -179,6 +194,29 @@ class RailTest(unittest.TestCase):
         # And no turn the book doesn't print.
         ours = [id(e) for p in self.pages.values() for r in p["rows"] for e in r["planet_events"] if "station" in e]
         self.assertEqual(sorted(ours), sorted(matched))
+
+    def test_stations_2082(self):
+        ours = [e for p in panchanga.year(2082) for r in p["rows"] for e in r["planet_events"] if "station" in e]
+        self.assertEqual(len(ours), len(STATIONS_2082))
+        for day, clock, body, kind, expected in STATIONS_2082:
+            with self.subTest(day=day, body=body):
+                hours, minutes = map(int, clock.split(":"))
+                printed = datetime.fromisoformat(f"{day}T00:00:00+05:45") + timedelta(hours=hours, minutes=minutes)
+                gap = min(((datetime.fromisoformat(e["at"]) - printed).total_seconds() / 60 for e in ours
+                           if e["body"] == body and e["station"] == kind), key=abs)
+                self.assertLessEqual(abs(gap - expected), 15)
+
+    def test_station_rule(self):
+        # ketaki.station on its own: Saturn's step from 2026-12-05 to 12-06 is
+        # −0.41′ after −1.48′ and before +0.28′, so no turn at 12-05's sunrise;
+        # it turns मार्गी between the two mid-days, at the 12-06 sunrise's side.
+        self.assertIsNone(ketaki.station("saturn", date(2026, 12, 5)))
+        jd, kind = ketaki.station("saturn", date(2026, 12, 6))
+        self.assertEqual(kind, "मार्गी")
+        self.assertTrue(ketaki.sunrise(date(2026, 12, 5)) < jd < ketaki.sunrise(date(2026, 12, 7)))
+        # Linear between the mid-days: −0.41 / (−0.41 − 0.28) of the way on.
+        first = (ketaki.sunrise(date(2026, 12, 5)) + ketaki.sunrise(date(2026, 12, 6))) / 2
+        self.assertAlmostEqual((jd - first) * 1440, 0.593 * 1440, delta=10)
 
     def test_heliacal_offsets(self):
         matched = []
