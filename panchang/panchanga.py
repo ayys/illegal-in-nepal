@@ -246,7 +246,7 @@ def planet_events(day: date, gate: int) -> list[dict]:
     one, and "again" when a planet in वक्री motion re-enters a division it has
     left (printed पुनः; 2083 p21 "२ पुनःपू.फा. १ मा मंगल"). The day runs from
     the printed sunrise; Mars to Saturn are timed by ketaki.table_longitude,
-    Rahu linearly from the geometric sunrise.
+    Rahu linearly from the planets' sunrise.
     """
     rise, after = surya.sunrise(day), surya.sunrise(day + timedelta(days=1))
     events = []
@@ -261,8 +261,10 @@ def planet_events(day: date, gate: int) -> list[dict]:
                 continue
             if body == "rahu":
                 # Linear between the rows, which the book runs from the
-                # geometric sunrise for राहु: all six of its lines in 2083 to
-                # the minute or one off (from the printed sunrise, 2-3 early).
+                # planets' sunrise (ketaki.sunrise) for राहु: all six of its
+                # lines in 2083 to the minute or one off, as from the SS
+                # Sun's sunrise without refraction (from the printed one,
+                # 2-3 early).
                 start, end = ketaki.sunrise(day), ketaki.sunrise(day + timedelta(days=1))
                 jd = start + ahead / abs(step) * (end - start)
             else:

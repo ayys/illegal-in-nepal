@@ -12,7 +12,7 @@ re-fit them.
 | `SANKRANTI_ERAS` | `panchanga.py` | per era | Sankranti ghati in the 1986–2076 books |
 | `REFRACTION_FROM` | `panchanga.py` | BS 2064 | दिनमान printed in the 2058–2066 books |
 | `DINAMANA_SHIFT`, `DINAMANA_HORIZON` | `surya.py` | 22′, −30′ | The दिनमान column of the 2083 book, April to January (section 6) |
-| How the books apply Ketaki | `ketaki.py` | five conventions, `SUN_EQUATION` 115.2′, 1.2′ | Mars–Saturn in the 2082 and 2083 स्पष्ट ग्रह tables (section 5) |
+| How the books apply Ketaki | `ketaki.py` | six conventions, `SUN_EQUATION` 115.2′, 1.2′ | Mars–Saturn in the 2082 and 2083 स्पष्ट ग्रह tables (sections 5 and 10) |
 
 All figures below come from running the code in this directory. Regenerate
 them with `build_status.py` (constants 1 and 2) or the snippets given.
@@ -259,10 +259,12 @@ centre: with refraction only from 2064, without it before (section 3.1).
 neither the Surya Siddhanta (off by 1–8°) nor a modern ephemeris (off by
 5–50′, with odd jumps in the daily motion). The committee's notices name
 the केतकी ग्रहगणितम्, and implemented as written it lands within about a
-minute. Five conventions take it the rest of the way. Four are discrete
-choices; the fifth, the Sun's equation, has two fitted coefficients, which
-come out as Kepler's terms for the Earth's eccentricity. Each was found
-with the others fixed.
+minute. Six conventions take it the rest of the way. Five are discrete
+choices; the Sun's equation has two fitted coefficients, which come out as
+Kepler's terms for the Earth's eccentricity. Each was found with the others
+fixed. Two of them, Ketaki's Sun in the sunrise and Venus's apogee moving
+forward, came last (section 10); the figures in this section's first
+tables are from before them.
 
 **Data.** `data/book_planets.csv`: 1841 values from both books, 69 read by
 hand (all five planets on 2083 p21, Mercury on 2082 pp6-8 and 12), the rest OCR
@@ -309,15 +311,21 @@ Mercury's distance was found from the book's own irregular daily motion
 steps of 0.409 or 0.818 a day and sits flat at 45.00, 46.00 and 46.97: the
 whole-number table, interpolated.
 
-**Result** (`test_ketaki.py`, book − ours, arc-seconds):
+**Result** (`test_ketaki.py`, book − ours, arc-seconds, with section 10):
 
-| Planet | median | 90% | hand-read |
-|---|---|---|---|
-| Saturn | 0.2 | 0.5 | ≤1 |
-| Jupiter | 0.3 | 0.6 | ≤1 |
-| Mars | 0.9 | 1.7 | ≤2 |
-| Venus | 1.4 | 5.8 | ≤1 |
-| Mercury | 1.8 | 4.5 | ≤4 (49 values, including the July 2025 station) |
+| Planet | median | 90% | worst | hand-read |
+|---|---|---|---|---|
+| Saturn | 0.2 | 0.4 | 0.5 | ≤0.5 |
+| Jupiter | 0.2 | 0.4 | 0.5 | ≤0.5 |
+| Mars | 0.3 | 0.6 | (8 book anomalies) | ≤0.5 |
+| Venus | 0.3 | 0.8 | 3.3 | ≤0.4 |
+| Mercury | 0.3 | 0.8 | 2.5 | ≤1.4 (49 values, including the July 2025 station) |
+
+The 8 Mars values more than 3″ off are the book's, not ours: 2026-09-05 to
+-08 are its carried-forward daily motion (`test_rail.BOOK_ANOMALIES`);
+2025-10-13 to -15 look the same (steps of exactly 42′43″, closing on ours
+at 62″ a day, exact again by 10-19); 2025-10-06 is a single value 10′54″
+low, a misprint or a misread.
 
 **The कर्ष year.** Jupiter's and Saturn's 918-year term is counted in
 Shaka years. Ketaki's example counts them from चैत्र शुक्ल प्रतिपदा. The books
@@ -330,9 +338,10 @@ values more than 3″ off went from 11 and 16 to none: all 370 and 401 are
 within 0.8″, the printing's rounding. The rail line
 "२४ रेवती ३ मा शनि २९:६" went from 80 minutes off to 1.
 
-The books print whole arc-seconds, so most of this is rounding. Two
-"misses" were the data: a hand-read ३४ taken for ३८ (2025-07-22) and an OCR
-७ taken for १ (2025-09-10), both now corrected in `book_planets.csv`.
+The books print whole arc-seconds, so most of this is rounding. Three
+"misses" were the data: hand-read ३४s taken for ३८ (2025-07-22 and -14,
+2082 p8) and an OCR ७ taken for १ (2025-09-10), all corrected in
+`book_planets.csv`.
 
 The tables are Ketkar's verses decoded (भूतसंख्या, digits right to left).
 Where the commentary's digit list or a low-resolution reading differed, the
@@ -478,31 +487,89 @@ to Saturn, divided by cos φ · cos δ). That rule puts the crossings 1-5
 days from the book's dates, even for the seven exact ones. Open;
 `test_rail.HELIACAL_OPEN` pins the ten offsets.
 
-## 10. Venus near inferior conjunction: open
+## 10. Venus near inferior conjunction: the sunrise and the apogee
 
-Venus is the one planet left with residuals over 5″: 38 of 358 values, up
-to 25″, all where the शीघ्र row is steep (केन्द्र 150°-200°, slope up to
-2.36). The page agrees with the OCR: 2083 p16 prints 6:5:30:39, 6:5:5:2,
-6:4:39:30, 6:4:14:5 for Oct 27-30, 2026, each 15″ below ours with identical
-daily steps.
+**Problem.** With section 5's conventions Venus was the one planet left
+with residuals over 5″: 38 of 358 values, up to 25.5″, all where the शीघ्र
+row is steep (केन्द्र 150°-200°, slope up to 2.36). The page agrees with the
+OCR: 2083 p16 prints 6:5:30:39, 6:5:5:2, 6:4:39:30, 6:4:14:5 for Oct 27-30,
+2026, each 15″ below ours with identical daily steps. Two rail lines,
+2026-10-24 and 11-12, were 25-27 minutes off because of it.
 
-Divided by that slope, the residual is a heliocentric error that is constant
-within each 10° segment of the मन्दकेन्द्र and jumps exactly when it crosses a
-row (10°, 20°, 100°, 110°, 120°, 130°, 280°, 290°, 300°). In every segment it
-is c + 4.4″ × the मन्द row's slope there, with c drifting from −4″ (April
-2025) to +6″ (October 2026). That is an apogee about 7′ ahead of ours plus
-a slow drift in the mean longitude. But no single change explains it:
+**What it was not.** Each of these alone, or fitted together, left the
+median worse or the conjunction misses in place:
 
 | Tried | Venus median / 90% / worst |
 |---|---|
-| as now | 1.35 / 5.8 / 25.5″ |
+| as it was | 1.35 / 5.8 / 25.5″ |
 | the commentary's series 47.3′ sin g + 0.2′ sin 2g for the मन्दफल | 17.7 / 92 / — |
 | each मन्द or शीघ्र entry ±1 असु | no entry below 25 values over 5″ |
 | the मन्द or शीघ्र rows fitted continuously | corrections under 0.03 असु; 90% 5.8″ → 4.0″ at best |
-| apogee moving forward (verse 15 says backward, as we have it) | 1.52 / 6.1 / 15.3″ |
-| apogee, mean and mean rate fitted together | 1.61 / 3.0 / 4.6″, but the median worsens |
+| apogee moving forward alone | 1.51 / 6.1 / 15.3″ |
+| apogee, mean and mean rate fitted together | 1.61 / 2.9 / 4.6″, but the median worsens |
+| the Sun's equation amplitude for Venus alone, with the apogee | 2.19 / 3.6 / 8.3″ |
 
-The last fit removes the conjunction misses at the cost of everything else,
-so the real cause is something none of these models has. Two rail lines,
-2026-10-24 and 11-12, are 25-27 minutes off because of it.
+The शीघ्र row cannot be interpolated other than linearly: its second
+differences near 170° are 77-95 असु, so a smooth reading would be a degree
+out. The books use the same table and the same linear reading; what moves
+is the केन्द्र they enter it with.
 
+**The pattern.** Divided by the row's slope, the residual is a
+heliocentric error, constant within each 10° segment, and it has two parts:
+
+- 4.4″ × the मन्द row's slope (असु per 10°): an apogee 7′ ahead of ours.
+- An annual term, +4″ to +5″ in February-April, −6″ in October-November,
+  in 2025, 2026 and 2027 alike: 5.7″ sin k, k the Sun's मन्दकेन्द्र. Fitted
+  with the apogee it takes Venus to 0.30 / 0.8 / 1.3″.
+
+An annual term in the heliocentric planet is a timing error: 5.7″ is 1.4
+minutes of Venus's motion. Fitted as a time shift, every planet asks for
+the same one: 1.42 minutes × sin k (Venus), 1.49 (Mercury), 1.35 (Jupiter),
+0.9 (Saturn, which barely moves). Mercury on its own goes from 1.85 / 4.5″
+to 0.41 / 0.9″.
+
+**The cause.** The books' स्पष्ट ग्रह are for a sunrise worked out with
+Ketaki's own Sun, mean and true, in the equation of time and the
+declination, not the SS Sun of the printed sunrise. Ketaki's equation of
+centre is 115.2′ to the SS's 130′, so its sunrise comes 0.12 + 1.33 sin k
+minutes after the SS one (0.07 minutes rms beyond that). Swapping only the
+true Sun gives the same sin k but a constant 1.6 minutes, which the data
+reject; so do the −16′ and −34′ horizons:
+
+| Planets' sunrise (no refraction unless given) | Mercury | Venus | Mars | Jupiter |
+|---|---|---|---|---|
+| SS Sun (as it was) | 1.85 / 4.5″ | 1.35 / 5.8″ | 0.91 / 1.7″ | 0.27 / 0.6″ |
+| SS mean, Ketaki true Sun | 3.26 / 7.3″ | 1.52 / 5.8″ | 1.36 / 2.3″ | 0.31 / 0.7″ |
+| SS mean, Ketaki true Sun, −16′ | 0.49 / 1.6″ | 1.25 / 3.9″ | 0.29 / 0.7″ | 0.23 / 0.5″ |
+| **Ketaki mean and true Sun** | **0.32 / 0.9″** | 1.42 / 3.6″ | **0.26 / 0.6″** | **0.24 / 0.4″** |
+| Ketaki Sun, −16′ | 2.87 / 5.5″ | 2.26 / 6.3″ | 1.15 / 2.2″ | 0.26 / 0.6″ |
+
+(median / 90%). That leaves Venus's apogee. Ketaki p52 has it move
+backward, 28.5″ a चक्र; forward, at the same rate, it is 7′26″ further on
+by 2026, and Venus goes to 0.29 / 0.8 / 3.3″, with nothing over 5″.
+Scanning a constant shift of the epoch apogee instead finds the same
+optimum, +420″ to +440″ (a ९।१७।४७ for ४०), and the two cannot be told apart
+in two years: they differ by 6″ of apogee between 2025 and 2027,
+about 0.1″ of Venus. The forward motion needs no fitted number, so it is the one
+used (`APOGEE_PER_CYCLE`). Its rate is not pinned either: 24″ to 28.5″ a
+चक्र fit equally.
+
+| | Venus median / 90% / worst | Mercury | Mars |
+|---|---|---|---|
+| before | 1.35 / 5.8 / 25.5″ | 1.85 / 4.5 / 11.5″ | 0.91 / 1.7″ |
+| Ketaki's Sun in the sunrise | 1.42 / 3.6 / 12.9″ | 0.32 / 0.9 / 2.5″ | 0.26 / 0.6″ |
+| and Venus's apogee forward | **0.29 / 0.8 / 3.3″** | 0.32 / 0.9 / 2.5″ | 0.26 / 0.6″ |
+
+The rail follows: 155 of 164 lines within a minute (145 before), 101 exact
+(78); the 2026-10-24 Venus line goes from 27 minutes to 4, 11-12 from −25 to
+−10, and every line is within 10″ of position at the planet's speed (30″
+before). Station times move by under 35 minutes (Jupiter's, which barely
+moves, is the most).
+
+**Still open.** Venus a month after the October 2026 conjunction is −2″ to
+−3″ (book below ours), 1″ heliocentric at the row's slope: the p16 values
+above are now 2.3-3.0″ out. A time shift fitted per planet asks for 1.42-1.49
+minutes × sin k against Ketaki's 1.33, and a constant 0.15-0.25 minutes
+against 0.12, so the books' sunrise may differ from ours in some smaller
+way (the obliquity, the Lahiri shift, the iteration). The Mars value on
+2027-01-08 (2083 p21) prints ४:१६:२६:४१; ours is 40.45″ and renders as ४०.
