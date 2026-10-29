@@ -279,6 +279,81 @@ the night midpoint's side in all three. So the night midpoint stays, and
 none of the three misses gives a reason to change the generator. Only a book
 of 1977, 1989 or 2017–2027 would.
 
+## Month-start margins: which dates are certain
+
+`research/sources/margins.py` writes
+[`data/month_start_margins.csv`](../data/month_start_margins.csv): every
+month start of BS 1975–2100 (1512 months), with how far its sankranti
+falls from the boundary that decides its day in `panchanga._month_start`
+(sunrise for कर्कट, sunset for मकर, the night midpoint for the rest). The
+distance is in pala (1 pala = 24 s), and a negative distance means the
+sankranti falls before the boundary. The CSV also lists every witness for
+each month. `test_month_start_margins` fails if a month's status or its
+reason for being at risk changes without the file being regenerated.
+
+**The error bound: 10 pala (4 minutes).** It is measured from every
+sankranti a book prints:
+
+- The 198 readings in `data/book_sankrantis.csv` (books 1986–2076):
+  ours − book is at most 3.5 pala (1987 सिंह), with an rms of 1.0 pala.
+- The 2083 committee book's five sign entries (`SUN_PADAS`), printed to
+  the minute, are within 0.4 minutes.
+
+The boundary itself can be off by as much as the दिनमान is. The books'
+दिनमान differs from ours by up to 3.2 pala (CALIBRATION.md §3.1), which
+moves sunset by up to 3.2 pala and the night midpoint by half that. So the
+worst case is 3.5 + 3.2 = 6.7 pala, and with a safety factor of 1.5 the
+bound is 10 pala.
+
+That bound only holds where a book fixes the era. The years between two
+read books of different eras (1988–2015 between 1987 and 2016, and
+2017–2027 between 2016 and 2028) are computed under both eras. A month whose
+day depends on which era applies is at risk, whatever its margin.
+
+**Result: 1500 of 1512 month starts are certain.** Each of those has a margin of more than 10
+pala (the smallest is 11.5), the same day under every era its year could
+follow, and no book or unanimous witness against it. These 12 are at risk:
+
+| Month | Ours | Sankranti | Why | Evidence | Would settle it |
+|---|---|---|---|---|---|
+| 1981 चैत | Mar 14, 1925 | मीन, 0.2 pala past the night midpoint | margin | Both sites and nepali-datetime agree | A 1981 book (none found) |
+| 1998 असोज | Sep 16, 1941 | कन्या, 11 pala before the midpoint; the 2005 era gives Sep 17 | era | Both sites and nepali-datetime agree | A 1998 book (none found); the 1999 EAP book (EAP1485-1-3-13) would show which era applies by 1999 |
+| 2004 कात्तिक | Oct 17, 1947 | तुला, 24 pala before the midpoint; the 2005 era gives Oct 18 | era | Both sites, nepali-datetime and py-nepali agree | A 2004 book (none found); the 2001 EAP book (EAP1485-1-3-9) narrows the era |
+| 2018 पुस | Dec 16, 1961 | धनु, 54 pala past the midpoint (18 pala under the 2005 era) | witnesses | All witnesses say Dec 15 (phase 3 above) | A 2018 book (none found) |
+| 2027 बैशाख | Apr 14, 1970 | मेष, 6.6 pala past the midpoint; the 2005 era gives Apr 13 | margin, era | Both sites, nepali-datetime and py-nepali agree | A 2026 or 2027 book (none found) |
+| 2028 साउन | Jul 17, 1971 | कर्कट, 0.6 pala after sunrise | margin | **Book confirms** (2028 p7) | settled |
+| 2031 माघ | Jan 14, 1975 | मकर, 72 pala before sunset | book | **Book disagrees**: it starts माघ on Jan 15 (2031 p22). Both tables agree with ours ([VERIFICATION.md](VERIFICATION.md#a-book-against-the-model-2031-माघ)) | The book's own choice; the rule stays |
+| 2062 जेठ | May 15, 2005 | वृष, 2.3 pala past the midpoint | margin | **Book confirms** (2062 p5); py-nepali says May 14 | settled |
+| 2066 चैत | Mar 14, 2010 | मीन, 0.3 pala before the midpoint | margin | **Book confirms** (2066 p25) | settled |
+| 2083 असोज | Sep 17, 2026 | कन्या, 5.3 pala before the midpoint | margin | **Committee book confirms** (2083 p13) | settled |
+| 2089 कात्तिक | Oct 17, 2032 | तुला, 2.0 pala before the midpoint | margin | nepali-datetime and py-nepali agree | The committee's 2089 book |
+| 2093 माघ | Jan 15, 2037 | मकर, 1.4 pala after sunset | margin | py-nepali agrees; nepali-datetime and Drik Panchang say Jan 14 ([VERIFICATION.md](VERIFICATION.md#the-one-open-case-2093-माघ)) | The committee's 2093 book |
+
+Of the 12, books settle five: four confirm our date, and one (2031 माघ)
+disagrees, which is documented as the book's own choice. Seven are open.
+Five of those are past months in years with no book found (1981, 1998, 2004, 2018, 2027),
+and two are future months that will be settled when the committee's book
+for that year comes out (2089, 2093).
+
+**What "certain" assumes.**
+
+- **The era holds through unread years.** In 1975–1985 the 1986–1987
+  books' era is extended backwards, since no earlier book has been read.
+  The eras of different book series differ by up to 2.8 ghati in a sign,
+  so a convention that no book we have shows could reach further than
+  10 pala. In years with no book of their own, these past months are
+  certain but within 1 ghati of their boundary: 1977 जेठ, कात्तिक and माघ,
+  1988 फागुन, 1989 मंसिर, 1991 पुस, 1993 साउन, 2000 बैशाख, 2002 भदौ,
+  2008 माघ and चैत, 2014 असार, and 2018 असार. Of these, 1977 कात्तिक and
+  1989 मंसिर are the nepali-datetime misses in phase 3, where the online
+  calendars agree with ours.
+  The EAP1485 books of 1975, 1983, 1990, 1991, 1999 and 2001 (manual
+  download) would test the eras behind them.
+- **The committee keeps plain SS after 2083.** The plain-SS era (from 2063)
+  matches every book read from 2063 to 2083. The future months within 1 ghati
+  of their boundary are 2085 बैशाख, 2087 भदौ, 2089 जेठ, 2093 चैत and
+  2099 असार.
+
 ## Online calendars (checked by hand)
 
 | Site | URL pattern | Used for |

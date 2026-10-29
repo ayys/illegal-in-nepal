@@ -13,6 +13,7 @@ See docs/SOURCES.md for the full list.
 """
 
 import csv
+import importlib.util
 import json
 import unittest
 from datetime import date, datetime, timedelta
@@ -522,6 +523,27 @@ class MonthStartTest(unittest.TestCase):
         for year, starts in snapshot.items():
             with self.subTest(bs_year=year):
                 self.assertEqual([d.isoformat() for d in panchanga.month_starts(int(year))], starts)
+
+    def test_month_start_margins(self):
+        # data/month_start_margins.csv: every month start of 1975-2100 with
+        # its sankranti's distance from the deciding boundary. A month whose
+        # margin falls within the error bound, whose day depends on an
+        # unread era, or that a book or every witness contradicts must be
+        # listed there as at risk (docs/SOURCES.md, "Month-start margins").
+        # After a deliberate change, rerun research/sources/margins.py and
+        # update the at-risk list in SOURCES.md.
+        spec = importlib.util.spec_from_file_location("margins", DATA.parent / "research" / "sources" / "margins.py")
+        margins = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(margins)
+        listed = {(int(r["bs_year"]), int(r["month"])): r for r in read_csv("month_start_margins.csv")}
+        computed = margins.rows()
+        self.assertEqual(len(listed), len(computed))
+        for row in computed:
+            key = (row["bs_year"], row["month"])
+            with self.subTest(bs_year=key[0], month=key[1], margin=row["margin_pala"]):
+                self.assertEqual(
+                    (listed[key]["first_day"], listed[key]["status"], listed[key]["reason"]),
+                    (row["first_day"], row["status"], row["reason"]))
 
     def test_year_chains_into_the_next(self):
         # The 13th start (next वैशाख 1) must equal the next year's first, even

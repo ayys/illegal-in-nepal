@@ -1,0 +1,215 @@
+"""How safe is each month start? For every BS month of 1975-2100, how far its
+sankranti sits from the boundary that decides its day (panchanga._month_start),
+compared with how far our sankranti can be from the book's. Writes
+data/month_start_margins.csv; the summary and the at-risk list are in
+docs/SOURCES.md ("Month-start margins"), and test_month_start_margins holds
+the generator to it.
+
+The error bound (BOUND_PALA) comes from every printed sankranti we have:
+  - the 198 readings in data/book_sankrantis.csv (books 1986-2076): ours
+    minus book is at most 3.5 pala (1987 सिंह), rms 1.0;
+  - the 2083 committee book's five sign entries (test_panchanga.SUN_PADAS),
+    printed to the minute: within 0.4 minutes (1 pala).
+To that add how far the boundary itself can be off: the books' दिनमान
+differs from ours by up to 3.2 pala (CALIBRATION.md §3.1), which moves
+sunset by as much and the night midpoint by half. 3.5 + 3.2 = 6.7 pala,
+times 1.5 for safety: 10 pala, 4 minutes.
+
+That bound holds where a book fixes the era. A year between two books of
+different eras (1988-2015, 2017-2027) could follow either, so each month
+there is also computed with both eras' offsets; a month whose day depends
+on that is at risk whatever its margin. So is a month a book contradicts,
+or one every witness puts on another day.
+
+Run from the panchang directory: python3 research/sources/margins.py
+"""
+
+import csv
+import json
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import panchanga  # noqa: E402
+import surya  # noqa: E402
+
+DATA = ROOT / "data"
+HERE = Path(__file__).resolve().parent
+FIRST, LAST = 1975, 2100
+BOUND_PALA = 10
+# Read from a book and contradicted by it (docs/VERIFICATION.md, "A book
+# against the model: 2031 माघ"); not in month_starts_verified.csv.
+BOOK_DISAGREES = {(2031, 10): ("1975-01-15", "2031 book p22: पौष गते ३० on Jan 14, माघ 1 on Jan 15")}
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def era_of(bs_year: int) -> int:
+    starts = [e[0] for e in panchanga.SANKRANTI_ERAS]
+    return max([y for y in starts if y <= bs_year] or starts[:1])
+
+
+def offsets(era: int) -> tuple:
+    return dict(panchanga.SANKRANTI_ERAS)[era]
+
+
+def sankranti_books() -> set[int]:
+    """Years whose book's sankrantis we have read, so whose era is known."""
+    return {int(r["book"]) for r in read_csv(DATA / "book_sankrantis.csv")} | {2082, 2083}
+
+
+def candidate_eras(bs_year: int, books: set[int]) -> list[int]:
+    """The eras a year could follow: those of the nearest read books on
+    either side. One era unless the two differ."""
+    if bs_year in books:
+        return [era_of(bs_year)]
+    before = [y for y in books if y < bs_year]
+    after = [y for y in books if y > bs_year]
+    eras = {era_of(max(before))} if before else set()
+    eras |= {era_of(min(after))} if after else set()
+    return sorted(eras | {era_of(bs_year)})
+
+
+def crossings(bs_year: int) -> list[tuple[int, float]]:
+    """(sign entered, unshifted jd) for the 12 sankrantis that open the months
+    of `bs_year`, as panchanga.month_starts finds them."""
+    g = bs_year - 57
+    found = surya.crossings(surya.true_sun, panchanga.SIGN_WIDTH,
+                            panchanga._gregorian_jd(g, 4, 1), panchanga._gregorian_jd(g + 1, 4, 30))[:12]
+    return [((ended + 1) % 12, jd) for ended, jd in found]
+
+
+def day_and_margin(bs_year: int, sign: int, jd: float, era: int) -> tuple[date, str, float]:
+    """The day `_month_start` gives the sankranti under `era`'s offsets, the
+    nearer of the two boundaries around it, and the signed distance in pala
+    (negative: before the boundary, so the earlier day)."""
+    horizon = panchanga.book_horizon(bs_year)
+    jd += offsets(era)[sign] / 60
+    day = surya.from_julian_day(jd).date()
+    if jd < surya.sunrise(day, horizon):
+        day -= timedelta(days=1)
+
+    def edge(d: date) -> float:
+        rise = surya.sunrise(d, horizon)
+        if sign == panchanga.KARKA:
+            return rise
+        dinamana = surya.day_length(d, horizon) / 1440
+        return rise + (dinamana if sign == panchanga.MAKARA else 0.5 + dinamana / 2)
+
+    if sign == panchanga.KARKA:
+        kind, edges = "sunrise", [edge(day), edge(day + timedelta(days=1))]
+        start = day
+    else:
+        kind = "sunset" if sign == panchanga.MAKARA else "night midpoint"
+        edges = [edge(day - timedelta(days=1)), edge(day)]
+        start = day if jd <= edges[1] else day + timedelta(days=1)
+    nearest = min(edges, key=lambda e: abs(jd - e))
+    return start, kind, (jd - nearest) * 3600
+
+
+def witnesses() -> dict:
+    """(year, month) -> every source's first day, as ISO strings."""
+    out = {}
+
+    def put(key, name, value):
+        out.setdefault(key, {})[name] = value
+
+    for r in read_csv(DATA / "month_starts_verified.csv"):
+        key = (int(r["bs_year"]), int(r["month"]))
+        put(key, "book", f"{r['first_day']} ({r['book']} p{r['pdf_page']})")
+    for key, (first, reading) in BOOK_DISAGREES.items():
+        put(key, "book", f"{first} ({reading})")
+    for r in read_csv(DATA / "month_starts.csv"):
+        put((int(r["bs_year"]), int(r["month"])), "documented", r["first_day"])
+    for r in read_csv(HERE / "online.csv"):
+        key = (int(r["bs_year"]), int(r["month"]))
+        sites = {r["ncal_first"], r["ashesh_first"]}
+        put(key, "online", "/".join(sorted(sites)))
+    tables = json.load(open(ROOT / "research" / "bscmp" / "starts.json"))
+    for y, t in tables.items():
+        for name, key in (("nepali_datetime", "nd"), ("py_nepali", "pn")):
+            for m, first in enumerate(t[key] or [], 1):
+                if m <= 12:
+                    put((int(y), m), name, first)
+    return out
+
+
+def books_to_read() -> dict:
+    """Year -> the books of that year we know of but have not read for month starts."""
+    out = {}
+    for r in read_csv(DATA / "sources.csv"):
+        if r["kind"] in ("committee", "printed", "handwritten"):
+            out.setdefault(int(r["bs_year"]), []).append(r["url"])
+    return out
+
+
+def evidence(first: str, seen: dict) -> str:
+    """What the sources say about a month generated as `first`."""
+    if "book" in seen:
+        return "book confirms" if seen["book"].startswith(first) else "book disagrees"
+    others = [v for k, v in seen.items() if k != "book"]
+    dates = {d for v in others for d in v.split("/")}
+    if not others:
+        return "none"
+    if dates == {first}:
+        return "witnesses agree"
+    if first in dates:
+        return "witnesses split"
+    return "witnesses disagree"
+
+
+def rows() -> list[dict]:
+    books = sankranti_books()
+    seen_all = witnesses()
+    sources = books_to_read()
+    out = []
+    for y in range(FIRST, LAST + 1):
+        generated = panchanga.month_starts(y)
+        for m, (sign, jd) in enumerate(crossings(y), 1):
+            era = era_of(y)
+            first, kind, pala = day_and_margin(y, sign, jd, era)
+            assert first == generated[m - 1], (y, m, first, generated[m - 1])
+            others = {e: day_and_margin(y, sign, jd, e)[0] for e in candidate_eras(y, books)}
+            reasons = []
+            if abs(pala) <= BOUND_PALA:
+                reasons.append("margin")
+            if len(set(others.values())) > 1:
+                reasons.append("era")
+            if (y, m) in BOOK_DISAGREES:
+                reasons.append("book")
+            seen = seen_all.get((y, m), {})
+            if evidence(first.isoformat(), seen) == "witnesses disagree":
+                reasons.append("witnesses")
+            settle = ""
+            if reasons and "book" not in seen:
+                settle = " ".join(sources.get(y, [])) or ("the committee's book" if y > 2083 else "no book found")
+            out.append({
+                "bs_year": y, "month": m, "month_name": panchanga.BS_MONTHS[m - 1],
+                "sign": panchanga.SIGNS[sign], "first_day": first.isoformat(), "era": era,
+                "boundary": kind, "margin_pala": f"{pala:+.1f}", "margin_min": f"{pala / 2.5:+.1f}",
+                "era_dates": "" if len(others) == 1 else " ".join(f"{e}:{d.isoformat()}" for e, d in others.items()),
+                "status": "at_risk" if reasons else "certain", "reason": ";".join(reasons),
+                "evidence": evidence(first.isoformat(), seen) if reasons else "",
+                "book": seen.get("book", ""), "online": seen.get("online", ""),
+                "nepali_datetime": seen.get("nepali_datetime", ""), "py_nepali": seen.get("py_nepali", ""),
+                "documented": seen.get("documented", ""), "settle_with": settle,
+            })
+    return out
+
+
+if __name__ == "__main__":
+    table = rows()
+    with open(DATA / "month_start_margins.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(table[0]))
+        writer.writeheader()
+        writer.writerows(table)
+    risky = [r for r in table if r["status"] == "at_risk"]
+    print(f"{len(table) - len(risky)} of {len(table)} certain (bound {BOUND_PALA} pala); {len(risky)} at risk")
+    for r in risky:
+        print(f"{r['bs_year']} {r['month_name']:8} {r['first_day']} {r['sign']:7} {r['margin_pala']:>7} pala "
+              f"from {r['boundary']:15} {r['reason']:12} {r['evidence']:18} {r['era_dates']}")
