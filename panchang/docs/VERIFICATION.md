@@ -140,6 +140,11 @@ better; CALIBRATION.md §9 has the numbers.
   sunset. By the Makara rule the month starts the next day.
 - **What would flip it.** Any difference in sunrise, sunset or the Sun's
   position larger than that would.
+- **Why Drik says January 14.** Drik's sunset is the Sun's upper limb
+  with refraction (−50′), about 3 pala later than the −34′ centre the
+  committee's दिनमान follows. That puts the sankranti before its sunset.
+  This is a difference of convention, not a reading of the sky
+  (SOURCES.md, "Drik Panchang").
 
 It is a knife edge; the date depends on which model you trust to 24
 seconds. It stays at January 15 because:

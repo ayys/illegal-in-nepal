@@ -129,6 +129,16 @@ for y in range(FIRST, LAST + 1):
     if y >= 2000:
         add(y, "table", "py-nepali (Python)", "https://pypi.org/project/nepali/", "local", "yes")
 
+# Drik Panchang computes every year (plain Surya Siddhanta, upper-limb sunrise;
+# research/sources/drik.py), so it is a witness to a convention, not to a book.
+# Its older years sit behind a reCAPTCHA (before about 2077, October 2026).
+drik_read = {int(r["bs_year"]) for r in csv.DictReader(open(ROOT / "data" / "drik_month_starts.csv"))}
+for y in range(FIRST, LAST + 1):
+    add(y, "online", "drikpanchang.com (Kathmandu)",
+        f"https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/{y}&geoname-id=1283240",
+        "online", "yes" if y in drik_read or y >= 2078 else "reCAPTCHA",
+        "computed: plain SS, upper-limb sunrise (drik.py)" + ("; read, data/drik_month_starts.csv" if y in drik_read else ""))
+
 # ---- Write and summarise ------------------------------------------------------------
 rows.sort(key=lambda r: (r["bs_year"], ["committee", "printed", "handwritten", "online", "table"].index(r["kind"]), r["source"]))
 with open(OUT, "w", newline="") as f:

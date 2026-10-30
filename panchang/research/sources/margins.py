@@ -24,6 +24,12 @@ sankrantis but not modelled by any era (data/book_sankrantis_other.csv: the
 neighbour too, with their own offsets. So is a month a book contradicts,
 or one every witness puts on another day.
 
+The drik column is Drik Panchang's Nepali Patro for Kathmandu
+(data/drik_month_starts.csv). It is listed but not counted as a witness:
+Drik computes plain Surya Siddhanta with an upper-limb sunrise, so it
+departs from the books wherever their era offsets or their horizon decide
+the day (research/sources/drik.py; docs/SOURCES.md, "Drik Panchang").
+
 Run from the panchang directory: python3 research/sources/margins.py
 """
 
@@ -196,6 +202,7 @@ def rows() -> list[dict]:
     OTHER.update(other_tables())
     books = sankranti_books()
     seen_all = witnesses()
+    drik = {(int(r["bs_year"]), int(r["month"])): r["first_day"] for r in read_csv(DATA / "drik_month_starts.csv")}
     sources = books_to_read()
     out = []
     for y in range(FIRST, LAST + 1):
@@ -227,7 +234,7 @@ def rows() -> list[dict]:
                 "evidence": evidence(first.isoformat(), seen) if reasons else "",
                 "book": seen.get("book", ""), "online": seen.get("online", ""),
                 "nepali_datetime": seen.get("nepali_datetime", ""), "py_nepali": seen.get("py_nepali", ""),
-                "documented": seen.get("documented", ""), "settle_with": settle,
+                "documented": seen.get("documented", ""), "drik": drik.get((y, m), ""), "settle_with": settle,
             })
     return out
 

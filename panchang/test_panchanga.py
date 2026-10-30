@@ -567,6 +567,34 @@ class MonthStartTest(unittest.TestCase):
                 self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), dates.pop())
         self.assertGreater(checked, 450)
 
+    def test_drik_convention(self):
+        # Drik Panchang's Nepali Patro (data/drik_month_starts.csv) is plain
+        # SS with an upper-limb sunrise and Nepal's day rules
+        # (research/sources/drik.py). That model must reproduce every Drik
+        # page read, and it departs from the books exactly where their era
+        # offsets or their horizon decide the day (docs/SOURCES.md, "Drik
+        # Panchang"), which is why Drik is listed but never decides a month.
+        spec = importlib.util.spec_from_file_location("drik", DATA.parent / "research" / "sources" / "drik.py")
+        drik = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(drik)
+        years = {}
+
+        def first(bs_year, month):
+            if bs_year not in years:
+                years[bs_year] = drik.convention(bs_year)
+            return years[bs_year][month - 1][0].isoformat()
+
+        seen = drik.readings()
+        self.assertGreater(len(seen), 60)
+        for (bs_year, month), day in seen.items():
+            with self.subTest(drik=(bs_year, month)):
+                self.assertEqual(first(bs_year, month), day)
+        against = {(y, m) for y, m, day in drik.book_months() if first(y, m) != day}
+        # 2016 मंसिर, 2035 जेठ and माघ, 2046 फागुन: era offsets; 2051 साउन:
+        # the era offset and the upper limb's earlier sunrise together;
+        # 2031 माघ: the book's own choice, which Drik doesn't follow either.
+        self.assertEqual(against, {(2016, 8), (2035, 2), (2035, 10), (2046, 11), (2051, 4), (2031, 10)})
+
     def test_year_chains_into_the_next(self):
         # The 13th start (next वैशाख 1) must equal the next year's first, even
         # across a change of era in SANKRANTI_ERAS.

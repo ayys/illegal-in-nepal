@@ -349,7 +349,7 @@ follow, and no book or unanimous witness against it. These 12 are at risk:
 | 2066 चैत | Mar 14, 2010 | मीन, 0.3 pala before the midpoint | margin | **Book confirms** (2066 p25) | settled |
 | 2083 असोज | Sep 17, 2026 | कन्या, 5.3 pala before the midpoint | margin | **Committee book confirms** (2083 p13) | settled |
 | 2089 कात्तिक | Oct 17, 2032 | तुला, 2.0 pala before the midpoint | margin | nepali-datetime and py-nepali agree | The committee's 2089 book |
-| 2093 माघ | Jan 15, 2037 | मकर, 1.4 pala after sunset | margin | py-nepali agrees; nepali-datetime and Drik Panchang say Jan 14 ([VERIFICATION.md](VERIFICATION.md#the-one-open-case-2093-माघ)) | The committee's 2093 book |
+| 2093 माघ | Jan 15, 2037 | मकर, 1.4 pala after sunset | margin | py-nepali agrees; nepali-datetime and Drik Panchang say Jan 14. Drik's sunset is the upper limb's, about 3 pala later than the books' ("Drik Panchang" below) | The committee's 2093 book |
 
 Of the 12, books settle five: four confirm our date, and one (2031 माघ)
 disagrees, which is documented as the book's own choice. Seven are open.
@@ -413,11 +413,93 @@ How each open case stands:
   of their boundary are 2085 बैशाख, 2087 भदौ, 2089 जेठ, 2093 चैत and
   2099 असार.
 
+## Drik Panchang: a computed calendar, not a witness to the books
+
+drikpanchang.com publishes a Nepali Patro
+(`nepali-patro.html?solar-date=01/MM/YYYY&geoname-id=1283240` for
+Kathmandu). Each page grids one BS month, with the edges of the months on
+either side. It was checked as a possible source of truth for the months
+no book settles. **Verdict: it isn't one.** Drik computes the month starts
+by its own convention, which is not the books'. Where the books' conventions
+decide the day, it disagrees with them. Those are exactly the months it
+would be asked to settle.
+
+**What Drik computes.** Each point below was found from its pages, and
+`research/sources/drik.py` models it:
+
+- **The sankranti.** Drik uses the Surya Siddhanta Sun, not Lahiri. Its
+  2083 कात्तिक starts on Oct 18, 2026, the SS day (तुला at 10:31). Lahiri
+  gives Oct 17 (20:07 that evening, before the night midpoint).
+- **No era offsets.** Drik uses none of the per-sign offsets the books
+  carry before 2063 (`SANKRANTI_ERAS`).
+- **Sunrise and sunset of the Sun's upper limb, with refraction (−50′).**
+  The times it prints for Kathmandu match the Swiss Ephemeris upper-limb
+  times to the minute (06:05 and 17:32 on Oct 18, 2026). The books from
+  2064 count from the Sun's centre at −34′ (`surya.HORIZON`), and the
+  older ones from the geometric centre. Their दिनमान matches that to
+  about a pala (CALIBRATION.md §3.1), and the upper limb would make each
+  day about 6 pala longer.
+- **Nepal's day rules.** Drik uses the night midpoint, Karka at sunrise
+  and Makara at sunset, as `panchanga._month_start` does.
+
+That model reproduces all 68 Drik readings in
+[`data/drik_month_starts.csv`](../data/drik_month_starts.csv): 1993 साउन,
+2083 कात्तिक and मंसिर, 2093 माघ, and the 64 future months checked for
+`data/month_starts.csv`. Those readings are for Kathmandu. With New Delhi's
+sunrise, Drik's default location, 2085 बैशाख and 2087 भदौ would each come
+a day early. `test_drik_convention` holds the model to every reading.
+
+**Against the books.** Of the 785 book months (the 784 in
+`month_starts_verified.csv` plus 2031 माघ), Drik's convention agrees with
+779 (99.2%). It disagrees with 6:
+
+| Month | Book | Drik's convention | Why |
+|---|---|---|---|
+| 2016 मंसिर | Nov 16, 1959 | Nov 17 | era offset (15 pala past the midpoint without it) |
+| 2035 जेठ | May 14, 1978 | May 15 | era offset (60 pala) |
+| 2035 माघ | Jan 15, 1979 | Jan 14 | era offset (29 pala before sunset) |
+| 2046 फागुन | Feb 12, 1990 | Feb 13 | era offset (4 pala) |
+| 2051 साउन | Jul 16, 1994 | Jul 17 | era offset and horizon: the Karka sankranti falls 26 pala before the book's (geometric) sunrise, but without the 20-pala offset it falls 5 pala after the upper limb's |
+| 2031 माघ | Jan 15, 1975 | Jan 14 | the book's own choice (VERIFICATION.md); Drik sides with us |
+
+On the four near-boundary months a book confirms, it agrees: 2028 साउन,
+2062 जेठ, 2066 चैत and 2083 असोज. Two caveats apply. 2066 चैत is 0.3
+pala from the midpoint in both models, so Drik's own SS arithmetic could
+go either way there. And only 2083 असोज has a Drik page; the other three
+are its convention.
+
+Drik's real pages for years before about BS 2077 sit behind a reCAPTCHA
+(October 2026). Repeated requests are then refused outright (HTTP 403).
+So the old months above come from the model, which fits every page that
+could be read. They could not be checked page by page. A year's page can
+be saved by hand and added with `python3 research/sources/drik.py add
+PAGE.html`. `test_drik_convention` then checks it.
+
+**The open months.** Drik's answer is its convention, plus the one page
+read (2093 माघ):
+
+| Month | Ours | Drik | What it shows |
+|---|---|---|---|
+| 1981 चैत | Mar 14, 1925 | Mar 14 (convention) | Nothing: no era offsets, so it says nothing about the 1981 book |
+| 1998 असोज | Sep 16, 1941 | Sep 17 (convention) | The plain-SS day. It is the 2005 era's and the 1997 book's answer too, which every other witness rules out |
+| 2004 कात्तिक | Oct 17, 1947 | Oct 18 (convention) | as 1998 असोज |
+| 2018 पुस | Dec 15, 1961 | Dec 16 (convention) | as 1998 असोज. The 2020 book's era gives Dec 15 |
+| 2027 बैशाख | Apr 14, 1970 | Apr 14 (convention) | Nothing, as 1981 चैत |
+| 2089 कात्तिक | Oct 17, 2032 | Oct 17 (convention) | Agrees. The midpoint barely depends on the horizon, so this is our own model again |
+| 2093 माघ | Jan 15, 2037 | **Jan 14 (page)** | The upper limb sets about 3 pala after the books' sunset, and the sankranti falls 1.4 pala after the books' sunset. The books' दिनमान rules out the upper limb, so this is a difference of convention, not evidence |
+
+So nothing changes in the generator. Drik's answers that differ from ours
+(1998, 2004, 2018 and 2093) follow from the two conventions the books
+contradict. The months where it agrees (1981, 2027, 2089) were decided
+under a convention that ignores the eras, so its agreement adds nothing
+for those years. `month_start_margins.csv` lists Drik's readings in a
+`drik` column. They do not count toward the `evidence` grade.
+
 ## Online calendars (checked by hand)
 
 | Site | URL pattern | Used for |
 |---|---|---|
-| Drik Panchang | `https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/MM/YYYY` | 1993 साउन; the 64 future months where the two libraries disagree |
+| Drik Panchang | `https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/MM/YYYY&geoname-id=1283240` | 1993 साउन; the 64 future months where the two libraries disagree; 2083 कात्तिक, मंसिर; 2093 माघ. A computed calendar with its own convention; see "Drik Panchang" above |
 | nepali-calendar.com | `https://nepali-calendar.com/{BS year}/{month name}` (BS 1969 on) | 1993 साउन (e.g. <https://nepali-calendar.com/1993/Shrawan>) |
 
 Every date taken from them is a row in `data/month_starts.csv`, with the
