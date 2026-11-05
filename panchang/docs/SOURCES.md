@@ -114,12 +114,10 @@ offsets at longitude 81.0° E (scatter 7 pala). That is far-western Nepal,
 around Doti and Achham. The longitude assumes the 1975 offsets, so the book
 can't test them.
 
-The EAP1485 project holds more Nepali almanacs of this period. A readable
-book from 1988–2015, 2017–2019 or 2021 would replace a boundary that is
-still set by the month tables (CALIBRATION.md §3.3). The handwritten
-EAP1485 पात्रो of 1999 (1-3-13) and 2001 (1-3-9) are on disk, but they are
-handwritten: the 1999 one is a scroll tippani written diagonally in a
-small hand, not a printed table. Neither has been read.
+A Kathmandu book from 1988–2015, 2017–2019 or 2021 would replace a boundary
+that is still set by the month tables (CALIBRATION.md §3.3). The handwritten
+EAP1485 almanacs of these years were computed elsewhere ("The EAP1485
+tippanis" below).
 
 The archive.org "Bikram Samvat 1997" book prints its sankrantis too
 (`data/book_sankrantis_other.csv`). They fit no era, so they are kept apart
@@ -148,9 +146,9 @@ reads. By the best source a year has:
 | Best source | Years | Which |
 |---|---|---|
 | The committee's own book | 2 | 2082-2083 |
-| A printed almanac | 59 | 1986-87, 1995, 1997, 2016, 2020, 2022, 2025, 2028-29, 2031-33, 2035-69, 2071-81 |
-| A handwritten almanac only | 6 | 1975, 1983, 1990, 1991, 1999, 2001 (EAP1485) |
-| No book found | 42 | 1976-82, 1984-85, 1988-89, 1992-94, 1996, 1998, 2000, 2002-15, 2017-19, 2021, 2023-24, 2026-27, 2030, 2034, 2070 |
+| A printed almanac | 60 | 1986-87, 1995, 1997, 2009 (front matter), 2016, 2020, 2022, 2025, 2028-29, 2031-33, 2035-69, 2071-81 |
+| A handwritten almanac only | 13 | 1975-76, 1978, 1982-83, 1988-91, 1994, 1998-99, 2001 (EAP1485; all but 1991 computed for far-western Nepal, "The EAP1485 tippanis" below) |
+| No book found | 34 | 1977, 1979-81, 1984-85, 1992-93, 1996, 2000, 2002-08, 2010-15, 2017-19, 2021, 2023-24, 2026-27, 2030, 2034, 2070 |
 
 Notes on the sources:
 
@@ -159,10 +157,10 @@ Notes on the sources:
 - **The printed almanacs** of 2016, 2020, 2022, 2025, 2028 and 2029 in the
   archive.org collection are too coarse to read pala, but गते and dates may
   still read. The 2073-2081 uploads are private almanacs (तोयनाथ, सूर्य, हिमाल).
-- **EAP1485** lists 28 more almanacs without a year. 11 are on disk
-  (handwritten; the year is in a sideways title line), 17 are listed only.
-  eap.bl.uk now answers scripts with a bot challenge, so further files need
-  downloading by hand in a browser.
+- **EAP1485.** All 11 almanacs once listed as undated on disk now have a year
+  ("The EAP1485 tippanis" below). 5 stay undated, listed only. eap.bl.uk answers
+  scripts with a bot challenge, so further files need downloading by hand in a
+  browser.
 - **The online calendars are not independent.** nepali-calendar.com and
   ashesh.com.np print the same tithis day for day, and both give 2018 पुस 1
   as 1961-12-15, as both Python tables do. They count as one witness of
@@ -338,8 +336,8 @@ follow, and no book or unanimous witness against it. These 12 are at risk:
 
 | Month | Ours | Sankranti | Why | Evidence | Would settle it |
 |---|---|---|---|---|---|
-| 1981 चैत | Mar 14, 1925 | मीन, 0.2 pala past the night midpoint | margin | Both sites and nepali-datetime agree | A 1981 book (none found) |
-| 1998 असोज | Sep 16, 1941 | कन्या, 11 pala before the midpoint; the 2005 era and the 1997 book's table give Sep 17 | era | Both sites and nepali-datetime agree | A 1998 book (none found) |
+| 1981 चैत | Mar 14, 1925 | मीन, 0.2 pala past the night midpoint | margin | Both sites and nepali-datetime agree. The far-western 1982 tippani has Mar 13, as its longitude predicts, so it says nothing about Kathmandu | A Kathmandu 1981 or 1982 book (none found) |
+| 1998 असोज | Sep 16, 1941 | कन्या, 11 pala before the midpoint; the 2005 era and the 1997 book's table give Sep 17 | era | Both sites and nepali-datetime agree. The far-western 1998 tippani also has Sep 16, and its sankrantis follow the 1975 era | A Kathmandu 1998 book (none found) |
 | 2004 कात्तिक | Oct 17, 1947 | तुला, 24 pala before the midpoint; the 2005 era gives Oct 18 | era | Both sites, nepali-datetime and py-nepali agree | A 2004 book (none found) |
 | 2018 पुस | Dec 15, 1961 | धनु, 36 pala before the midpoint (2017 era, from the 2020 book); the 2005 era gives Dec 16 | era | All witnesses agree (phase 3 above) | A 2017, 2018 or 2019 book (none found) |
 | 2027 बैशाख | Apr 14, 1970 | मेष, 6.6 pala past the midpoint | margin | Both sites, nepali-datetime and py-nepali agree | A 2026 or 2027 book (none found) |
@@ -366,7 +364,8 @@ How each open case stands:
 - **1998 असोज, 2004 कात्तिक.** The witnesses rule out the 2005 era for
   both, and the 1997 book's table for 1998. That is how the 2005 era's
   start is bounded (CALIBRATION.md §3.3). Only those years' own books
-  would show what they printed.
+  would show what they printed. For 1998 there is now a book from another
+  place: see "The EAP1485 tippanis".
 - **2018 पुस.** Settled by the 2020 book, in the witnesses' favour. It stays
   on the list only because 2017–2019 have no book, and the 2016 book's
   table would give Dec 16.
@@ -404,14 +403,142 @@ How each open case stands:
   2019 फागुन. Of these, 1977 कात्तिक and 1989 मंसिर are the
   nepali-datetime misses in phase 3, where the online calendars agree with
   ours.
-  The EAP1485 books of 1975, 1983, 1990, 1991, 1999 and 2001 would test the
-  eras behind them. All six are now on disk (`research/oldbooks/eap/`), but
-  they are handwritten (the 1999 one, looked at, is a diagonal scroll
-  tippani) and have not been read.
+  The EAP1485 tippanis test the eras behind them, but from another place
+  (below).
 - **The committee keeps plain SS after 2083.** The plain-SS era (from 2063)
   matches every book read from 2063 to 2083. The future months within 1 ghati
   of their boundary are 2085 बैशाख, 2087 भदौ, 2089 जेठ, 2093 चैत and
   2099 असार.
+
+## The EAP1485 tippanis
+
+The EAP1485 पात्रो are handwritten rolls, written across the roll, so each
+image must be turned 90° to read. They run by lunar fortnight from चैत्र
+शुक्ल, one row a day: tithi, nakshatra and yoga with their ends, the
+weekday, the solar गते, and notes. गते १ carries the sankranti, as
+"१ सं कन्येऽर्कः ४४।११". The weekday fixes the Gregorian date, because a
+one-day slip changes it, and the tithi agrees. A roll opens in the last weeks
+of the previous BS year, so it also shows that year's चैत.
+
+**The almanacs once listed as undated.** Each year is from the title line (शाके,
+सम्वत्, samvatsara, in some the kali year), and every one agrees with the
+British Library's catalogue (`research/oldbooks/read/eap1485-almanac-years.txt`,
+main checkout only).
+
+| EAP1485 | BS | How sure | What it is | Use |
+|---|---|---|---|---|
+| 1-5-185 | 1998 | Certain: शाके १८६३, सम्वत् १९९८, कलि ५०४२, weekdays fit | Roll, complete | All 12 month starts read; far-western |
+| 1-4-16 | 1989 | Certain: शाके १८५४, सम्वत् १९८९, तारण | Roll | मंसिर, पुस read; far-western |
+| 1-11-35 | 1982 | Certain: ईश्वर, opening rows fit 1925; the digits are faint, catalogue 1982 | Roll | 1981 चैत, 1982 बैशाख read; far-western |
+| 1-3-83 | 1988 | Certain: शाके १८५३, सम्वत् १९८८, स्वभानु | Roll | मिथुन, कर्क read; far-western |
+| 1-3-76 | 1976 | Certain: शाके १८४१, सम्वत् १९७६, प्रजापति | Roll | कर्क read; far-western |
+| 1-3-72 | 1978 | Certain: शाके १८४३, श्रीमुख (सम्वत् torn off), catalogue 1978 | Roll | Dated only |
+| 1-3-90 | 1994 | Certain: शाके १८५९, सम्वत् १९९४, विरोधी | Roll | One page checked; far-western format |
+| 1-11-34 | 1995 | Catalogue only: the opening is lost and the title was not seen | Roll, damaged | Not read; the printed 1995 book is far-western too |
+| 1-6-122 | 2009 | Certain: printed "श्री वि. संवत् २००९ शाके १८७४ विश्वावसु" | Printed, front matter only | मकर, कुम्भ, मीन read; Kathmandu (below) |
+| 1-11-23 | 1970 | Certain: शाके १८३५, सम्वत् १९७०, क्रोधन | Roll | Before 1975: not used |
+| 1-3-86 | 1973 | High: शाके १८३८, catalogue 1973; the सम्वत् digit is unclear | Roll | Before 1975: not used |
+
+Of the dated rolls, 1975 (1-3-8), 1983 (1-8-12), 1990 (1-8-9) and 1999 (1-3-13)
+were sampled on one page each, and 2001 (1-3-9) likewise.
+
+**They were computed for far-western Nepal, not Kathmandu.** Their दिनमान
+reaches 34।40–34।42 in June against Kathmandu's 34।23, and 25।28 in December
+against 25।37. That fits latitude 29°, as the printed 1995 book does. Their
+sankrantis, counted from that place's sunrise, follow the 1975 era at
+longitude 81.0° E, the value fitted to the 1995 book.
+`research/sources/place.py` moves the sankrantis and the rules of
+`panchanga._month_start` to that place. It does not feed the generator.
+
+| Book, sign | Printed | Model at 81° E, 1975 era |
+|---|---|---|
+| 1976 कर्क | 34।55 | 34:51 |
+| 1988 मिथुन | 2।24 | 2:26 |
+| 1988 कर्क | 41।12 | 41:09 |
+| 1989 वृश्चिक | 42।44 | 42:45 |
+| 1989 धनु | 11।27 | 11:30 |
+| 1990 मिथुन | 33।37 | 33:29 |
+| 1998 मिथुन | 37।18 | 37:41 |
+| 1998 कर्क | 16।16 | 16:23 |
+| 1998 सिंह | 44।38 | 44:16 |
+| 1998 कन्या | 44।11 | 44:23 |
+| 1998 धनु | 31।31 | 31:15 |
+
+The readings are in `data/book_sankrantis_far_west.csv` and
+`data/month_starts_far_west.csv`, and `test_far_west_tippanis` holds the
+model to them. Two of the months fall a day before Kathmandu's, as the model
+gives:
+
+- **1989 मंसिर: Nov 15, 1932** (Tuesday, वृश्चिक 42।44), predicted before the page was read. It is nepali-datetime's
+  date too. Kathmandu's model says Nov 16.
+- **1981 चैत: Mar 13, 1925.** The 1982 roll has चैत्र शुक्ल १ (Wed Mar 25) on
+  गते १३ and the full moon (Thu Apr 9) on गते २८, and मेष on Mon Apr 13 after
+  गते ३१. At 81° E the मीन sankranti falls 43 pala before the night midpoint.
+  (This reading came first; the model was built after it.)
+
+Longitude moves the sankranti about 43 pala earlier against the local
+midpoint, so a far-western day can come before Kathmandu's and never after it.
+**These rolls therefore can't settle a Kathmandu month, and the generator
+stays as it is.** Neither reading above is a disagreement with it, and neither
+goes in `month_starts_verified.csv`.
+
+What they do show:
+
+- **The 1975 era's shape holds from 1976 to 1990.** The 6 readings there are
+  within 8 pala of the model, 4 without 1990 मिथुन. Those are years that era was
+  only extended backwards or forwards into. The longitude comes from the 1995
+  book assuming these same offsets, so a constant error can't be seen, but the
+  differences between signs can.
+- **1998 follows the 1975 era, not the 2005 era or the 1997 book.** Against the
+  place model the 5 readings of 1998 are off by 7–23 pala under the 1975 era,
+  and up to 62 under the 2005 era (कन्या 62, कर्क 36). This is the school of
+  these rolls, not necessarily Kathmandu's, but it supports the witnesses' Sep
+  16 for 1998 असोज. कन्या is 12 pala earlier than the 1975 era there, which
+  would take it further from the midpoint at Kathmandu too.
+- **The 2001 roll (1-3-9) is another reckoning.** Different hand and blue ink;
+  कर्क ५३।१७ is about 10 ghati before the model and सिंह २४।८ about 7. It fits
+  no era, so its dates aren't evidence for anything here.
+
+**The 1991 booklet (1-1-95) is different.** It is a small stitched book of
+fortnight tables from श्रावण शुक्ल to चैत्र शुक्ल, with no sankranti times. Its
+दिनमान fits Kathmandu's latitude (25।32 in late December, against about 25।37;
+far-western 25।21), and it puts 1991 पुस on Dec 16, where 81° E would give Dec
+15. Its longitude can't be measured further. Its 9 month starts match the
+generator and are in `month_starts_verified.csv`, marked as handwritten.
+
+**The 2009 fragment (1-6-122) is Kathmandu's.** It holds pages 42-45 and a
+forecast leaf of a printed almanac, with no day tables. The forecast gives
+मकर 42।15 (Tue Jan 13, 1953), कुम्भ 9।24 (Thu Feb 12) and मीन 59।38 (Fri Mar 13).
+The 2005 era gives 42:16, 9:30 and 59:36, so the era from the 2016 book already
+holds at 2009, within 6 pala. They are in `data/book_sankrantis_other.csv`, which
+leaves the 2016 book's fitted offsets alone. The 12 at-risk months don't change.
+
+**The searches.**
+
+| Where | Terms | Found |
+|---|---|---|
+| archive.org advanced search, about 130 queries | पात्रो, पञ्चाङ्ग, पंचांग, तिथिपत्र, जेबी and each target year in both scripts; Latin patro, panchang, panchanga, almanac, bikram samvat with nepal or nepali; `language:nep`; subject, title and description fields | Nothing for a target year. New items, all ruled out: Surya Panchanga "2012" (cover: वि.सं. २०६९), Toyanath "2016" (cover: २०७३), Sajilo Bela Panchanga (a how-to manual), `5022_20250818` (शाके १७७८, सम्वत् १९१४), `5023_20250818` (old, not dated), `1000`, `1080` (Nepal Sambat 1004 and 514). The Vijeshwar almanacs (e.g. "5042 2023 1966 67", "5046 2027 1970 71") are Kashmiri, and Vaidyanath "Samvat 2031" is from Benares: not Nepal's calendar, so not used |
+| Web search | Devanagari and Latin years, Madan Puraskar Pustakalaya, Nepal National Library, a BS 2031 patro | No scan of a target year. Madan Puraskar Pustakalaya holds Nepali ephemera and EAP066 microfilmed rare Nepali publications; no almanac is listed online |
+
+A second 2031 almanac was not found. 2031 माघ stands as before.
+
+**Files that would help, needing a manual download** (eap.bl.uk's challenge):
+
+- EAP1485 still undated: <https://eap.bl.uk/archive-file/EAP1485-1-5-39> (Vikrama
+  era, "unknown year"; the best chance of a non-roll book),
+  <https://eap.bl.uk/archive-file/EAP1485-1-9-125>,
+  <https://eap.bl.uk/archive-file/EAP1485-1-1-91>,
+  <https://eap.bl.uk/archive-file/EAP1485-1-3-85>,
+  <https://eap.bl.uk/archive-file/EAP1485-1-3-82>.
+- <https://eap.bl.uk/archive-file/EAP1485-1-3-87> (handwritten 1986; from
+  Muradabad, so probably not Kathmandu).
+- The EAP066 catalogue (<https://eap.bl.uk/node/2321>) should be searched in a
+  browser for पात्रो and पञ्चाङ्ग: it may hold printed Kathmandu almanacs.
+- Drik's older pages stay behind their reCAPTCHA and aren't evidence anyway.
+
+**Not read through:** 1975, 1976, 1978, 1983, 1988, 1990, 1994, 1999 and most
+of 1982 and 1989. They are months of another place, in years where the model
+and Kathmandu give the same day, so they can only repeat the checks above.
 
 ## Drik Panchang: a computed calendar, not a witness to the books
 

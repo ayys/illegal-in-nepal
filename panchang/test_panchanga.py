@@ -512,6 +512,28 @@ class MonthStartTest(unittest.TestCase):
             with self.subTest(bs_year=bs_year, month=month, page=row["pdf_page"]):
                 self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), row["first_day"])
 
+    def test_far_west_tippanis(self):
+        # The EAP1485 roll tippanis were computed for far-western Nepal, not
+        # Kathmandu (docs/SOURCES.md). The 1975 era and the same day rules, moved
+        # to that place, give every month they were read for, including 1981 चैत
+        # and 1989 मंसिर, a day before Kathmandu's; their sankrantis are within
+        # 8 pala to 1990 and 23 in 1998. Nothing here feeds the generator.
+        spec = importlib.util.spec_from_file_location("place", Path(__file__).parent / "research/sources/place.py")
+        place = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(place)
+        for row in read_csv("month_starts_far_west.csv"):
+            bs_year, month = int(row["bs_year"]), int(row["month"])
+            sign, jd = place.crossings(bs_year)[month - 1]
+            with self.subTest(bs_year=bs_year, month=month, image=row["image"]):
+                self.assertEqual(place.month_start(bs_year, sign, jd, place.LATITUDE, place.LONGITUDE).isoformat(),
+                                 row["first_day"])
+        for row in read_csv("book_sankrantis_far_west.csv"):
+            bs_year, sign = int(row["bs_year"]), int(row["sign"])
+            jd = dict(place.crossings(bs_year))[sign] + panchanga.SANKRANTI_ERAS[0][1][sign] / 60
+            rise, _ = place.sun(date.fromisoformat(row["sunrise_day"]), place.LATITUDE, place.LONGITUDE, surya.GEOMETRIC)
+            with self.subTest(bs_year=bs_year, sign=row["sign_name"]):
+                self.assertLessEqual(abs((jd - rise) * 3600 - (int(row["ghati"]) * 60 + int(row["pala"]))), 23.5)
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change

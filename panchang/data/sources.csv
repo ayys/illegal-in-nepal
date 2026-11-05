@@ -1,9 +1,10 @@
 bs_year,kind,source,url,status,readable,note
-1975,handwritten,EAP1485: विसं १९७५ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-8,local,unchecked,
+1975,handwritten,EAP1485: विसं १९७५ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-8,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1975,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1975&month=Baishakh,online,yes,same data as nepali-calendar.com
 1975,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1975&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1975,online,nepali-calendar.com,https://nepali-calendar.com/1975/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1975,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1976,handwritten,"EAP1485: विसं १९७६ को पात्रो (शाके १८४१, प्रजापति)",https://eap.bl.uk/archive-file/EAP1485-1-3-76,local,other place,"कर्क read; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1976,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1976&month=Baishakh,online,yes,same data as nepali-calendar.com
 1976,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1976&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1976,online,nepali-calendar.com,https://nepali-calendar.com/1976/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -12,6 +13,7 @@ bs_year,kind,source,url,status,readable,note
 1977,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1977&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1977,online,nepali-calendar.com,https://nepali-calendar.com/1977/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1977,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1978,handwritten,"EAP1485: विसं १९७८ को पात्रो (शाके १८४३, श्रीमुख)",https://eap.bl.uk/archive-file/EAP1485-1-3-72,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1978,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1978&month=Baishakh,online,yes,same data as nepali-calendar.com
 1978,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1978&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1978,online,nepali-calendar.com,https://nepali-calendar.com/1978/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -28,11 +30,12 @@ bs_year,kind,source,url,status,readable,note
 1981,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1981&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1981,online,nepali-calendar.com,https://nepali-calendar.com/1981/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1981,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1982,handwritten,"EAP1485: विसं १९८२ को पात्रो (शाके १८४७, ईश्वर)",https://eap.bl.uk/archive-file/EAP1485-1-11-35,local,other place,"prints 1981 चैत from गते १३, a day before Kathmandu's; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1982,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1982&month=Baishakh,online,yes,same data as nepali-calendar.com
 1982,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1982&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1982,online,nepali-calendar.com,https://nepali-calendar.com/1982/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1982,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1983,handwritten,EAP1485: विसं १९८३ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-12,local,unchecked,
+1983,handwritten,EAP1485: विसं १९८३ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-12,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1983,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1983&month=Baishakh,online,yes,same data as nepali-calendar.com
 1983,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1983&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1983,online,nepali-calendar.com,https://nepali-calendar.com/1983/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -46,6 +49,7 @@ bs_year,kind,source,url,status,readable,note
 1985,online,nepali-calendar.com,https://nepali-calendar.com/1985/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1985,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 1986,printed,EAP1485: पात्रो (छापा),https://eap.bl.uk/archive-file/EAP1485-1-3-127,local,yes,sankrantis and month starts read; दिनमान fits Kathmandu
+1986,handwritten,"EAP1485: विसं १९८६ को पात्रो, with a horoscope (Muradabad)",https://eap.bl.uk/archive-file/EAP1485-1-3-87,listed,unchecked,
 1986,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1986&month=Baishakh,online,yes,same data as nepali-calendar.com
 1986,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1986&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1986,online,nepali-calendar.com,https://nepali-calendar.com/1986/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -55,20 +59,22 @@ bs_year,kind,source,url,status,readable,note
 1987,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1987&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1987,online,nepali-calendar.com,https://nepali-calendar.com/1987/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1987,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1988,handwritten,"EAP1485: विसं १९८८ को पात्रो (शाके १८५३, स्वभानु)",https://eap.bl.uk/archive-file/EAP1485-1-3-83,local,other place,"मिथुन, कर्क read; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1988,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1988&month=Baishakh,online,yes,same data as nepali-calendar.com
 1988,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1988&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1988,online,nepali-calendar.com,https://nepali-calendar.com/1988/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1988,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1989,handwritten,"EAP1485: विसं १९८९ को पात्रो (शाके १८५४, तारण)",https://eap.bl.uk/archive-file/EAP1485-1-4-16,local,other place,"मंसिर and पुस read, 1989 मंसिर a day before Kathmandu's; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1989,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1989&month=Baishakh,online,yes,same data as nepali-calendar.com
 1989,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1989&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1989,online,nepali-calendar.com,https://nepali-calendar.com/1989/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1989,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1990,handwritten,EAP1485: विसं १९९० को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-9,local,unchecked,
+1990,handwritten,EAP1485: विसं १९९० को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-8-9,local,other place,"मिथुन read; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1990,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1990&month=Baishakh,online,yes,same data as nepali-calendar.com
 1990,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1990&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1990,online,nepali-calendar.com,https://nepali-calendar.com/1990/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1990,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1991,handwritten,EAP1485: पात्रो (cover: श्रीशाके १८५६ श्रीसम्वत् १९९१),https://eap.bl.uk/archive-file/EAP1485-1-1-95,local,unchecked,
+1991,handwritten,EAP1485: पात्रो (cover: श्रीशाके १८५६ श्रीसम्वत् १९९१),https://eap.bl.uk/archive-file/EAP1485-1-1-95,local,yes,"booklet, भदौ to चैत; month starts read; दिनमान fits Kathmandu's latitude; no sankranti times"
 1991,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1991&month=Baishakh,online,yes,same data as nepali-calendar.com
 1991,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1991&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1991,online,nepali-calendar.com,https://nepali-calendar.com/1991/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -81,11 +87,13 @@ bs_year,kind,source,url,status,readable,note
 1993,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1993&geoname-id=1283240,online,yes,"computed: plain SS, upper-limb sunrise (drik.py); read, data/drik_month_starts.csv"
 1993,online,nepali-calendar.com,https://nepali-calendar.com/1993/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1993,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1994,handwritten,"EAP1485: विसं १९९४ को पात्रो (शाके १८५९, विरोधी)",https://eap.bl.uk/archive-file/EAP1485-1-3-90,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1994,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1994&month=Baishakh,online,yes,same data as nepali-calendar.com
 1994,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1994&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1994,online,nepali-calendar.com,https://nepali-calendar.com/1994/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1994,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1995,printed,EAP1485: पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-77,local,unchecked,"computed for far-western Nepal (~81° E), not Kathmandu"
+1995,printed,EAP1485: पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-77,local,other place,"computed for far-western Nepal (~81° E), not Kathmandu"
+1995,handwritten,EAP1485: विसं १९९५ को पात्रो (fragment),https://eap.bl.uk/archive-file/EAP1485-1-11-34,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1995,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1995&month=Baishakh,online,yes,same data as nepali-calendar.com
 1995,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1995&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1995,online,nepali-calendar.com,https://nepali-calendar.com/1995/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -99,11 +107,12 @@ bs_year,kind,source,url,status,readable,note
 1997,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1997&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1997,online,nepali-calendar.com,https://nepali-calendar.com/1997/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1997,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
+1998,handwritten,"EAP1485: विसं १९९८ को पात्रो (शाके १८६३, जय)",https://eap.bl.uk/archive-file/EAP1485-1-5-185,local,other place,"all 12 month starts read; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1998,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1998&month=Baishakh,online,yes,same data as nepali-calendar.com
 1998,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1998&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1998,online,nepali-calendar.com,https://nepali-calendar.com/1998/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 1998,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
-1999,handwritten,EAP1485: विसं १९९९ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-13,local,unchecked,
+1999,handwritten,EAP1485: विसं १९९९ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-13,local,other place,"dated; not read through; far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 1999,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=1999&month=Baishakh,online,yes,same data as nepali-calendar.com
 1999,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/1999&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 1999,online,nepali-calendar.com,https://nepali-calendar.com/1999/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -113,7 +122,7 @@ bs_year,kind,source,url,status,readable,note
 2000,online,nepali-calendar.com,https://nepali-calendar.com/2000/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2000,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2000,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
-2001,handwritten,EAP1485: विसं २००१ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-9,local,unchecked,
+2001,handwritten,EAP1485: विसं २००१ को पात्रो,https://eap.bl.uk/archive-file/EAP1485-1-3-9,local,other place,दिनमान far-western; its sankrantis are up to 10 ghati off every era: another reckoning
 2001,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2001&month=Baishakh,online,yes,same data as nepali-calendar.com
 2001,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/2001&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 2001,online,nepali-calendar.com,https://nepali-calendar.com/2001/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -154,6 +163,7 @@ bs_year,kind,source,url,status,readable,note
 2008,online,nepali-calendar.com,https://nepali-calendar.com/2008/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2008,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2008,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2009,printed,EAP1485: विसं २००९ को छापा पात्रो (front matter only),https://eap.bl.uk/archive-file/EAP1485-1-6-122,local,no day tables,"मकर, कुम्भ, मीन read from the year's forecast; they fit Kathmandu and the 2005 era; no day tables"
 2009,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2009&month=Baishakh,online,yes,same data as nepali-calendar.com
 2009,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/2009&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 2009,online,nepali-calendar.com,https://nepali-calendar.com/2009/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)

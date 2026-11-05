@@ -71,12 +71,12 @@
   <details class="card" open>
     <summary>Summary</summary>
   <section class="grid">
-    <div class="card"><h2>Tests</h2><div class="metric tests">PASS<small>100 unittest methods</small></div></div>
+    <div class="card"><h2>Tests</h2><div class="metric tests">PASS<small>109 unittest methods</small></div></div>
     <div class="card"><h2>Year</h2><div class="metric">26<small>fortnight pages · 365 civil days</small></div></div>
     <div class="card"><h2>Limb ends</h2><div class="metric">137/139<small>exact minute match (calibration set)</small></div></div>
     <div class="card"><h2>Sun times</h2><div class="metric">61/66<small>printed sunrise/sunset exact</small></div></div>
     <div class="card"><h2>Dinamana</h2><div class="metric">79/79<small>exact to the pala (Apr–Jan)</small></div></div>
-    <div class="card"><h2>Month starts</h2><div class="metric">60/67<small>BS 1975–2083 book years read · 784/784 months match</small></div></div>
+    <div class="card"><h2>Month starts</h2><div class="metric">61/61<small>BS 1975–2083 book years read · 793/793 months match</small></div></div>
   </section>
   </details>
 
@@ -131,11 +131,11 @@
        A ✓ marks a miss where a book or Drik Panchang confirms the computed date, i.e. the table is wrong
        (sources in <code>data/month_starts.csv</code>; see <code>docs/VERIFICATION.md</code>). The one open case is
        2093/10, a Makara sankranti about 1 pala after sunset, where Drik sides with nepali-datetime.</p>
-    <p>Coverage, BS 1975–2083: of the 67 years with a book in <code>data/sources.csv</code>,
-       60 have their month starts read off the book (<code>data/month_starts_verified.csv</code>),
-       and 784 of those 784 months match the computed date.
-       Not yet read: 1975, 1983, 1990, 1991, 1995, 1999, 2001.</p>
-    <table class="scan"><tr><th>Table</th><th>Years</th><th>Match</th><th></th><th>Table wrong</th><th>Misses (computed vs table)</th></tr><tr><td>nepali-datetime</td><td>BS 1975–2083</td><td>1304/1308</td><td>99.7%</td><td>1/4</td><td style='font-size:.78rem'>1977/7: 10-17 vs 10-16, 1989/8: 11-16 vs 11-15, 1993/4: 07-15 vs 07-16 ✓, 2018/9: 12-16 vs 12-15</td></tr><tr><td>py-nepali</td><td>BS 2000–2083</td><td>1006/1008</td><td>99.8%</td><td>1/2</td><td style='font-size:.78rem'>2018/9: 12-16 vs 12-15, 2062/2: 05-15 vs 05-14 ✓</td></tr><tr><td>nepali-datetime</td><td>BS 2084–2100</td><td>139/204</td><td>68.1%</td><td>64/65</td><td style='font-size:.78rem'>2084/3: 06-16 vs 06-15 ✓, 2084/5: 08-18 vs 08-17 ✓, 2084/6: 09-18 vs 09-17 ✓, 2084/7: 10-18 vs 10-17 ✓, 2084/8: 11-17 vs 11-16 ✓, 2084/9: 12-17 vs 12-16 ✓, 2084/10: 01-15 vs 01-14 ✓, 2085/1: 04-14 vs 04-13 ✓, 2085/6: 09-17 vs 09-16 ✓, 2085/12: 03-14 vs 03-15 ✓, 2086/2: 05-15 vs 05-14 ✓, 2086/4: 07-17 vs 07-16 ✓, 2086/7: 10-18 vs 10-17 ✓, 2086/8: 11-17 vs 11-16 ✓, 2086/10: 01-15 vs 01-14 ✓, 2087/5: 08-18 vs 08-17 ✓, 2087/6: 09-18 vs 09-17 ✓, 2087/11: 02-13 vs 02-14 ✓, 2087/12: 03-15 vs 03-16 ✓, 2088/1: 04-14 vs 04-15 ✓ …</td></tr><tr><td>py-nepali</td><td>BS 2084–2099</td><td>192/192</td><td>100.0%</td><td>0/0</td><td style='font-size:.78rem'></td></tr></table>
+    <p>Coverage, BS 1975–2083: of the 61 years with a book in <code>data/sources.csv</code>,
+       61 have their month starts read off the book (<code>data/month_starts_verified.csv</code>),
+       and 793 of those 793 months match the computed date.
+       Not yet read: none.</p>
+    <table class="scan"><tr><th>Table</th><th>Years</th><th>Match</th><th></th><th>Table wrong</th><th>Misses (computed vs table)</th></tr><tr><td>nepali-datetime</td><td>BS 1975–2083</td><td>1305/1308</td><td>99.8%</td><td>1/3</td><td style='font-size:.78rem'>1977/7: 10-17 vs 10-16, 1989/8: 11-16 vs 11-15, 1993/4: 07-15 vs 07-16 ✓</td></tr><tr><td>py-nepali</td><td>BS 2000–2083</td><td>1007/1008</td><td>99.9%</td><td>1/1</td><td style='font-size:.78rem'>2062/2: 05-15 vs 05-14 ✓</td></tr><tr><td>nepali-datetime</td><td>BS 2084–2100</td><td>139/204</td><td>68.1%</td><td>64/65</td><td style='font-size:.78rem'>2084/3: 06-16 vs 06-15 ✓, 2084/5: 08-18 vs 08-17 ✓, 2084/6: 09-18 vs 09-17 ✓, 2084/7: 10-18 vs 10-17 ✓, 2084/8: 11-17 vs 11-16 ✓, 2084/9: 12-17 vs 12-16 ✓, 2084/10: 01-15 vs 01-14 ✓, 2085/1: 04-14 vs 04-13 ✓, 2085/6: 09-17 vs 09-16 ✓, 2085/12: 03-14 vs 03-15 ✓, 2086/2: 05-15 vs 05-14 ✓, 2086/4: 07-17 vs 07-16 ✓, 2086/7: 10-18 vs 10-17 ✓, 2086/8: 11-17 vs 11-16 ✓, 2086/10: 01-15 vs 01-14 ✓, 2087/5: 08-18 vs 08-17 ✓, 2087/6: 09-18 vs 09-17 ✓, 2087/11: 02-13 vs 02-14 ✓, 2087/12: 03-15 vs 03-16 ✓, 2088/1: 04-14 vs 04-15 ✓ …</td></tr><tr><td>py-nepali</td><td>BS 2084–2099</td><td>192/192</td><td>100.0%</td><td>0/0</td><td style='font-size:.78rem'></td></tr></table>
   </details>
 
   <details class="card" open>
@@ -147,7 +147,7 @@
     <summary>Component matrix</summary>
     <table>
       <tr><th>Component</th><th>Status</th><th>Notes</th></tr>
-      <tr><td>Year layout (26 pages, 365 days)</td><td><span class="badge ok">Works</span></td><td>Matches FORMAT-2083-A structure</td></tr><tr><td>Solar month starts (sankranti date rule)</td><td><span class="badge ok">Works</span></td><td>1304/1308 vs nepali-datetime 1975–2083 (1993/4 is its error; 1977/7, 1989/8, 2018/9 open); nishitha day, Karka/Makara rule, per-era offsets read from books, geometric sunrise before 2064</td></tr><tr><td>Adhik maas naming</td><td><span class="badge ok">Works</span></td><td>Adhik Jyeshtha pages 5–6</td></tr><tr><td>Page headers (month, NS, Gregorian, ayana, ritu)</td><td><span class="badge ok">Works</span></td><td>7 pages regression-tested</td></tr><tr><td>Tithi / nakshatra / yoga end times</td><td><span class="badge ok">Works</span></td><td>±1 min on calibrated fortnights</td></tr><tr><td>Stacked endings & अहोरात्र</td><td><span class="badge ok">Works</span></td><td>Double endings in one civil day</td></tr><tr><td>Karana column</td><td><span class="badge ok">Works</span></td><td>First-half karanas before next sunrise</td></tr><tr><td>Anandadi yoga</td><td><span class="badge ok">Works</span></td><td>15/15 on Paush page 21</td></tr><tr><td>Moon sign change times</td><td><span class="badge ok">Works</span></td><td>Checked on Jan 8–21</td></tr><tr><td>Sunrise / sunset (printed clock)</td><td><span class="badge ok">Works</span></td><td>Ceil rise, floor set; Lahiri frame</td></tr><tr><td>Sun / Moon / Rahu at sunrise</td><td><span class="badge ok">Works</span></td><td>Arc-second to sub-arcminute</td></tr><tr><td>Belantar (equation of time)</td><td><span class="badge ok">Works</span></td><td>±2 s at noon</td></tr><tr><td>Lagna start table</td><td><span class="badge ok">Works</span></td><td>±1 min (Jan fortnight)</td></tr><tr><td>Sun pada rail (nakshatra / rashi entries)</td><td><span class="badge ok">Works</span></td><td>5 events on page 21</td></tr><tr><td>Dinamana (day length)</td><td><span class="badge ok">Works</span></td><td>Own routine (surya.dinamana): 79/79 exact, 2083 pp2–21</td></tr><tr><td>Tithi / nakshatra / yoga end minutes</td><td><span class="badge ok">Works</span></td><td>226/228 exact in 2082 and 2083; the other 2 are 4 s past a half-minute</td></tr><tr><td>Mars – Saturn spashta</td><td><span class="badge ok">Works</span></td><td>ketaki.py: median 0.2–1.8″ over 1841 book values (2082, 2083)</td></tr><tr><td>Planet rail: entries, stations, राशि प्रवेश</td><td><span class="badge ok">Works</span></td><td>179 rail lines (pp2-27) found on their गते, Mars–Saturn 138/164 within a minute; 18/22 boxes exact</td></tr><tr><td>Heliacal rising/setting (उदयास्त)</td><td><span class="badge warn">Approximate</span></td><td>Classic arcs: 7/17 book events to the hour, 10 off by days</td></tr><tr><td>Kundali chart</td><td><span class="badge warn">Approximate</span></td><td>Sunrise of the first षष्ठी: 18/21 charts; the book draws the other 3 at a fortnight end</td></tr><tr><td>Festival / vrat notes column</td><td><span class="badge fail">Missing</span></td><td>Editorial; optional JSON config</td></tr><tr><td>Samvatsara, papakshani, papamsha</td><td><span class="badge ok">Works</span></td><td>editorial.py; papakshani 50/51 pages, papamsha Mars 80/82, Saturn 32/33</td></tr><tr><td>PDF typography vs InDesign book</td><td><span class="badge warn">Approximate</span></td><td>Layout approximates; not pixel-identical</td></tr><tr><td>Other BS years</td><td><span class="badge ok">Works</span></td><td>2082 book: limb ends ±1 min, Sun/Moon/Rahu/belantar in tolerance with 2083 constants</td></tr>
+      <tr><td>Year layout (26 pages, 365 days)</td><td><span class="badge ok">Works</span></td><td>Matches FORMAT-2083-A structure</td></tr><tr><td>Solar month starts (sankranti date rule)</td><td><span class="badge ok">Works</span></td><td>1305/1308 vs nepali-datetime 1975–2083 (1993/4 is its error; 1977/7, 1989/8 open); nishitha day, Karka/Makara rule, per-era offsets read from books, geometric sunrise before 2064</td></tr><tr><td>Adhik maas naming</td><td><span class="badge ok">Works</span></td><td>Adhik Jyeshtha pages 5–6</td></tr><tr><td>Page headers (month, NS, Gregorian, ayana, ritu)</td><td><span class="badge ok">Works</span></td><td>7 pages regression-tested</td></tr><tr><td>Tithi / nakshatra / yoga end times</td><td><span class="badge ok">Works</span></td><td>±1 min on calibrated fortnights</td></tr><tr><td>Stacked endings & अहोरात्र</td><td><span class="badge ok">Works</span></td><td>Double endings in one civil day</td></tr><tr><td>Karana column</td><td><span class="badge ok">Works</span></td><td>First-half karanas before next sunrise</td></tr><tr><td>Anandadi yoga</td><td><span class="badge ok">Works</span></td><td>15/15 on Paush page 21</td></tr><tr><td>Moon sign change times</td><td><span class="badge ok">Works</span></td><td>Checked on Jan 8–21</td></tr><tr><td>Sunrise / sunset (printed clock)</td><td><span class="badge ok">Works</span></td><td>Ceil rise, floor set; Lahiri frame</td></tr><tr><td>Sun / Moon / Rahu at sunrise</td><td><span class="badge ok">Works</span></td><td>Arc-second to sub-arcminute</td></tr><tr><td>Belantar (equation of time)</td><td><span class="badge ok">Works</span></td><td>±2 s at noon</td></tr><tr><td>Lagna start table</td><td><span class="badge ok">Works</span></td><td>±1 min (Jan fortnight)</td></tr><tr><td>Sun pada rail (nakshatra / rashi entries)</td><td><span class="badge ok">Works</span></td><td>5 events on page 21</td></tr><tr><td>Dinamana (day length)</td><td><span class="badge ok">Works</span></td><td>Own routine (surya.dinamana): 79/79 exact, 2083 pp2–21</td></tr><tr><td>Tithi / nakshatra / yoga end minutes</td><td><span class="badge ok">Works</span></td><td>226/228 exact in 2082 and 2083; the other 2 are 4 s past a half-minute</td></tr><tr><td>Mars – Saturn spashta</td><td><span class="badge ok">Works</span></td><td>ketaki.py: median 0.2–1.8″ over 1841 book values (2082, 2083)</td></tr><tr><td>Planet rail: entries, stations, राशि प्रवेश</td><td><span class="badge ok">Works</span></td><td>179 rail lines (pp2-27) found on their गते, Mars–Saturn 138/164 within a minute; 18/22 boxes exact</td></tr><tr><td>Heliacal rising/setting (उदयास्त)</td><td><span class="badge warn">Approximate</span></td><td>Classic arcs: 2083 7/17 within 4 min, 10 off by days; 2082 0/20 (no constant arc)</td></tr><tr><td>Kundali chart</td><td><span class="badge warn">Approximate</span></td><td>Sunrise of the first षष्ठी: 18/21 charts; the book draws the other 3 at a fortnight end</td></tr><tr><td>Festival / vrat notes column</td><td><span class="badge fail">Missing</span></td><td>Editorial; optional JSON config</td></tr><tr><td>Samvatsara, papakshani, papamsha</td><td><span class="badge ok">Works</span></td><td>editorial.py; papakshani 50/51 pages, papamsha Mars 80/82, Saturn 32/33</td></tr><tr><td>PDF typography vs InDesign book</td><td><span class="badge warn">Approximate</span></td><td>Layout approximates; not pixel-identical</td></tr><tr><td>Other BS years</td><td><span class="badge ok">Works</span></td><td>2082 book: limb ends ±1 min, Sun/Moon/Rahu/belantar in tolerance with 2083 constants</td></tr>
     </table>
   </details>
 
@@ -203,14 +203,18 @@ test_tithi_numbering (test_panchanga.DayRowTest.test_tithi_numbering) ... ok
 test_book_horizon (test_panchanga.MonthStartTest.test_book_horizon) ... ok
 test_book_sankrantis (test_panchanga.MonthStartTest.test_book_sankrantis) ... ok
 test_documented_month_starts (test_panchanga.MonthStartTest.test_documented_month_starts) ... ok
+test_drik_convention (test_panchanga.MonthStartTest.test_drik_convention) ... ok
 test_era_offsets_are_the_books_mean (test_panchanga.MonthStartTest.test_era_offsets_are_the_books_mean) ... ok
 test_eras (test_panchanga.MonthStartTest.test_eras) ... ok
+test_far_west_tippanis (test_panchanga.MonthStartTest.test_far_west_tippanis) ... ok
 test_karka_and_makara_rules (test_panchanga.MonthStartTest.test_karka_and_makara_rules) ... ok
 test_month_and_year_lengths (test_panchanga.MonthStartTest.test_month_and_year_lengths) ... ok
+test_month_start_margins (test_panchanga.MonthStartTest.test_month_start_margins) ... ok
 test_month_starts_read_from_books (test_panchanga.MonthStartTest.test_month_starts_read_from_books) ... ok
 test_month_starts_snapshot (test_panchanga.MonthStartTest.test_month_starts_snapshot) ... ok
 test_new_year_near_mid_april (test_panchanga.MonthStartTest.test_new_year_near_mid_april) ... ok
 test_night_midpoint_boundary (test_panchanga.MonthStartTest.test_night_midpoint_boundary) ... ok
+test_unanimous_witnesses_where_no_book (test_panchanga.MonthStartTest.test_unanimous_witnesses_where_no_book) ... ok
 test_year_chains_into_the_next (test_panchanga.MonthStartTest.test_year_chains_into_the_next) ... ok
 test_every_day_once (test_panchanga.YearLayoutTest.test_every_day_once) ... ok
 test_gates_restart_each_month (test_panchanga.YearLayoutTest.test_gates_restart_each_month) ... ok
@@ -231,6 +235,9 @@ test_page_headers_switch_at_shukla_chaitra (test_editorial.TestSamvatsara.test_p
 test_printed_names (test_editorial.TestSamvatsara.test_printed_names) ... ok
 test_hand_read (test_ketaki.BookTest.test_hand_read) ... ok
 test_ocr (test_ketaki.BookTest.test_ocr) ... ok
+test_apogee_moves_forward (test_ketaki.InferiorConjunctionTest.test_apogee_moves_forward) ... ok
+test_sunrise_with_ketaki_sun (test_ketaki.InferiorConjunctionTest.test_sunrise_with_ketaki_sun) ... ok
+test_venus_p16 (test_ketaki.InferiorConjunctionTest.test_venus_p16) ... ok
 test_longitude_matches_sunrise_values (test_ketaki.InterpolationTest.test_longitude_matches_sunrise_values) ... ok
 test_sun_equation (test_ketaki.InterpolationTest.test_sun_equation) ... ok
 test_table_longitude_matches_rows (test_ketaki.InterpolationTest.test_table_longitude_matches_rows) ... ok
@@ -243,8 +250,10 @@ test_shaka (test_ketaki.WorkedExampleTest.test_shaka) ... ok
 test_box_differences_still_differ (test_rail.RailTest.test_box_differences_still_differ) ... ok
 test_boxes (test_rail.RailTest.test_boxes) ... ok
 test_every_line (test_rail.RailTest.test_every_line) ... ok
+test_heliacal_2082 (test_rail.RailTest.test_heliacal_2082) ... ok
 test_heliacal_arcs (test_rail.RailTest.test_heliacal_arcs) ... ok
 test_heliacal_offsets (test_rail.RailTest.test_heliacal_offsets) ... ok
+test_heliacal_timing (test_rail.RailTest.test_heliacal_timing) ... ok
 test_kundali (test_rail.RailTest.test_kundali) ... ok
 test_rail_minutes (test_rail.RailTest.test_rail_minutes) ... ok
 test_rail_text (test_rail.RailTest.test_rail_text) ... ok
@@ -263,7 +272,7 @@ test_book_2083 (test_snapshot.SnapshotTest.test_book_2083) ... ok
 test_planets_1970_2100 (test_snapshot.SnapshotTest.test_planets_1970_2100) ... ok
 
 ----------------------------------------------------------------------
-Ran 100 tests in 24.654s
+Ran 109 tests in 19.703s
 
 OK
 </pre>
