@@ -444,7 +444,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2020,9,1963-12-16,2020,17,"गते २९ beside 15, गते १ beside 16 (December)",https://archive.org/download/2081_20240828/2020.pdf
 2020,10,1964-01-15,2020,20,"गते १ beside 15 (January), after गते ३० beside 14 on p19",https://archive.org/download/2081_20240828/2020.pdf
 2020,11,1964-02-13,2020,21,"गते २९ beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2020.pdf
-2020,12,1964-03-14,2020,23,"inferred: गते १८ beside 1 (March), गते ३० beside 13; p24 गते २ beside 15",https://archive.org/download/2081_20240828/2020.pdf
+2020,12,1964-03-14,2020,23,"गते ३० (शु.) beside 13, चै १ (श.) beside 14 (March), the page's last row; looked up after the comparison",https://archive.org/download/2081_20240828/2020.pdf
 2021,1,1964-04-13,2020,25,"inferred: गते ३० beside 12 (April), the book's last row",https://archive.org/download/2081_20240828/2020.pdf
 2022,1,1965-04-13,2022,2,"गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2022.pdf
 2022,2,1965-05-14,2022,4,"गते ३१ beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2022.pdf
@@ -792,3 +792,68 @@ bs_year,month,first_day,book,pdf_page,reading,source
 1991,11,1935-02-12,1991,9,"handwritten: Tue beside गते १, कुंभेऽर्क",https://eap.bl.uk/archive-file/EAP1485-1-1-95
 1991,12,1935-03-14,1991,10,"handwritten: Thu beside गते १, मीन संक्रान्ति",https://eap.bl.uk/archive-file/EAP1485-1-1-95
 1992,1,1935-04-13,1991,11,"handwritten: Sat beside गते १, मेष संक्रान्ति",https://eap.bl.uk/archive-file/EAP1485-1-1-95
+2070,1,2013-04-14,2070,2,गते १ (आ.) beside 14 (April),https://archive.org/download/2078_20211224/2070.pdf
+2070,2,2013-05-15,2070,6,गते १ (बु.) beside 15 (May),https://archive.org/download/2078_20211224/2070.pdf
+2070,3,2013-06-15,2070,10,गते १ (श.) beside 15 (June),https://archive.org/download/2078_20211224/2070.pdf
+2070,4,2013-07-16,2070,14,गते १ (मं.) beside 16 (July),https://archive.org/download/2078_20211224/2070.pdf
+2070,5,2013-08-17,2070,18,गते १ (श.) beside 17 (August),https://archive.org/download/2078_20211224/2070.pdf
+2070,6,2013-09-17,2070,22,गते १ (मं.) beside 17 (September),https://archive.org/download/2078_20211224/2070.pdf
+2070,7,2013-10-18,2070,26,गते १ (शु.) beside 18 (October),https://archive.org/download/2078_20211224/2070.pdf
+2070,8,2013-11-16,2070,30,गते १ (श.) beside 16 (November),https://archive.org/download/2078_20211224/2070.pdf
+2070,9,2013-12-16,2070,34,गते १ (सो.) beside 16 (December),https://archive.org/download/2078_20211224/2070.pdf
+2070,10,2014-01-15,2070,38,"गते १ beside 15 (January); the वा. column is printed a row low here (13 is the सोमप्रदोष), the owner's red marks set it right",https://archive.org/download/2078_20211224/2070.pdf
+2070,11,2014-02-13,2070,42,गते १ (बृ.) beside 13 (February),https://archive.org/download/2078_20211224/2070.pdf
+2071,1,2014-04-14,2070,50,गते १ (सो.) beside 14 (April),https://archive.org/download/2078_20211224/2070.pdf
+2070,12,2014-03-15,2070,46,गते १ (श.) beside 15 (March),https://archive.org/download/2078_20211224/2070.pdf
+2022,1,1965-04-13,2022,5,गते १ (मं.) beside 13 (April),https://archive.org/details/patra2022
+2022,2,1965-05-14,2022,6,गते १ (शु.) beside 14 (May),https://archive.org/details/patra2022
+2022,3,1965-06-15,2022,9,गते १ (मं.) beside 15 (June),https://archive.org/details/patra2022
+2022,4,1965-07-16,2022,11,गते १ (शु.) beside 16 (July),https://archive.org/details/patra2022
+2022,5,1965-08-17,2022,13,गते १ (मं.) beside 17 (August),https://archive.org/details/patra2022
+2022,6,1965-09-17,2022,15,गते १ (शु.) beside 17 (September),https://archive.org/details/patra2022
+2022,7,1965-10-17,2022,17,गते १ (आ.) beside 17 (October),https://archive.org/details/patra2022
+2022,8,1965-11-16,2022,19,गते १ (मं.) beside 16 (November),https://archive.org/details/patra2022
+2022,9,1965-12-16,2022,21,गते १ (बृ.) beside 16 (December),https://archive.org/details/patra2022
+2022,10,1966-01-14,2022,23,गते १ (शु.) beside 14 (January),https://archive.org/details/patra2022
+2022,11,1966-02-12,2022,25,गते १ (श.) beside 12 (February),https://archive.org/details/patra2022
+2022,12,1966-03-14,2022,27,गते १ (सो.) beside 14 (March),https://archive.org/details/patra2022
+2023,1,1966-04-13,2022,29,गते १ (बु.) beside 13 (April),https://archive.org/details/patra2022
+2028,1,1971-04-14,2028,4,गते १ (बु.) beside 14 (April),https://archive.org/details/JebiPatro2028
+2028,2,1971-05-15,2028,6,गते १ (श.) beside 15 (May),https://archive.org/details/JebiPatro2028
+2028,3,1971-06-15,2028,8,गते १ (मं.) beside 15 (June),https://archive.org/details/JebiPatro2028
+2028,4,1971-07-17,2028,10,गते १ (श.) beside 17 (July),https://archive.org/details/JebiPatro2028
+2028,5,1971-08-17,2028,12,गते १ (मं.) beside 17 (August),https://archive.org/details/JebiPatro2028
+2028,6,1971-09-17,2028,14,गते १ (शु.) beside 17 (September),https://archive.org/details/JebiPatro2028
+2028,7,1971-10-18,2028,16,गते १ (सो.) beside 18 (October),https://archive.org/details/JebiPatro2028
+2028,8,1971-11-17,2028,18,गते १ (बु.) beside 17 (November),https://archive.org/details/JebiPatro2028
+2028,9,1971-12-16,2028,20,गते १ (बृ.) beside 16 (December),https://archive.org/details/JebiPatro2028
+2028,10,1972-01-15,2028,22,गते १ (श.) beside 15 (January),https://archive.org/details/JebiPatro2028
+2028,11,1972-02-13,2028,24,गते १ (आ.) beside 13 (February),https://archive.org/details/JebiPatro2028
+2028,12,1972-03-14,2028,26,गते १ (मं.) beside 14 (March),https://archive.org/details/JebiPatro2028
+2028,1,1971-04-14,2028,2,गते १ (बु.) beside 14 (April),https://archive.org/details/nepali-patro-2028
+2028,2,1971-05-15,2028,4,गते १ (श.) beside 15 (May),https://archive.org/details/nepali-patro-2028
+2028,3,1971-06-15,2028,6,गते १ (मं.) beside 15 (June),https://archive.org/details/nepali-patro-2028
+2028,4,1971-07-17,2028,8,गते १ (श.) beside 17 (July),https://archive.org/details/nepali-patro-2028
+2028,5,1971-08-17,2028,10,गते १ (मं.) beside 17 (August),https://archive.org/details/nepali-patro-2028
+2028,6,1971-09-17,2028,12,गते १ (शु.) beside 17 (September),https://archive.org/details/nepali-patro-2028
+2028,7,1971-10-18,2028,14,गते १ (सो.) beside 18 (October),https://archive.org/details/nepali-patro-2028
+2028,8,1971-11-17,2028,16,गते १ (बु.) beside 17 (November),https://archive.org/details/nepali-patro-2028
+2028,9,1971-12-16,2028,18,गते १ (बृ.) beside 16 (December),https://archive.org/details/nepali-patro-2028
+2028,10,1972-01-15,2028,20,गते १ (श.) beside 15 (January),https://archive.org/details/nepali-patro-2028
+2028,11,1972-02-13,2028,22,गते १ (आ.) beside 13 (February),https://archive.org/details/nepali-patro-2028
+2028,12,1972-03-14,2028,24,गते १ (मं.) beside 14 (March),https://archive.org/details/nepali-patro-2028
+2029,1,1972-04-13,2028,26,"गते १ (बृ.) beside 13 (April), the book's last row",https://archive.org/details/nepali-patro-2028
+2016,1,1959-04-14,2016,6,गते १ (मं.) beside 14 (April),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,2,1959-05-15,2016,8,"गते १ (शु.) beside 15 (May), the 15 inked over",https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,3,1959-06-15,2016,10,गते १ (सो.) beside 15 (June),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,4,1959-07-16,2016,12,"गते १ (बृ.) beside 16 (July), the 16 inked over; गते २ beside a misprinted 16, गते ४ beside 19",https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,5,1959-08-17,2016,14,"गते १ (सो.) beside 17 (August), after a misprinted 19 for 16",https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,6,1959-09-17,2016,17,गते १ (बृ.) beside 17 (September),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,7,1959-10-18,2016,19,गते १ (आ.) beside 18 (October),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,8,1959-11-16,2016,21,गते १ (सो.) beside 16 (November),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,9,1959-12-16,2016,23,गते १ (बु.) beside 16 (December),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,10,1960-01-15,2016,25,गते १ (शु.) beside 15 (January),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,11,1960-02-13,2016,27,गते १ (श.) beside 13 (February),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2016,12,1960-03-14,2016,29,गते १ (सो.) beside 14 (March),https://eap.bl.uk/archive-file/EAP1485-1-3-45
+2050,11,1994-02-13,2050,23,"गते १ (आ.) beside 13 (February), faint; the rows run ३० (श.), १, २, ३ … ८",https://archive.org/download/2081_20240828/2050.pdf
+2043,2,1986-05-15,2043,3,inferred: गते १० (श.) beside 24 (May) heads p3; the page with the month change is missing,https://archive.org/download/2081_20240828/2043.pdf

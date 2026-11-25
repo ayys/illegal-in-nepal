@@ -80,7 +80,10 @@ OTHER_IA = [
     (2082, "NepaliPanchanga2082", "Nepali Panchanga 2082 collection"),
 ]
 # Downloaded to research/oldbooks/ia<YEAR> and their month starts read.
-IA_READ = {"BikramSamvat1997": "month starts read (to फाल्गुन; the scan ends there)",
+IA_READ = {"patra2022": "month starts read",
+           "JebiPatro2028": "month starts read",
+           "nepali-patro-2028": "sankrantis and month starts read",
+           "BikramSamvat1997": "month starts read (to फाल्गुन; the scan ends there)",
            "surya-panchanga-2080-vs": "month starts read from the सूर्य पञ्चाङ्ग",
            "Nepali-panchanga-2081-vs": "month starts read from the तोयनाथ पञ्चाङ्ग"}
 for y, ident, title in OTHER_IA:
