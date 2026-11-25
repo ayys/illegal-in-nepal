@@ -235,7 +235,7 @@ bs_year,kind,source,url,status,readable,note
 2021,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2021,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
 2022,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2022.pdf,local,coarse,
-2022,printed,archive.org: जेबी पात्रो 2022,https://archive.org/details/patra2022,online,unchecked,
+2022,printed,archive.org: जेबी पात्रो 2022,https://archive.org/details/patra2022,local,yes,month starts read
 2022,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2022&month=Baishakh,online,yes,same data as nepali-calendar.com
 2022,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/2022&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 2022,online,nepali-calendar.com,https://nepali-calendar.com/2022/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
@@ -268,8 +268,8 @@ bs_year,kind,source,url,status,readable,note
 2027,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2027,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
 2028,printed,archive.org Nepali patro collection,https://archive.org/download/2081_20240828/2028.pdf,local,coarse,
-2028,printed,archive.org: Nepali Patro 2028 Panchanga,https://archive.org/details/nepali-patro-2028,online,unchecked,
-2028,printed,archive.org: जेबी पात्रो 2028,https://archive.org/details/JebiPatro2028,online,unchecked,
+2028,printed,archive.org: Nepali Patro 2028 Panchanga,https://archive.org/details/nepali-patro-2028,local,yes,sankrantis and month starts read
+2028,printed,archive.org: जेबी पात्रो 2028,https://archive.org/details/JebiPatro2028,local,yes,month starts read
 2028,printed,archive.org: जेबी पात्रो 2028 (second copy),https://archive.org/details/JebiPatroBS2028,online,unchecked,
 2028,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2028&month=Baishakh,online,yes,same data as nepali-calendar.com
 2028,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/2028&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
@@ -520,6 +520,7 @@ bs_year,kind,source,url,status,readable,note
 2069,online,nepali-calendar.com,https://nepali-calendar.com/2069/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)
 2069,table,nepali-datetime (Python),https://pypi.org/project/nepali-datetime/,local,yes,
 2069,table,py-nepali (Python),https://pypi.org/project/nepali/,local,yes,
+2070,printed,archive.org: पञ्चाङ्ग (item 2078_20211224),https://archive.org/download/2078_20211224/2070.pdf,local,yes,sankrantis and month starts read
 2070,online,ashesh.com.np,https://www.ashesh.com.np/nepali-calendar/?year=2070&month=Baishakh,online,yes,same data as nepali-calendar.com
 2070,online,drikpanchang.com (Kathmandu),https://www.drikpanchang.com/nepali/calendar/nepali-patro.html?solar-date=01/01/2070&geoname-id=1283240,online,reCAPTCHA,"computed: plain SS, upper-limb sunrise (drik.py)"
 2070,online,nepali-calendar.com,https://nepali-calendar.com/2070/Baishakh,online,yes,same data as ashesh.com.np (identical tithis)

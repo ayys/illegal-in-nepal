@@ -55,6 +55,11 @@ add(2081, "printed", "archive.org: सूर्य पञ्चाङ्ग स�
     "https://archive.org/download/2081_20240828/सूर्य_पञ्चाङ्ग_विक्रम_संवत्_2081२०८१_सजिलो_पात्रो.pdf",
     "local", "yes", "private almanac; month starts read")
 
+# The same uploader's other item: 2070, which the collection lacks; its copies of
+# the other years are byte for byte the same files.
+add(2070, "printed", "archive.org: पञ्चाङ्ग (item 2078_20211224)", "https://archive.org/download/2078_20211224/2070.pdf",
+    "local", "yes", "sankrantis and month starts read")
+
 # ---- Other archive.org uploads ------------------------------------------------
 OTHER_IA = [
     (1997, "BikramSamvat1997", "Bikram Samvat 1997"),

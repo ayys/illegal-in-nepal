@@ -40,7 +40,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2052,1,1995-04-14,2051,26,"गते ३० beside 13, गते १ beside 14 (April)",https://archive.org/download/2081_20240828/2051.pdf
 2058,1,2001-04-14,2058,2,"गते ३१ beside 13, गते १ beside 14 (April)",https://archive.org/download/2081_20240828/2058.pdf
 2058,2,2001-05-14,2058,4,"गते ३० beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2058.pdf
-2058,3,2001-06-15,2058,5,"गते ३१ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2058.pdf
+2058,3,2001-06-15,2058,6,"गते ३२ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2058.pdf
 2058,4,2001-07-16,2058,8,"गते ३१ beside 15, गते १ beside 16 (July)",https://archive.org/download/2081_20240828/2058.pdf
 2058,5,2001-08-17,2058,10,"गते ३२ beside 16, गते १ beside 17 (August)",https://archive.org/download/2081_20240828/2058.pdf
 2058,6,2001-09-17,2058,12,"गते ३१ beside 16, गते १ beside 17 (September)",https://archive.org/download/2081_20240828/2058.pdf
@@ -66,7 +66,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2060,1,2003-04-14,2059,27,"गते १ read, day counted: गते ३० (आ.) beside 13 (April), then गते १ (सो.) with no ता. printed",https://archive.org/download/2081_20240828/2059.pdf
 2060,1,2003-04-14,2060,3,गते ४ beside 17 (April); re-read blind: गते १ (सो.) beside 14 on p2,https://archive.org/download/2081_20240828/2060.pdf
 2060,2,2003-05-15,2060,4,"गते ३१ beside 14, गते १ beside 15 (May)",https://archive.org/download/2081_20240828/2060.pdf
-2060,3,2003-06-15,2060,6,"गते ३२ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2060.pdf
+2060,3,2003-06-15,2060,7,"गते ३१ beside 14 ends p6, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2060.pdf
 2060,4,2003-07-17,2060,9,"गते ३२ beside 16, गते १ beside 17 (July)",https://archive.org/download/2081_20240828/2060.pdf
 2060,5,2003-08-18,2060,11,"गते ३२ beside 17, गते १ beside 18 (August)",https://archive.org/download/2081_20240828/2060.pdf
 2060,6,2003-09-18,2060,13,"गते ३१ beside 17, गते १ beside 18 (September)",https://archive.org/download/2081_20240828/2060.pdf
@@ -76,7 +76,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2060,10,2004-01-15,2060,21,"गते ३० beside 14, गते १ beside 15 (January)",https://archive.org/download/2081_20240828/2060.pdf
 2060,11,2004-02-13,2060,23,"गते २९ beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2060.pdf
 2060,12,2004-03-14,2060,25,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2060.pdf
-2061,1,2004-04-13,2060,27,"गते ३१ beside 12, गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2060.pdf
+2061,1,2004-04-13,2060,27,"गते ३० beside 12, गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2060.pdf
 2061,1,2004-04-13,2061,2,"गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2061.pdf
 2061,2,2004-05-14,2061,4,"गते ३१ beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2061.pdf
 2061,3,2004-06-15,2061,6,"गते ३२ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2061.pdf
@@ -115,7 +115,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2063,10,2007-01-15,2063,20,"गते ३० beside 14, गते १ beside 15 (January)",https://archive.org/download/2081_20240828/2063.pdf
 2063,11,2007-02-13,2063,22,"गते २९ beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2063.pdf
 2063,12,2007-03-15,2063,24,"गते ३० beside 14, गते १ beside 15 (March)",https://archive.org/download/2081_20240828/2063.pdf
-2064,1,2007-04-14,2063,26,"गते ३१ beside 13, गते १ beside 14 (April)",https://archive.org/download/2081_20240828/2063.pdf
+2064,1,2007-04-14,2063,26,"गते ३० beside 13, गते १ beside 14 (April)",https://archive.org/download/2081_20240828/2063.pdf
 2064,1,2007-04-14,2064,3,"गते १ beside 14 (April)",https://archive.org/download/2081_20240828/2064.pdf
 2064,2,2007-05-15,2064,5,"गते ३१ beside 14, गते १ beside 15 (May)",https://archive.org/download/2081_20240828/2064.pdf
 2064,3,2007-06-15,2064,7,"गते ३१ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2064.pdf
@@ -177,7 +177,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2068,10,2012-01-15,2068,21,"गते ३० beside 14, गते १ beside 15 (January)",https://archive.org/download/2081_20240828/2068.pdf
 2068,11,2012-02-13,2068,23,"गते २९ beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2068.pdf
 2068,12,2012-03-14,2068,25,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2068.pdf
-2069,1,2012-04-13,2068,27,"गते ३१ beside 12, गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2068.pdf
+2069,1,2012-04-13,2068,27,"गते ३० beside 12, गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2068.pdf
 2069,1,2012-04-13,2069,1,"गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2069.pdf
 2069,2,2012-05-14,2069,3,"गते ३१ beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2069.pdf
 2069,3,2012-06-15,2069,5,"गते ३२ beside 14, गते १ beside 15 (June)",https://archive.org/download/2081_20240828/2069.pdf
@@ -269,7 +269,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2032,12,1976-03-14,2032,24,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2032.pdf
 2033,1,1976-04-13,2032,26,"गते ३० beside 12, गते १ beside 13 (April), the book's last row",https://archive.org/download/2081_20240828/2032.pdf
 2033,1,1976-04-13,2033,2,"गते ३ beside 15 (April) in the page's first row, so गते १ on 13; looked up after the comparison: गते १ (मं.) beside 13 on p1",https://archive.org/download/2081_20240828/2033.pdf
-2033,2,1976-05-14,2033,3,"गते ३१ beside 13, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2033.pdf
+2033,2,1976-05-14,2033,4,"गते ३१ beside 13 ends p3, गते १ beside 14 (May)",https://archive.org/download/2081_20240828/2033.pdf
 2033,3,1976-06-14,2033,7,"गते १५ beside 28 (June) in the page's first row, so गते १ on 14; p6 with the month change is too faint to read; looked up after the comparison: गते १ (चं.) beside 14 on p6, faint",https://archive.org/download/2081_20240828/2033.pdf
 2033,4,1976-07-16,2033,8,"गते ३२ beside 15, गते १ beside 16 (July)",https://archive.org/download/2081_20240828/2033.pdf
 2033,5,1976-08-17,2033,10,"गते ३२ beside 16, गते १ beside 17 (August)",https://archive.org/download/2081_20240828/2033.pdf
@@ -482,7 +482,7 @@ bs_year,month,first_day,book,pdf_page,reading,source
 2028,8,1971-11-17,2028,14,"गते ३० beside 16, गते १ beside 17 (November)",https://archive.org/download/2081_20240828/2028.pdf
 2028,9,1971-12-16,2028,17,"गते २९ beside 15, गते १ beside 16 (December)",https://archive.org/download/2081_20240828/2028.pdf
 2028,10,1972-01-15,2028,19,"गते ३० beside 14, गते १ beside 15 (January)",https://archive.org/download/2081_20240828/2028.pdf
-2028,11,1972-02-13,2028,21,"गते ३० beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2028.pdf
+2028,11,1972-02-13,2028,21,"गते २९ beside 12, गते १ beside 13 (February)",https://archive.org/download/2081_20240828/2028.pdf
 2028,12,1972-03-14,2028,23,"गते ३० beside 13, गते १ beside 14 (March)",https://archive.org/download/2081_20240828/2028.pdf
 2029,1,1972-04-13,2028,25,"गते ३० beside 12, गते १ beside 13 (April), the 2028 book's last rows",https://archive.org/download/2081_20240828/2028.pdf
 2029,1,1972-04-13,2029,1,"गते १ beside 13 (April)",https://archive.org/download/2081_20240828/2029.pdf

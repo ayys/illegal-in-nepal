@@ -146,9 +146,9 @@ reads. By the best source a year has:
 | Best source | Years | Which |
 |---|---|---|
 | The committee's own book | 2 | 2082-2083 |
-| A printed almanac | 60 | 1986-87, 1995, 1997, 2009 (front matter), 2016, 2020, 2022, 2025, 2028-29, 2031-33, 2035-69, 2071-81 |
+| A printed almanac | 61 | 1986-87, 1995, 1997, 2009 (front matter), 2016, 2020, 2022, 2025, 2028-29, 2031-33, 2035-81 |
 | A handwritten almanac only | 13 | 1975-76, 1978, 1982-83, 1988-91, 1994, 1998-99, 2001 (EAP1485; all but 1991 computed for far-western Nepal, "The EAP1485 tippanis" below) |
-| No book found | 34 | 1977, 1979-81, 1984-85, 1992-93, 1996, 2000, 2002-08, 2010-15, 2017-19, 2021, 2023-24, 2026-27, 2030, 2034, 2070 |
+| No book found | 33 | 1977, 1979-81, 1984-85, 1992-93, 1996, 2000, 2002-08, 2010-15, 2017-19, 2021, 2023-24, 2026-27, 2030, 2034 |
 
 Notes on the sources:
 
@@ -209,38 +209,82 @@ read again without it (November 2026).
   the generator's 14th (that answer was known beforehand, so it isn't blind).
   115 of the 118 show गते १ itself; the other three (2022 भदौ, 2046 असोज,
   2058 बैशाख) had to be counted there too.
-- *The error rate.* No error in 100 random rows puts the share of wrong dates
-  in the 784 below 2.7% at 95% confidence, at most 21 rows; the best estimate
-  is zero. A one-day slip needs the ता. and the weekday, printed in separate
-  columns, to be misread together, and in all 118 the two agree.
+- *A second sample.* `blind_sample.py 2` draws 165 more rows, none seen
+  before: every remaining row of the 1986, 1987, 1991, 1997, 2020, 2025 and
+  2029 books, the oldest and coarsest, and 100 at random from the others. They
+  are in [`data/month_starts_blind2.csv`](../data/month_starts_blind2.csv),
+  committed before comparing. All 155 read in full agree. The 9 of the
+  handwritten 1991 booklet, which prints no ता., could only be read as गते and
+  weekday, and those agree too. One (2050 फागुन) was dropped from the count
+  because the blind reader had added that row. Of the 76 rows of the six
+  printed books above, 72 were read blind between the two samples.
+- *The error rate.* 272 rows with a full date were drawn blind, and all agree:
+  269 read at गते १ and 3 counted. 199 of them were drawn at random. No error in
+  199 puts the share of wrong dates below 1.3% at 95% confidence (about 10 of
+  784 rows), and the best estimate is zero. That treats the two random draws as
+  one simple sample, which they are not quite: the second leaves out the hard
+  books, already checked, and the rows seen before.
+  A one-day slip needs the ता. and the weekday, printed in separate columns, to
+  be misread together.
+- *What was wrong.* `test_readings_are_consistent` counts every "गते N beside
+  D" in the `reading` text from its month's start. It found 6 of 683 quoted
+  last-गते details (2058 असार, 2060 असार, 2061 बैशाख, 2064 बैशाख, 2069 बैशाख,
+  2028 फागुन) that the page does not print, such as ३० where it has २९, and
+  two wrong pages. The गते १ and its date were right in all six; they have been
+  corrected from the page, as was the page of 2033 जेठ. These details were not
+  read with care, and the same reader wrote the गते १ ones, so they are a reason
+  to want the blind check, not to skip it. The check can only see details that
+  contradict the dates. The blind reader also misread one of the 2070
+  book's 13 weekdays (जेठ), caught because it clashed with the ता.
 - *What it doesn't cover.* The blind reader was the same kind of reader (a
   Claude session, by eye), so a digit that misleads both times would go
   unseen, and it knew that a month starts around the 12th to the 18th. It
-  tests the readings, not the books: a misprint is read as printed. Nor does
-  it test what was left out. The months that the books read so far should
-  have but that have no row are 2031 माघ (a disagreement, kept in
-  `BOOK_DISAGREES`), 1997 चैत (and the next बैशाख), the next बैशाख of 2016,
-  2043 बैशाख and जेठ, and 2050 फागुन, चैत and the next बैशाख. The notes
-  from the first reading give a missing or faded page for most of them, but
-  those pages were not looked at again here.
+  tests the readings, not the books: a misprint is read as printed.
+- *What was left out of the CSV.* Each month that a read book should have but
+  that has no row was looked at again. 2031 माघ disagrees and is kept in
+  `BOOK_DISAGREES`. 2043 बैशाख isn't on its page: the गते column is cut off,
+  though the note says वैशाख संक्रान्ति on Mon 14 April, with ता. 14.
+  1997 चैत and the next बैशाख, 2050 चैत and the next बैशाख, and 2016's next
+  बैशाख have no page. None contradicts the generator.
 
 **Direct and inferred rows.** A row is *direct* when गते १ and its ता. were
-both seen on a page. As first recorded, 733 of the 784 were; 42 were
+both seen on a page. As first recorded, 733 of the first 784 were, 42 were
 *inferred* from another गते, and 9 had गते १ and its weekday but the ता.
-counted or faint. Many of those were on a neighbouring page, or right of the
-.52 crop, rather than lost. The blind reading found गते १ and its ता. for 10
-of the 51. Another 14 were looked up after the comparison, so those are not
-blind, and are noted as such in the `reading` text. All 24 agree. That leaves
-**757 direct, 1 with the ता. counted (2060 बैशाख in the 2059 book) and 26
-inferred**. The last two kinds now begin `गते १ read, day counted:` or
-`inferred:` in the `reading` column.
+counted or faint. The blind reading found गते १ and its ता. for 10 of those
+51, and 14 more were looked up after the comparison, so those are not blind
+and say so. All agree.
 
-The 784 rows cover 723 months, and 22 of those have no direct row in any
-book. Counting within a month is exact. Counting across one isn't, since the
-month might have run a day longer, and four of the 22 rest on that: 2016 चैत,
-2021 बैशाख, 2026 बैशाख and 2070 बैशाख. Their book's last गते is the day
-before, and no other book reads them. In the 2025 book that row is followed
-by one with no गते or ता. whose weekday (र.) fits 2026 बैशाख १, 13 April.
+Now the CSV has 858 rows: 822 direct, 9 handwritten (1991; गते १ and the
+weekday, no ता.), 1 with the ता. counted (2060 बैशाख in the 2059 book) and 26
+inferred, the last two marked `गते १ read, day counted:` and `inferred:` in
+`reading`. They cover 745 months, of which 9 have no direct row: 2021 बैशाख,
+2025 चैत, 2026 बैशाख, 2043 जेठ and साउन, 2046 असोज and माघ, 2049 भदौ and 2056
+असार. Seven count within one month, which is exact. 2021 and 2026 बैशाख count
+across a month end (their book's last गते is the day before, and no other book
+reads them), so they would be wrong if that month ran a day longer. In the
+2025 book that row is followed by one with no गते or ता. whose weekday (र.)
+fits 2026 बैशाख १, 13 April.
+
+The other 65 rows added since come from copies already on disk: the 2070 book
+(13), the 2022 and 2028 जेबी पात्रो and the 2028 नेपाली पात्रो, the EAP1485 2016
+almanac, and 2050 फागुन and 2043 जेठ. No predictions were shown, but the reader
+had already seen the earlier rows of 2016, 2022 and 2028, so these are direct
+and not blind. The 2016 almanac prints 16 twice around साउन १ and 19 for 16 on
+साउन ३२: each is a misprint or an inked-over figure, and the weekday and the
+run of days settle it.
+
+**The 2070 book.** Listed as a year with no book, it is in the other
+archive.org item of the same uploader
+(<https://archive.org/details/2078_20211224>, `2070.pdf`; the item's other
+years are byte-identical to the collection's). All 13 of its month starts are
+as generated, which is a prediction the generator had not seen. Its 13
+sankrantis, ghati and pala, are within 2 pala of the generator's, and the ghati
+and pala agree with the clock time it prints beside each to within 0.6 minute,
+a check that does not use the generator. They sit 0.5 to 1.8 pala late rather
+than around zero. That moved two signs of the 2063 era past the 1.5 pala that
+`test_era_offsets_are_the_books_mean` allowed for an unfitted era, so the limit
+is now 2. On p38 the वा. column is printed a row low, and the owner's red marks
+align it.
 
 **Phase 3: the years with no book.** For the 42 years in the last row of
 the coverage table, `research/sources/online.py` reads every month of both
@@ -364,7 +408,7 @@ reason for being at risk changes without the file being regenerated.
 **The error bound: 11 pala (4.4 minutes).** It is measured from every
 sankranti a book prints:
 
-- The 224 readings in `data/book_sankrantis.csv` (books 1986–2076):
+- The readings in `data/book_sankrantis.csv` (books 1986–2076; 224, now 237 with 2070):
   ours − book is at most 4.0 pala (2031 मकर), with an rms of 1.1 pala.
 - The 2083 committee book's five sign entries (`SUN_PADAS`), printed to
   the minute, are within 0.4 minutes.
@@ -505,11 +549,11 @@ predict each other.
 | 2021 | 84 | 1.6 | 4.1 |
 | 2045 | 18 | 0.7 | 1.4 |
 | 2060 | 21 | 0.6 | 1.1 |
-| 2063 on (nothing fitted) | 53 | 0.8 | 1.7 |
+| 2063 on (nothing fitted; 2070 added) | 66 | 0.9 | 1.8 |
 
-- **Months: 704 of 705 as printed**, the miss being 2031 माघ. 28 can't be
+- **Months: 717 of 718 as printed**, the miss being 2031 माघ. 28 can't be
   predicted: all of 2016 and 2020, whose eras rest on that one book each, and
-  four others. (733 distinct months are read, 2031 माघ included; the CSV's rows
+  four others. (746 distinct months are read, 2031 माघ included; the CSV's rows
   count a year's बैशाख twice where two books print it.)
 - **The 1975 era is the loosest.** Held out, 6.8 + 3.2 pala × 1.5 is 15, not 11.
   The unread months under it within 15 pala are 1981 चैत, 1989 मंसिर and 1998

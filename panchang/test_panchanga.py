@@ -15,6 +15,7 @@ See docs/SOURCES.md for the full list.
 import csv
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from datetime import date, datetime, timedelta
@@ -520,13 +521,16 @@ class MonthStartTest(unittest.TestCase):
         # read separately from its date.
         verified = {(r["book"], r["bs_year"], r["month"], r["source"]): r["first_day"]
                     for r in read_csv("month_starts_verified.csv")}
-        for row in read_csv("month_starts_blind.csv"):
+        for row in read_csv("month_starts_blind.csv") + read_csv("month_starts_blind2.csv"):
             with self.subTest(book=row["book"], bs_year=row["bs_year"], month=row["month"]):
-                first = date.fromisoformat(row["first_day"])
-                self.assertEqual(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[first.weekday()], row["weekday"])
+                days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
                 if row["why"] == "disagrees":  # margins.BOOK_DISAGREES
+                    self.assertEqual(days[date.fromisoformat(row["first_day"]).weekday()], row["weekday"])
                     continue
-                self.assertEqual(verified[row["book"], row["bs_year"], row["month"], row["source"]], row["first_day"])
+                first = verified[row["book"], row["bs_year"], row["month"], row["source"]]
+                self.assertEqual(days[date.fromisoformat(first).weekday()], row["weekday"])
+                if row["first_day"]:  # the 1991 booklet prints no ता.
+                    self.assertEqual(first, row["first_day"])
 
     def test_far_west_tippanis(self):
         # The EAP1485 roll tippanis were computed for far-western Nepal, not
@@ -549,6 +553,29 @@ class MonthStartTest(unittest.TestCase):
             rise, _ = place.sun(date.fromisoformat(row["sunrise_day"]), place.LATITUDE, place.LONGITUDE, surya.GEOMETRIC)
             with self.subTest(bs_year=bs_year, sign=row["sign_name"]):
                 self.assertLessEqual(abs((jd - rise) * 3600 - (int(row["ghati"]) * 60 + int(row["pala"]))), 23.5)
+
+    def test_readings_are_consistent(self):
+        # Each "गते N beside D" of a reading must land on day D, counted from
+        # the month's own start or, for the last गते of the month before, from
+        # that month's. This found six last-गते details written in without
+        # being read (docs/SOURCES.md).
+        digits = str.maketrans("०१२३४५६७८९", "0123456789")
+        rows = read_csv("month_starts_verified.csv")
+        start = {(int(r["bs_year"]), int(r["month"])): date.fromisoformat(r["first_day"]) for r in rows}
+        pairs = 0
+        for row in rows:
+            y, m = int(row["bs_year"]), int(row["month"])
+            firsts = [date.fromisoformat(row["first_day"])]
+            before = start.get((y, m - 1) if m > 1 else (y - 1, 12))
+            for gate, day in re.findall(r"(?:गते|फागुन) (\d+) (?:\([^)]*\) )?beside (?:ता\. )?(\d+)", row["reading"].translate(digits)):
+                with self.subTest(book=row["book"], bs_year=y, month=m, gate=gate):
+                    if before is None and int(gate) > 28:
+                        self.assertEqual((firsts[0] - timedelta(days=1)).day, int(day))
+                        continue
+                    months = firsts + ([before] if before else [])
+                    self.assertIn(int(day), [(f + timedelta(days=int(gate) - 1)).day for f in months])
+                    pairs += 1
+        self.assertGreater(pairs, 1400)
 
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
