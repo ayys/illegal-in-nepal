@@ -218,6 +218,12 @@ read again without it (November 2026).
   weekday, and those agree too. One (2050 फागुन) was dropped from the count
   because the blind reader had added that row. Of the 76 rows of the six
   printed books above, 72 were read blind between the two samples.
+- *A census, part done.* Of the 489 rows left that have a गते १ reading and that
+  the blind reader did not add, 200 were read next
+  ([`data/month_starts_blind3.csv`](../data/month_starts_blind3.csv), books
+  2031–2056, committed before comparing): all agree. 172 had never been seen
+  with their reading, 28 had (`census-seen`), and 8 of those 28 were counted.
+  289 rows are not read blind.
 - *The error rate.* 272 rows with a full date were drawn blind, and all agree:
   269 read at गते १ and 3 counted. 199 of them were drawn at random. No error in
   199 puts the share of wrong dates below 1.3% at 95% confidence (about 10 of
@@ -534,6 +540,42 @@ How each open case stands:
   matches every book read from 2063 to 2083. The future months within 1 ghati
   of their boundary are 2085 बैशाख, 2087 भदौ, 2089 जेठ, 2093 चैत and
   2099 असार.
+
+### Dated documents: the open months against offices of the time
+
+Documenta Nepalica (<https://nepalica.hadw-bw.de/nepal/>) catalogues Nepali
+documents by VS year, month, गते and weekday. A गते and a weekday fix the
+weekday of गते १, so each document says which day its writer's month began.
+All catalogue records of the open months were taken (November 2026; primary
+month spellings, so a record under an odd spelling is missed) and those with
+both fields kept, in [`data/month_documents.csv`](../data/month_documents.csv)
+(`days_after_ours` counts modulo 7).
+
+*Control.* In nine months of 1986, 1987 and 1997 whose starts a book prints, up
+to 12 documents a month were taken: 51 of 52 agree. In the open months 50 of 57 do.
+
+| Month | Documents | Agree (distinct dates) | Against | Reading |
+|---|---|---|---|---|
+| 1977 जेठ | 10 | 9 (4) | 1 | supports ours |
+| 1977 कात्तिक | 7 | 7 (7) | 0 | supports ours; nepali-datetime's Oct 16 has none |
+| 1977 माघ | 12 | 10 (8) | 2 | supports ours; one of the two gives the neighbouring day |
+| 1981 चैत | 8 | 8 (7) | 0 | supports ours (0.2 pala past the midpoint) |
+| 1989 मंसिर | 4 | 4 (4) | 0 | supports ours; nepali-datetime's Nov 15 has none |
+| 2004 जेठ | 4 | 3 (3) | 1 | supports ours |
+| 2004 कात्तिक | 3 | 3 (3) | 0 | supports ours |
+| 2008 चैत | 2 | 2 (2) | 0 | thin |
+| 1998 असोज | 3 | 2 (1) | 1 | thin |
+| 1988 फागुन, 1993 साउन | 1 each | 1 each | 0 | thin |
+| 2000 बैशाख, 2008 माघ | 1 each | 0 | 1 each | the document starts the month a day *after* ours; the doubtful boundary would move it a day *before*, so probably a slip, but not support |
+| 2014 असार, 2018 पुस, 2027 बैशाख, 2031 माघ | 0 | | | nothing dated |
+
+So seven open months have at least three documents of different dates on our
+day. The limits: these are the catalogue's transcriptions, not read from the
+originals; where a document was written was not checked (1981 चैत and 1989
+मंसिर fall a day earlier in the far west, so the agreement there is
+Kathmandu's day); documents of one office are not independent; and 7 of 57 are
+off by some other amount, so one document proves nothing. The seven stay listed
+"at risk" in `month_start_margins.csv`, which grades the calculation.
 
 ## Held-out books: does the model predict what it wasn't fitted to?
 

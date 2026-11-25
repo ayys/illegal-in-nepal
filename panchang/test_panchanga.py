@@ -577,6 +577,24 @@ class MonthStartTest(unittest.TestCase):
                     pairs += 1
         self.assertGreater(pairs, 1400)
 
+    def test_dated_documents(self):
+        # data/month_documents.csv: documents of the time dated by गते and
+        # weekday (docs/SOURCES.md, "Dated documents"). In months a book prints,
+        # nearly all agree; in these open months at least three dates do.
+        rows = read_csv("month_documents.csv")
+        days = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        for row in rows:
+            first = panchanga.month_starts(int(row["bs_year"]))[int(row["month"]) - 1]
+            off = (days.index(row["weekday"]) - (int(row["gate"]) - 1) - first.weekday()) % 7
+            with self.subTest(document=row["identifier"]):
+                self.assertEqual(off, int(row["days_after_ours"]))
+        control = [r["days_after_ours"] for r in rows if r["use"] == "control"]
+        self.assertGreaterEqual(control.count("0"), len(control) - 1)
+        for month in (("1977", "2"), ("1977", "7"), ("1977", "10"), ("1981", "12"), ("1989", "8"), ("2004", "2"), ("2004", "7")):
+            with self.subTest(month=month):
+                agree = {r["gate"] for r in rows if (r["bs_year"], r["month"]) == month and r["days_after_ours"] == "0"}
+                self.assertGreaterEqual(len(agree), 3)
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change
