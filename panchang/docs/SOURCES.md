@@ -444,8 +444,11 @@ observation, not a ceiling.
 
 **Result: 1489 of 1512 month starts are certain, by these tests.** Each has a
 margin of more than 11 pala, the same day under every era and table tried,
-and no book or unanimous witness against it. A book reads 728 of them. 560 are past months no book we have reads, and 201 are of
-2084–2100 and assume the committee keeps its method. Of the 23 at risk, the
+and no book or unanimous witness against it. A book reads 741 of them: 732
+with गते १ on a page, and 9 only inferred from another गते ("Direct and
+inferred rows"), each at least 170 pala from its boundary. 547 are past months
+no book we have reads, and 201 are of 2084–2100 and assume the committee keeps
+its method. Of the 23 at risk, the
 12 below are close calls or contradicted, and 11 more, listed after them,
 rest on the "table" check alone (it was 1500 and 12 before that check).
 
@@ -601,7 +604,7 @@ predict each other.
   The unread months under it within 15 pala are 1981 चैत, 1989 मंसिर and 1998
   असोज, all at risk already.
 - **The months alone are weak evidence for the offsets.** With every offset
-  zero, 728 of 733 still come out; moved 20 pala either way, 4 or 5 of 705
+  zero, 741 of 746 still come out; moved 20 pala either way, 4 or 5 of 718
   are wrong, and 40 pala, 6 or 9. Most months are far from any boundary. So
   the count of matching months shows that the dates are robust, not that the
   offsets are right; the sankranti times show that.

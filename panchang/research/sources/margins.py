@@ -6,7 +6,7 @@ docs/SOURCES.md ("Month-start margins"), and test_month_start_margins holds
 the generator to it.
 
 The error bound (BOUND_PALA) comes from every printed sankranti we have:
-  - the 224 readings in data/book_sankrantis.csv (books 1986-2076): ours
+  - the 237 readings in data/book_sankrantis.csv (books 1986-2076): ours
     minus book is at most 4.0 pala (2031 मकर), rms 1.1;
   - the 2083 committee book's five sign entries (test_panchanga.SUN_PADAS),
     printed to the minute: within 0.4 minutes (1 pala).
