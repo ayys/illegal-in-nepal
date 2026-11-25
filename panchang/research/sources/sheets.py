@@ -1,12 +1,16 @@
 """Reading sheets for checking a book's month starts by eye.
 
-    python3 research/sources/sheets.py YEAR [OUTDIR [WIDTH [PER_SHEET]]]
+    python3 research/sources/sheets.py [--blind] YEAR [OUTDIR [WIDTH [PER_SHEET]]]
 
 Takes the page images of research/oldbooks/h<YEAR>/ (fetch_ocr.sh extracts
 them) and stacks the left half of each page, the day table with its गते
 column first and its ता. column (Gregorian day, Latin digits) last, three
 pages to a sheet. It also prints our predicted month starts, so a reader
 looks for the row where गते returns to १ and notes its ता.
+
+With --blind it prints no predictions and never computes them. Use it for any
+reading meant to test the generator: a reader who knows the expected day can
+see it on a faint page.
 
 Automatic OCR was tried and fails on these scans (photographs with skew,
 ruled lines and Devanagari beside Latin digits), so the readings are made
@@ -22,23 +26,26 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import panchanga  # noqa: E402
 
-year = int(sys.argv[1])
-out = Path(sys.argv[2] if len(sys.argv) > 2 else f"sheets{year}")
+args = [a for a in sys.argv[1:] if a != "--blind"]
+blind = "--blind" in sys.argv[1:]
+year = int(args[0])
+out = Path(args[1] if len(args) > 1 else f"sheets{year}")
 # Fraction of the page width to keep: the day table's ता. column is at about
 # half the width in most books, at the right edge in some (2060), so pass
 # e.g. 1.0 as a third argument for those.
-width = float(sys.argv[3]) if len(sys.argv) > 3 else .52
+width = float(args[2]) if len(args) > 2 else .52
 # Pages to a sheet. The coarse scans (inventory.COARSE: 2016-2029, pages of
 # about 700 px) need fewer to a sheet, e.g. 2, and a width of .6 for the
 # skewed ones, to keep their digits legible.
-per_sheet = int(sys.argv[4]) if len(sys.argv) > 4 else 3
+per_sheet = int(args[3]) if len(args) > 3 else 3
 out.mkdir(parents=True, exist_ok=True)
 pages = ROOT / "research" / "oldbooks" / f"h{year}"
 files = sorted(f for f in os.listdir(pages) if re.fullmatch(r"i-\d{3}\.(jpg|png)", f))
 
-print("predicted:", ", ".join(d.isoformat() for d in panchanga.month_starts(year)))
+if not blind:
+    import panchanga
+    print("predicted:", ", ".join(d.isoformat() for d in panchanga.month_starts(year)))
 for k in range(0, len(files), per_sheet):
     crops = []
     for f in files[k:k + per_sheet]:
