@@ -160,9 +160,11 @@ def table_comparison() -> list[dict]:
 
 
 def month_start_coverage() -> dict:
-    """BS 1975-2083 years with a book in data/sources.csv vs month starts read off one."""
+    """BS 1975-2083 years with a usable book in data/sources.csv vs month starts read off one."""
     book_years = {int(r["bs_year"]) for r in book.read_csv("sources.csv")
-                  if r["kind"] in ("printed", "handwritten", "committee") and 1975 <= int(r["bs_year"]) <= 2083}
+                  if r["kind"] in ("printed", "handwritten", "committee") and 1975 <= int(r["bs_year"]) <= 2083
+                  # A book of another place, or with no day tables, can't confirm a Kathmandu month.
+                  and r["readable"] not in ("other place", "no day tables")}
     readings = [r for r in book.read_csv("month_starts_verified.csv") if 1975 <= int(r["book"]) <= 2083]
     read_years = {int(r["book"]) for r in readings}
     matched = sum(panchanga.month_starts(int(r["bs_year"]))[int(r["month"]) - 1].isoformat() == r["first_day"]

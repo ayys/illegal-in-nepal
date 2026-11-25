@@ -15,11 +15,13 @@ Run from the panchang directory: python3 research/sources/inventory.py
 """
 
 import csv
+import os
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OLDBOOKS = ROOT / "research" / "oldbooks"
+# The scans are gitignored and may live only in the main checkout: set OLDBOOKS there.
+OLDBOOKS = Path(os.environ.get("OLDBOOKS", ROOT / "research" / "oldbooks"))
 OUT = ROOT / "data" / "sources.csv"
 FIRST, LAST = 1975, 2083
 
@@ -92,31 +94,59 @@ for y, ident, title in OTHER_IA:
 # disk need downloading by hand in a browser.
 EAP = [
     (1975, "EAP1485-1-3-8", "विसं १९७५ को पात्रो", "handwritten"),
+    (1976, "EAP1485-1-3-76", "विसं १९७६ को पात्रो (शाके १८४१, प्रजापति)", "handwritten"),
+    (1978, "EAP1485-1-3-72", "विसं १९७८ को पात्रो (शाके १८४३, श्रीमुख)", "handwritten"),
+    (1982, "EAP1485-1-11-35", "विसं १९८२ को पात्रो (शाके १८४७, ईश्वर)", "handwritten"),
     (1983, "EAP1485-1-8-12", "विसं १९८३ को पात्रो", "handwritten"),
     (1986, "EAP1485-1-3-127", "पात्रो (छापा)", "printed"),
+    (1986, "EAP1485-1-3-87", "विसं १९८६ को पात्रो, with a horoscope (Muradabad)", "handwritten"),
     (1987, "EAP1485-1-6-123", "पात्रो (छापा)", "printed"),
+    (1988, "EAP1485-1-3-83", "विसं १९८८ को पात्रो (शाके १८५३, स्वभानु)", "handwritten"),
+    (1989, "EAP1485-1-4-16", "विसं १९८९ को पात्रो (शाके १८५४, तारण)", "handwritten"),
     (1990, "EAP1485-1-8-9", "विसं १९९० को पात्रो", "handwritten"),
     (1991, "EAP1485-1-1-95", "पात्रो (cover: श्रीशाके १८५६ श्रीसम्वत् १९९१)", "handwritten"),
+    (1994, "EAP1485-1-3-90", "विसं १९९४ को पात्रो (शाके १८५९, विरोधी)", "handwritten"),
     (1995, "EAP1485-1-3-77", "पात्रो", "printed"),
+    (1995, "EAP1485-1-11-34", "विसं १९९५ को पात्रो (fragment)", "handwritten"),
+    (1998, "EAP1485-1-5-185", "विसं १९९८ को पात्रो (शाके १८६३, जय)", "handwritten"),
     (1999, "EAP1485-1-3-13", "विसं १९९९ को पात्रो", "handwritten"),
     (2001, "EAP1485-1-3-9", "विसं २००१ को पात्रो", "handwritten"),
+    (2009, "EAP1485-1-6-122", "विसं २००९ को छापा पात्रो (front matter only)", "printed"),
     (2016, "EAP1485-1-3-45", "विसं २०१६ को छाया पात्रो", "printed"),
 ]
+FAR_WEST = "far-western Nepal (about 81° E), not Kathmandu: docs/SOURCES.md"
 EAP_NOTES = {"EAP1485-1-3-127": "sankrantis and month starts read; दिनमान fits Kathmandu",
              "EAP1485-1-6-123": "sankrantis and month starts read; दिनमान fits Kathmandu",
              "EAP1485-1-3-77": "computed for far-western Nepal (~81° E), not Kathmandu",
-             "EAP1485-1-3-45": "sankrantis read; दिनमान fits Kathmandu"}
+             "EAP1485-1-3-45": "sankrantis read; दिनमान fits Kathmandu",
+             "EAP1485-1-1-95": "booklet, भदौ to चैत; month starts read; दिनमान fits Kathmandu's latitude; no sankranti times",
+             "EAP1485-1-6-122": "मकर, कुम्भ, मीन read from the year's forecast; they fit Kathmandu and the 2005 era; no day tables",
+             "EAP1485-1-3-9": "दिनमान far-western; its sankrantis are up to 10 ghati off every era: another reckoning",
+             "EAP1485-1-5-185": "all 12 month starts read; " + FAR_WEST,
+             "EAP1485-1-4-16": "मंसिर and पुस read, 1989 मंसिर a day before Kathmandu's; " + FAR_WEST,
+             "EAP1485-1-11-35": "prints 1981 चैत from गते १३, a day before Kathmandu's; " + FAR_WEST,
+             "EAP1485-1-3-83": "मिथुन, कर्क read; " + FAR_WEST,
+             "EAP1485-1-8-9": "मिथुन read; " + FAR_WEST,
+             "EAP1485-1-3-76": "कर्क read; " + FAR_WEST}
+# Roll tippanis in the same hand and format whose कर्क, or one page's दिनमान, was checked but not read through.
+EAP_NOTES.update({p: "dated; not read through; " + FAR_WEST for p in
+                  ("EAP1485-1-3-8", "EAP1485-1-3-72", "EAP1485-1-8-12", "EAP1485-1-3-90", "EAP1485-1-11-34", "EAP1485-1-3-13")})
 for y, pid, title, kind in EAP:
-    local = (OLDBOOKS / "eap" / pid.replace("EAP1485-", "")).exists() or y in (1986, 1987, 1995, 2016)
-    add(y, kind, f"EAP1485: {title}", f"https://eap.bl.uk/archive-file/{pid}", "local" if local else "listed",
-        "yes" if pid in EAP_NOTES and "far-western" not in EAP_NOTES[pid] else "unchecked", EAP_NOTES.get(pid, ""))
+    short = pid.replace("EAP1485-", "")
+    local = (OLDBOOKS / "eap" / short).exists() or pid in ("EAP1485-1-3-127", "EAP1485-1-3-77", "EAP1485-1-3-45")
+    note = EAP_NOTES.get(pid, "")
+    readable = "yes" if note and "far-western" not in note and "another reckoning" not in note else (
+        "other place" if note else "unchecked")
+    if pid == "EAP1485-1-6-122":
+        readable = "no day tables"
+    add(y, kind, f"EAP1485: {title}", f"https://eap.bl.uk/archive-file/{pid}", "local" if local else "listed", readable, note)
 
-# Undated EAP1485 almanacs: downloaded but the year not yet read (handwritten
-# title lines, written sideways), or listed only.
-UNDATED_LOCAL = ["1-11-23", "1-11-34", "1-11-35", "1-3-72", "1-3-76", "1-3-83", "1-3-86", "1-3-90", "1-4-16", "1-5-185",
-                 "1-6-122"]
-UNDATED_LISTED = ["1-1-91", "1-3-73", "1-3-74", "1-3-75", "1-3-82", "1-3-84", "1-3-85", "1-3-88", "1-3-89", "1-4-12",
-                  "1-4-14", "1-5-39", "1-5-117", "1-5-197", "1-9-125", "1-10-42", "1-11-49"]
+# Dated by their title lines and the British Library's catalogue, outside 1975-2083:
+# 1-11-23 (1970, शाके १८३५, क्रोधन) and 1-3-86 (1973, शाके १८३८), on disk; 1-3-73 (1936),
+# 1-3-74 and 1-5-117 (1965), 1-3-75 and 1-3-88 (1960), 1-3-84 (1939), 1-3-89 and 1-4-12
+# (1963), 1-4-14 (1968) and 1-5-197 (1945), listed. Undated still, listed only:
+UNDATED_LOCAL = []
+UNDATED_LISTED = ["1-1-91", "1-3-82", "1-3-85", "1-5-39", "1-9-125"]
 undated = [(p, "local") for p in UNDATED_LOCAL] + [(p, "listed") for p in UNDATED_LISTED]
 
 # ---- Online calendars and tables ---------------------------------------------------

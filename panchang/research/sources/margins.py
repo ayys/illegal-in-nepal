@@ -24,6 +24,13 @@ sankrantis but not modelled by any era (data/book_sankrantis_other.csv: the
 neighbour too, with their own offsets. So is a month a book contradicts,
 or one every witness puts on another day.
 
+The 1997 book shows that a book of those years could follow a table of its
+own. So in every year before 2022 with no book of known era, a month no book
+was read for is also at risk ("table") if its day moves under any table seen
+before the 2021 one (the 1975, 2005 and 2017 eras, the 1997 book), or under
+one with every sign up to SLACK_PALA from any of them. 2021's own table is
+left out: the 2020 and 2022 books bracket it.
+
 The drik column is Drik Panchang's Nepali Patro for Kathmandu
 (data/drik_month_starts.csv). It is listed but not counted as a witness:
 Drik computes plain Surya Siddhanta with an upper-limb sunrise, so it
@@ -48,6 +55,8 @@ DATA = ROOT / "data"
 HERE = Path(__file__).resolve().parent
 FIRST, LAST = 1975, 2100
 BOUND_PALA = 11
+# The most the 1997 book differs from the 1975 era in any sign (CALIBRATION.md §3.5).
+SLACK_PALA = 39
 # Read from a book and contradicted by it (docs/VERIFICATION.md, "A book
 # against the model: 2031 माघ"); not in month_starts_verified.csv.
 BOOK_DISAGREES = {(2031, 10): ("1975-01-15", "2031 book p22: पौष गते ३० on Jan 14, माघ 1 on Jan 15")}
@@ -147,6 +156,15 @@ def day_and_margin(bs_year: int, sign: int, jd: float, era: int) -> tuple[date, 
 OTHER = {}
 
 
+def any_table(bs_year: int, sign: int, jd: float) -> set[date]:
+    """The days the sankranti falls on under every table seen before the 2021
+    one, as read and with the sign moved SLACK_PALA either way."""
+    tables = [1975, 2005, 2017] + sorted(OTHER)
+    return {panchanga._month_start(bs_year, sign, jd + (offsets(e)[sign] - offsets(era_of(bs_year))[sign]
+                                                        + s * SLACK_PALA / 60) / 60)
+            for e in tables for s in (-1, 0, 1)}
+
+
 def witnesses() -> dict:
     """(year, month) -> every source's first day, as ISO strings."""
     out = {}
@@ -220,6 +238,8 @@ def rows() -> list[dict]:
             if (y, m) in BOOK_DISAGREES:
                 reasons.append("book")
             seen = seen_all.get((y, m), {})
+            if y < 2022 and y not in books and "book" not in seen and any_table(y, sign, jd) != {first}:
+                reasons.append("table")
             if evidence(first.isoformat(), seen) == "witnesses disagree":
                 reasons.append("witnesses")
             settle = ""
