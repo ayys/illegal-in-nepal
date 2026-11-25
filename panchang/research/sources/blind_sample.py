@@ -2,6 +2,7 @@
 
     python3 research/sources/blind_sample.py > sample.csv
     python3 research/sources/blind_sample.py 2 > sample2.csv
+    python3 research/sources/blind_sample.py 3 > census.csv
 
 Prints only the book, the BS year and month, the PDF page, the source file and
 why the row was drawn. `first_day` and `reading` are dropped before anything is
@@ -17,6 +18,10 @@ misreading is likeliest, and 100 more at random from the other books, all not
 already in data/month_starts_blind.csv. Rows whose reading the sampler's author
 had seen while classifying them are left out: those marked inferred or looked
 up, all of SEEN_BOOKS (2016, 2022 and 2028 were read from other copies), SEEN.
+
+With 3, the census: every row in neither sample whose reading gives a गते १,
+except the rows the blind reader added. `why` says whether the reader had seen
+the row's reading before ("census-seen") or not ("census").
 """
 
 import csv
@@ -60,6 +65,35 @@ def second():
     w.writeheader()
     w.writerows(out)
 
+
+def census():
+    done = set()
+    for name in ("month_starts_blind.csv", "month_starts_blind2.csv"):
+        with open(ROOT / "data" / name) as f:
+            done |= {tuple(r[k] for k in ("book", "bs_year", "month", "source")) for r in csv.DictReader(f)}
+    own = {"https://archive.org/details/patra2022", "https://archive.org/details/JebiPatro2028",
+           "https://archive.org/details/nepali-patro-2028", "https://eap.bl.uk/archive-file/EAP1485-1-3-45",
+           "https://archive.org/download/2078_20211224/2070.pdf"}
+    with open(ROOT / "data" / "month_starts_verified.csv") as f:
+        out = []
+        for r in csv.DictReader(f):
+            if tuple(r[k] for k in ("book", "bs_year", "month", "source")) in done or r["source"] in own:
+                continue
+            if r["reading"].startswith(("inferred", "गते १ read, day")) or r["book"] == "1991":
+                continue
+            seen = (r["book"] in SEEN_BOOKS or (r["bs_year"], int(r["month"])) in SEEN or "looked up" in r["reading"]
+                    or "re-read blind" in r["reading"])
+            out.append({**{k: r[k] for k in ("book", "bs_year", "month", "pdf_page", "source")},
+                        "why": "census-seen" if seen else "census"})
+    out.sort(key=lambda r: (r["book"], r["source"], int(r["bs_year"]), int(r["month"])))
+    w = csv.DictWriter(sys.stdout, ["book", "bs_year", "month", "pdf_page", "why", "source"], lineterminator="\n")
+    w.writeheader()
+    w.writerows(out)
+
+
+if sys.argv[1:] == ["3"]:
+    census()
+    sys.exit()
 
 if sys.argv[1:] == ["2"]:
     second()
