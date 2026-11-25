@@ -190,6 +190,60 @@ So far: the 2045 book, all 13 month starts (2045 बैशाख to 2046 बै�
 every one as predicted. That is 9 sheets per book. 36 more local books are
 ready, and about 30 more need downloading from archive.org.
 
+**How far the readings can be trusted: a blind re-reading.** `sheets.py`
+prints our predictions beside the crops, so every reading above was made by
+someone who knew the expected day. To measure what that cost, 118 months were
+read again without it (November 2026).
+
+- *The sample.* `research/sources/blind_sample.py` (seed 20261125) draws
+  100 rows at random, one from each book and the rest from all rows left. It
+  adds the 20 book-read months nearest their boundary (3 were already drawn)
+  and 2031 माघ, and prints only book, month and PDF page.
+- *The reading.* Every page was read from the original scan, with no
+  predictions shown (`sheets.py --blind` leaves them out). गते १, the weekday
+  and the ता. were written to
+  [`data/month_starts_blind.csv`](../data/month_starts_blind.csv), which was
+  committed before the answers were opened.
+- *The result.* All 117 sampled rows agree with
+  `month_starts_verified.csv`: 100 of 100 at random and 20 of 20 near a
+  boundary. There were no disagreements and no unreadable rows. 2031 माघ reads
+  Wednesday 15 January 1975, as `margins.BOOK_DISAGREES` has it and against
+  the generator's 14th (that answer was known beforehand, so it isn't blind).
+  115 of the 118 show गते १ itself; the other three (2022 भदौ, 2046 असोज,
+  2058 बैशाख) had to be counted there too.
+- *The error rate.* No error in 100 random rows puts the share of wrong dates
+  in the 784 below 2.7% at 95% confidence, at most 21 rows; the best estimate
+  is zero. A one-day slip needs the ता. and the weekday, printed in separate
+  columns, to be misread together, and in all 118 the two agree.
+- *What it doesn't cover.* The blind reader was the same kind of reader (a
+  Claude session, by eye), so a digit that misleads both times would go
+  unseen, and it knew that a month starts around the 12th to the 18th. It
+  tests the readings, not the books: a misprint is read as printed. Nor does
+  it test what was left out. The months that the books read so far should
+  have but that have no row are 2031 माघ (a disagreement, kept in
+  `BOOK_DISAGREES`), 1997 चैत (and the next बैशाख), the next बैशाख of 2016,
+  2043 बैशाख and जेठ, and 2050 फागुन, चैत and the next बैशाख. The notes
+  from the first reading give a missing or faded page for most of them, but
+  those pages were not looked at again here.
+
+**Direct and inferred rows.** A row is *direct* when गते १ and its ता. were
+both seen on a page. As first recorded, 733 of the 784 were; 42 were
+*inferred* from another गते, and 9 had गते १ and its weekday but the ता.
+counted or faint. Many of those were on a neighbouring page, or right of the
+.52 crop, rather than lost. The blind reading found गते १ and its ता. for 10
+of the 51. Another 14 were looked up after the comparison, so those are not
+blind, and are noted as such in the `reading` text. All 24 agree. That leaves
+**757 direct, 1 with the ता. counted (2060 बैशाख in the 2059 book) and 26
+inferred**. The last two kinds now begin `गते १ read, day counted:` or
+`inferred:` in the `reading` column.
+
+The 784 rows cover 723 months, and 22 of those have no direct row in any
+book. Counting within a month is exact. Counting across one isn't, since the
+month might have run a day longer, and four of the 22 rest on that: 2016 चैत,
+2021 बैशाख, 2026 बैशाख and 2070 बैशाख. Their book's last गते is the day
+before, and no other book reads them. In the 2025 book that row is followed
+by one with no गते or ता. whose weekday (र.) fits 2026 बैशाख १, 13 April.
+
 **Phase 3: the years with no book.** For the 42 years in the last row of
 the coverage table, `research/sources/online.py` reads every month of both
 online calendars (504 months each; the pages are cached in

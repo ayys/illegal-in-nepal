@@ -512,6 +512,20 @@ class MonthStartTest(unittest.TestCase):
             with self.subTest(bs_year=bs_year, month=month, page=row["pdf_page"]):
                 self.assertEqual(panchanga.month_starts(bs_year)[month - 1].isoformat(), row["first_day"])
 
+    def test_blind_rereading_agrees(self):
+        # data/month_starts_blind.csv: a sample read again with no prediction
+        # in sight (docs/SOURCES.md, "a blind re-reading"). Its weekday was
+        # read separately from its date.
+        verified = {(r["book"], r["bs_year"], r["month"], r["source"]): r["first_day"]
+                    for r in read_csv("month_starts_verified.csv")}
+        for row in read_csv("month_starts_blind.csv"):
+            with self.subTest(book=row["book"], bs_year=row["bs_year"], month=row["month"]):
+                first = date.fromisoformat(row["first_day"])
+                self.assertEqual(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[first.weekday()], row["weekday"])
+                if row["why"] == "disagrees":  # margins.BOOK_DISAGREES
+                    continue
+                self.assertEqual(verified[row["book"], row["bs_year"], row["month"], row["source"]], row["first_day"])
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change
