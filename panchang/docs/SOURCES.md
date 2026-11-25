@@ -330,9 +330,20 @@ whatever its margin. The 1997 book, whose sankrantis fit no era
 (CALIBRATION.md §3.5), counts as a neighbour with its own table, so
 1988–1996 and 1998–2015 are also computed under it.
 
-**Result: 1500 of 1512 month starts are certain.** Each of those has a margin of more than 11
-pala (the smallest is 11.5), the same day under every era its year could
-follow, and no book or unanimous witness against it. These 12 are at risk:
+**A table of its own.** The 1997 book follows no era, and runs up to 39 pala
+from the 1975 one, so a book of those decades could follow a table we have
+never seen. In a year before 2022 with no book of known era, a month no book
+was read for is therefore also at risk ("table") if its day moves under any
+table seen before the 2021 one (the 1975, 2005 and 2017 eras, the 1997 and
+2009 books), or with its sign moved 39 pala from any of them. 39 pala is an
+observation, not a ceiling.
+
+**Result: 1489 of 1512 month starts are certain, by these tests.** Each has a
+margin of more than 11 pala, the same day under every era and table tried,
+and no book or unanimous witness against it. A book reads 728 of them. 560 are past months no book we have reads, and 201 are of
+2084–2100 and assume the committee keeps its method. Of the 23 at risk, the
+12 below are close calls or contradicted, and 11 more, listed after them,
+rest on the "table" check alone (it was 1500 and 12 before that check).
 
 | Month | Ours | Sankranti | Why | Evidence | Would settle it |
 |---|---|---|---|---|---|
@@ -348,6 +359,22 @@ follow, and no book or unanimous witness against it. These 12 are at risk:
 | 2083 असोज | Sep 17, 2026 | कन्या, 5.3 pala before the midpoint | margin | **Committee book confirms** (2083 p13) | settled |
 | 2089 कात्तिक | Oct 17, 2032 | तुला, 2.0 pala before the midpoint | margin | nepali-datetime and py-nepali agree | The committee's 2089 book |
 | 2093 माघ | Jan 15, 2037 | मकर, 1.4 pala after sunset | margin | py-nepali agrees; nepali-datetime and Drik Panchang say Jan 14. Drik's sunset is the upper limb's, about 3 pala later than the books' ("Drik Panchang" below) | The committee's 2093 book |
+
+| Month ("table" alone) | Ours | Margin, pala | Witnesses |
+|---|---|---|---|
+| 1977 जेठ | 1920-05-13 | −25.9 from night midpoint | agree |
+| 1977 कात्तिक | 1920-10-17 | +25.1 from night midpoint | split |
+| 1977 माघ | 1921-01-13 | −53.9 from sunset | agree |
+| 1988 फागुन | 1932-02-12 | −28.1 from night midpoint | agree |
+| 1989 मंसिर | 1932-11-16 | +14.8 from night midpoint | split |
+| 1993 साउन | 1936-07-15 | −38.6 from sunrise | split |
+| 2000 बैशाख | 1943-04-14 | +36.7 from night midpoint | agree |
+| 2004 जेठ | 1947-05-14 | −74.9 from night midpoint | agree |
+| 2008 माघ | 1952-01-15 | +43.8 from sunset | agree |
+| 2008 चैत | 1952-03-13 | −41.8 from night midpoint | agree |
+| 2014 असार | 1957-06-14 | −21.1 from night midpoint | split |
+
+"Split" means one lookup table or site has another day (phase 3 above).
 
 Of the 12, books settle five: four confirm our date, and one (2031 माघ)
 disagrees, which is documented as the book's own choice. Seven are open.
@@ -409,6 +436,35 @@ How each open case stands:
   matches every book read from 2063 to 2083. The future months within 1 ghati
   of their boundary are 2085 बैशाख, 2087 भदौ, 2089 जेठ, 2093 चैत and
   2099 असार.
+
+## Held-out books: does the model predict what it wasn't fitted to?
+
+The eras' offsets and the error bound above come from the same printed
+sankrantis. `research/sources/crossval.py` leaves out each book in turn,
+refits its era from the other books, and predicts it. The era boundaries and
+the day rules are not refitted. 2045–2062 is one shape, so its two eras
+predict each other.
+
+| Era | Sankrantis predicted | rms, pala | Worst, pala |
+|---|---|---|---|
+| 1975 (two books) | 22 | 3.5 | 6.8 |
+| 2021 | 84 | 1.6 | 4.1 |
+| 2045 | 18 | 0.7 | 1.4 |
+| 2060 | 21 | 0.6 | 1.1 |
+| 2063 on (nothing fitted) | 53 | 0.8 | 1.7 |
+
+- **Months: 704 of 705 as printed**, the miss being 2031 माघ. 28 can't be
+  predicted: all of 2016 and 2020, whose eras rest on that one book each, and
+  four others. (733 distinct months are read, 2031 माघ included; the CSV's rows
+  count a year's बैशाख twice where two books print it.)
+- **The 1975 era is the loosest.** Held out, 6.8 + 3.2 pala × 1.5 is 15, not 11.
+  The unread months under it within 15 pala are 1981 चैत, 1989 मंसिर and 1998
+  असोज, all at risk already.
+- **The months alone are weak evidence for the offsets.** With every offset
+  zero, 728 of 733 still come out; moved 20 pala either way, 4 or 5 of 705
+  are wrong, and 40 pala, 6 or 9. Most months are far from any boundary. So
+  the count of matching months shows that the dates are robust, not that the
+  offsets are right; the sankranti times show that.
 
 ## The EAP1485 tippanis
 
@@ -511,7 +567,7 @@ forecast leaf of a printed almanac, with no day tables. The forecast gives
 मकर 42।15 (Tue Jan 13, 1953), कुम्भ 9।24 (Thu Feb 12) and मीन 59।38 (Fri Mar 13).
 The 2005 era gives 42:16, 9:30 and 59:36, so the era from the 2016 book already
 holds at 2009, within 6 pala. They are in `data/book_sankrantis_other.csv`, which
-leaves the 2016 book's fitted offsets alone. The 12 at-risk months don't change.
+leaves the 2016 book's fitted offsets alone. No at-risk month is settled by it.
 
 **The searches.**
 

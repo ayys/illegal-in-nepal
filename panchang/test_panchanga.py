@@ -15,6 +15,7 @@ See docs/SOURCES.md for the full list.
 import csv
 import importlib.util
 import json
+import sys
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -566,6 +567,23 @@ class MonthStartTest(unittest.TestCase):
                 self.assertEqual(
                     (listed[key]["first_day"], listed[key]["status"], listed[key]["reason"]),
                     (row["first_day"], row["status"], row["reason"]))
+
+    def test_held_out_books(self):
+        # research/sources/crossval.py: each book predicted from its era's
+        # other books (docs/SOURCES.md, "Held-out books"). 2031 माघ is the
+        # one month a book puts elsewhere; 28 months have no other book.
+        sys.path.insert(0, str(DATA.parent / "research" / "sources"))
+        try:
+            crossval = importlib.import_module("crossval")
+        finally:
+            sys.path.pop(0)
+        residuals, months, blank = crossval.held_out()
+        self.assertEqual([r[:2] for r in months if r[2] != r[3]], [(2031, 10)])
+        self.assertGreaterEqual(len(months), 705)
+        self.assertLessEqual(len(blank), 28)
+        for era, limit in ((1975, 7), (2021, 4.2), (2045, 1.5), (2060, 1.5), (2063, 2)):
+            with self.subTest(era=era):
+                self.assertLessEqual(max(abs(r[3]) for r in residuals if r[0] == era), limit)
 
     def test_unanimous_witnesses_where_no_book(self):
         # Era boundaries in unread years (1988-2015, 2017-2019, 2021) are
