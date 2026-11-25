@@ -1,0 +1,119 @@
+book,bs_year,month,pdf_page,why,page_read,how,weekday,ta,first_day,note,source
+1986,1986,10,21,random,21,read,Tue,14,1930-01-14,,https://eap.bl.uk/archive-file/EAP1485-1-3-127
+1986,1987,1,27,random,27,read,Sun,13,1930-04-13,,https://eap.bl.uk/archive-file/EAP1485-1-3-127
+1987,1987,3,12,tight,12,read,Sun,15,1930-06-15,गते १ row faint; ता. 15 stands between a clear 14 and 16,https://eap.bl.uk/archive-file/EAP1485-1-6-123
+1987,1987,7,20,random,20,read,Fri,17,1930-10-17,,https://eap.bl.uk/archive-file/EAP1485-1-6-123
+1987,1987,12,30,random,30,read,Sat,14,1931-03-14,,https://eap.bl.uk/archive-file/EAP1485-1-6-123
+1997,1997,2,3,random,3,read,Tue,14,1940-05-14,,https://archive.org/download/BikramSamvat1997/Bikram%20Samvat%201997.pdf
+1997,1997,6,11,random,11,read,Mon,16,1940-09-16,,https://archive.org/download/BikramSamvat1997/Bikram%20Samvat%201997.pdf
+1997,1997,8,16,random,16,read,Sat,16,1940-11-16,,https://archive.org/download/BikramSamvat1997/Bikram%20Samvat%201997.pdf
+2016,2016,2,5,random,4,read,Fri,15,1959-05-15,"the page listed, p5, starts at गते ९ (Sat 23 May); गते १ is on p4, ता. faint",https://archive.org/download/2081_20240828/2016.pdf
+2016,2016,8,17,tight,17,read,Mon,16,1959-11-16,last digit of ता. faint; next row 17,https://archive.org/download/2081_20240828/2016.pdf
+2020,2020,4,7,random,7,read,Tue,16,1963-07-16,,https://archive.org/download/2081_20240828/2020.pdf
+2022,2022,2,4,random,4,read,Fri,14,1965-05-14,,https://archive.org/download/2081_20240828/2022.pdf
+2022,2022,5,12,random,12,counted,Tue,17,1965-08-17,"p12 starts at गते ११ (Fri 27 Aug); on p11 the गते column is cut off, only its Tue 17 row is there",https://archive.org/download/2081_20240828/2022.pdf
+2025,2025,1,1,random,1,read,Sat,13,1968-04-13,,https://archive.org/download/2081_20240828/2025.pdf
+2025,2025,7,14,random,14,read,Thu,17,1968-10-17,,https://archive.org/download/2081_20240828/2025.pdf
+2028,2028,4,7,tight,7,read,Sat,17,1971-07-17,,https://archive.org/download/2081_20240828/2028.pdf
+2028,2028,11,21,random,21,read,Sun,13,1972-02-13,,https://archive.org/download/2081_20240828/2028.pdf
+2029,2029,1,1,random,1,read,Thu,13,1972-04-13,,https://archive.org/download/2081_20240828/2029.pdf
+2029,2029,2,4,random,4,read,Sun,14,1972-05-14,,https://archive.org/download/2081_20240828/2029.pdf
+2029,2029,5,10,random,10,read,Wed,16,1972-08-16,,https://archive.org/download/2081_20240828/2029.pdf
+2029,2029,6,12,random+tight,12,read,Sun,17,1972-09-17,,https://archive.org/download/2081_20240828/2029.pdf
+2029,2029,9,18,random,18,read,Fri,15,1972-12-15,,https://archive.org/download/2081_20240828/2029.pdf
+2031,2031,8,18,random,18,read,Sat,16,1974-11-16,,https://archive.org/download/2081_20240828/2031.pdf
+2031,2031,10,,disagrees,22,read,Wed,15,1975-01-15,expected answer was known from the task,https://archive.org/download/2081_20240828/2031.pdf
+2031,2031,12,26,random,26,read,Fri,14,1975-03-14,,https://archive.org/download/2081_20240828/2031.pdf
+2032,2033,1,26,random,26,read,Tue,13,1976-04-13,,https://archive.org/download/2081_20240828/2032.pdf
+2033,2033,5,10,random+tight,10,read,Tue,17,1976-08-17,,https://archive.org/download/2081_20240828/2033.pdf
+2033,2033,11,22,random,22,read,Sat,12,1977-02-12,,https://archive.org/download/2081_20240828/2033.pdf
+2035,2035,7,15,tight,15,read,Wed,18,1978-10-18,,https://archive.org/download/2081_20240828/2035.pdf
+2035,2035,11,23,random,23,read,Tue,13,1979-02-13,,https://archive.org/download/2081_20240828/2035.pdf
+2036,2036,11,22,random,22,read,Wed,13,1980-02-13,,https://archive.org/download/2081_20240828/2036.pdf
+2037,2037,10,21,random,21,read,Wed,14,1981-01-14,,https://archive.org/download/2081_20240828/2037.pdf
+2038,2038,12,25,random,25,read,Sun,14,1982-03-14,,https://archive.org/download/2081_20240828/2038.pdf
+2039,2039,1,2,random,2,read,Wed,14,1982-04-14,"second digit of ता. blotted, between a clear 13 and 15",https://archive.org/download/2081_20240828/2039.pdf
+2039,2039,2,4,tight,4,read,Sat,15,1982-05-15,,https://archive.org/download/2081_20240828/2039.pdf
+2039,2039,9,19,random,19,read,Thu,16,1982-12-16,,https://archive.org/download/2081_20240828/2039.pdf
+2039,2039,12,25,tight,25,read,Tue,15,1983-03-15,,https://archive.org/download/2081_20240828/2039.pdf
+2040,2040,1,2,random,2,read,Thu,14,1983-04-14,,https://archive.org/download/2081_20240828/2040.pdf
+2041,2041,3,6,random,7,read,Thu,14,1984-06-14,"the page listed, p6, ends at गते ३१ (Wed 13 June); गते १ is the first row of p7",https://archive.org/download/2081_20240828/2041.pdf
+2041,2041,10,21,random,21,read,Mon,14,1985-01-14,,https://archive.org/download/2081_20240828/2041.pdf
+2042,2042,1,3,random,2,read,Sat,13,1985-04-13,"the page listed, p3, starts at गते ९ (Sun 21 Apr); गते १ is on p2",https://archive.org/download/2081_20240828/2042.pdf
+2042,2042,3,6,random,6,read,Sat,15,1985-06-15,,https://archive.org/download/2081_20240828/2042.pdf
+2042,2042,5,11,random,11,read,Sat,17,1985-08-17,,https://archive.org/download/2081_20240828/2042.pdf
+2043,2043,6,13,random,13,read,Wed,17,1986-09-17,,https://archive.org/download/2081_20240828/2043.pdf
+2043,2043,8,17,tight,17,read,Sun,16,1986-11-16,,https://archive.org/download/2081_20240828/2043.pdf
+2044,2044,12,25,random,25,read,Mon,14,1988-03-14,,https://archive.org/download/2081_20240828/2044.pdf
+2045,2045,1,3,random,2,read,Wed,13,1988-04-13,"the page listed, p3, starts at गते ५ (Sun 17 Apr); गते १ is on p2",https://archive.org/download/2081_20240828/2045.pdf
+2046,2046,6,13,random,13,counted,Sun,17,1989-09-17,"both fortnights of आश्विन are missing: p12 ends at भाद्र ३० (Fri 15 Sep), p13 starts at गते २९ (Sun 15 Oct)",https://archive.org/download/2081_20240828/2046.pdf
+2046,2046,9,17,random,17,read,Sat,16,1989-12-16,,https://archive.org/download/2081_20240828/2046.pdf
+2046,2046,11,22,tight,21,read,Mon,12,1990-02-12,"the page listed, p22, starts at गते १५ (Mon 26 Feb); गते १ is on p21, गते digits blotted, ता. clear",https://archive.org/download/2081_20240828/2046.pdf
+2047,2047,10,20,random,20,read,Tue,15,1991-01-15,,https://archive.org/download/2081_20240828/2047.pdf
+2048,2049,1,27,random,27,read,Mon,13,1992-04-13,,https://archive.org/download/2081_20240828/2048.pdf
+2049,2049,4,8,random,8,read,Thu,16,1992-07-16,,https://archive.org/download/2081_20240828/2049.pdf
+2049,2049,7,14,random,14,read,Sat,17,1992-10-17,,https://archive.org/download/2081_20240828/2049.pdf
+2050,2050,6,13,random,13,read,Fri,17,1993-09-17,,https://archive.org/download/2081_20240828/2050.pdf
+2051,2051,4,8,tight,8,read,Sat,16,1994-07-16,,https://archive.org/download/2081_20240828/2051.pdf
+2051,2051,7,14,random,14,read,Tue,18,1994-10-18,,https://archive.org/download/2081_20240828/2051.pdf
+2051,2051,8,16,random,16,read,Thu,17,1994-11-17,,https://archive.org/download/2081_20240828/2051.pdf
+2052,2052,6,13,random,13,read,Sun,17,1995-09-17,,https://archive.org/download/2081_20240828/2052.pdf
+2052,2052,9,19,random,19,read,Sat,16,1995-12-16,,https://archive.org/download/2081_20240828/2052.pdf
+2053,2053,12,26,random,26,read,Fri,14,1997-03-14,,https://archive.org/download/2081_20240828/2053.pdf
+2054,2054,1,2,tight,2,read,Sun,13,1997-04-13,,https://archive.org/download/2081_20240828/2054.pdf
+2054,2054,5,10,random,10,read,Sun,17,1997-08-17,,https://archive.org/download/2081_20240828/2054.pdf
+2055,2056,1,27,random,27,read,Wed,14,1999-04-14,,https://archive.org/download/2081_20240828/2055.pdf
+2056,2056,6,11,tight,11,read,Sat,18,1999-09-18,,https://archive.org/download/2081_20240828/2056.pdf
+2056,2056,10,19,random,19,read,Sat,15,2000-01-15,,https://archive.org/download/2081_20240828/2056.pdf
+2056,2056,12,23,random,23,read,Tue,14,2000-03-14,,https://archive.org/download/2081_20240828/2056.pdf
+2057,2058,1,27,random,27,counted,Sat,14,2001-04-14,"the scan's last page ends at चैत्र ३१ (Fri 13 Apr); गते १ is the day after, not printed",https://archive.org/download/2081_20240828/2057.pdf
+2058,2058,9,19,random,19,read,Sun,16,2001-12-16,,https://archive.org/download/2081_20240828/2058.pdf
+2059,2059,3,7,random,7,read,Sat,15,2002-06-15,,https://archive.org/download/2081_20240828/2059.pdf
+2059,2059,4,9,random,9,read,Wed,17,2002-07-17,,https://archive.org/download/2081_20240828/2059.pdf
+2060,2060,1,3,random,2,read,Mon,14,2003-04-14,"the page listed, p3, starts at गते ४ (Thu 17 Apr); गते १ is on p2",https://archive.org/download/2081_20240828/2060.pdf
+2061,2061,2,4,random,4,read,Fri,14,2004-05-14,,https://archive.org/download/2081_20240828/2061.pdf
+2061,2061,4,8,random,8,read,Fri,16,2004-07-16,,https://archive.org/download/2081_20240828/2061.pdf
+2061,2061,9,19,random,19,read,Thu,16,2004-12-16,,https://archive.org/download/2081_20240828/2061.pdf
+2062,2062,2,5,tight,5,read,Sun,15,2005-05-15,,https://archive.org/download/2081_20240828/2062.pdf
+2062,2062,7,15,random+tight,16,read,Tue,18,2005-10-18,"the page listed, p15, ends at गते ३१ (Mon 17 Oct); गते १ is the first row of p16",https://archive.org/download/2081_20240828/2062.pdf
+2063,2063,3,6,random,6,read,Thu,15,2006-06-15,,https://archive.org/download/2081_20240828/2063.pdf
+2064,2064,10,22,random,22,read,Tue,15,2008-01-15,,https://archive.org/download/2081_20240828/2064.pdf
+2064,2064,11,24,random,24,read,Wed,13,2008-02-13,,https://archive.org/download/2081_20240828/2064.pdf
+2065,2065,4,9,random,9,read,Wed,16,2008-07-16,,https://archive.org/download/2081_20240828/2065.pdf
+2065,2065,8,18,random,18,read,Sun,16,2008-11-16,,https://archive.org/download/2081_20240828/2065.pdf
+2065,2065,10,22,random,22,read,Wed,14,2009-01-14,,https://archive.org/download/2081_20240828/2065.pdf
+2065,2066,1,28,random,28,read,Tue,14,2009-04-14,,https://archive.org/download/2081_20240828/2065.pdf
+2066,2066,12,25,tight,25,read,Sun,14,2010-03-14,,https://archive.org/download/2081_20240828/2066.pdf
+2066,2067,1,27,random,27,read,Wed,14,2010-04-14,,https://archive.org/download/2081_20240828/2066.pdf
+2067,2067,2,6,random,6,read,Sat,15,2010-05-15,,https://archive.org/download/2081_20240828/2067.pdf
+2068,2068,2,4,random,4,read,Sun,15,2011-05-15,,https://archive.org/download/2081_20240828/2068.pdf
+2068,2068,5,11,random,11,read,Thu,18,2011-08-18,,https://archive.org/download/2081_20240828/2068.pdf
+2069,2069,10,20,random,20,read,Mon,14,2013-01-14,,https://archive.org/download/2081_20240828/2069.pdf
+2071,2071,6,14,random,14,read,Wed,17,2014-09-17,,https://archive.org/download/2081_20240828/2071.pdf
+2071,2071,8,18,random,18,read,Mon,17,2014-11-17,,https://archive.org/download/2081_20240828/2071.pdf
+2072,2072,2,5,random,5,read,Fri,15,2015-05-15,,https://archive.org/download/2081_20240828/2072.pdf
+2072,2072,3,7,tight,7,read,Tue,16,2015-06-16,,https://archive.org/download/2081_20240828/2072.pdf
+2072,2073,1,28,random,28,read,Wed,13,2016-04-13,,https://archive.org/download/2081_20240828/2072.pdf
+2073,2073,1,3,random,3,read,Wed,13,2016-04-13,,https://archive.org/download/2081_20240828/2073.pdf
+2073,2073,4,9,random,9,read,Sat,16,2016-07-16,,https://archive.org/download/2081_20240828/2073.pdf
+2073,2073,11,24,tight,24,read,Sun,12,2017-02-12,,https://archive.org/download/2081_20240828/2073.pdf
+2074,2074,6,13,random,13,read,Sun,17,2017-09-17,,https://archive.org/download/2081_20240828/2074.pdf
+2074,2074,8,17,tight,17,read,Fri,17,2017-11-17,,https://archive.org/download/2081_20240828/2074.pdf
+2075,2075,1,3,random,3,read,Sat,14,2018-04-14,,https://archive.org/download/2081_20240828/2075.pdf
+2075,2075,2,5,random,5,read,Tue,15,2018-05-15,,https://archive.org/download/2081_20240828/2075.pdf
+2076,2076,10,22,random,22,read,Wed,15,2020-01-15,,https://archive.org/download/2081_20240828/2076.pdf
+2077,2077,4,8,random,8,read,Thu,16,2020-07-16,,https://archive.org/download/2081_20240828/2077.pdf
+2077,2078,1,27,random,27,read,Wed,14,2021-04-14,,https://archive.org/download/2081_20240828/2077.pdf
+2078,2078,4,30,random,30,read,Fri,16,2021-07-16,,https://archive.org/download/2081_20240828/2078.pdf
+2078,2078,8,38,random,38,read,Wed,17,2021-11-17,,https://archive.org/download/2081_20240828/2078.pdf
+2078,2079,1,48,random,48,read,Thu,14,2022-04-14,,https://archive.org/download/2081_20240828/2078.pdf
+2079,2079,12,33,random,33,read,Wed,15,2023-03-15,,https://archive.org/download/2081_20240828/2079.pdf
+2079,2080,1,35,random,35,read,Fri,14,2023-04-14,,https://archive.org/download/2081_20240828/2079.pdf
+2080,2080,8,35,random,35,read,Fri,17,2023-11-17,,https://archive.org/download/surya-panchanga-2080-vs/Surya%20Panchanga%202080%20VS.pdf
+2081,2081,8,36,random,36,read,Sat,16,2024-11-16,,https://archive.org/download/2081_20240828/%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%97_%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE_%E0%A4%B8%E0%A4%82%E0%A4%B5%E0%A4%A4%E0%A5%8D_2081%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7_%E0%A4%B8%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8B_%E0%A4%AA%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%8B.pdf
+2081,2081,11,42,random,42,read,Thu,13,2025-02-13,,https://archive.org/download/2081_20240828/%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%97_%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE_%E0%A4%B8%E0%A4%82%E0%A4%B5%E0%A4%A4%E0%A5%8D_2081%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7_%E0%A4%B8%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8B_%E0%A4%AA%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%8B.pdf
+2081,2081,5,47,random,47,read,Sat,17,2024-08-17,,https://archive.org/download/Nepali-panchanga-2081-vs/%E0%A4%A4%E0%A5%8B%E0%A4%AF%E0%A4%A8%E0%A4%BE%E0%A4%A5%20%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%97%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7%20%E0%A4%B5%E0%A4%BF.%E0%A4%B8%E0%A4%82..pdf
+2081,2081,7,51,random,51,read,Thu,17,2024-10-17,,https://archive.org/download/Nepali-panchanga-2081-vs/%E0%A4%A4%E0%A5%8B%E0%A4%AF%E0%A4%A8%E0%A4%BE%E0%A4%A5%20%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%99%E0%A5%8D%E0%A4%97%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7%20%E0%A4%B5%E0%A4%BF.%E0%A4%B8%E0%A4%82..pdf
+2082,2082,6,12,random,12,read,Wed,17,2025-09-17,,https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf
+2083,2083,6,13,tight,13,read,Thu,17,2026-09-17,,https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf
+2083,2083,11,23,random,23,read,Sat,13,2027-02-13,,https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf

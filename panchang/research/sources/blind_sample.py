@@ -1,6 +1,6 @@
 """Draw the blind re-reading sample of data/month_starts_verified.csv.
 
-    python3 research/sources/blind_sample.py > data/month_starts_blind_sample.csv
+    python3 research/sources/blind_sample.py > sample.csv
 
 Prints only the book, the BS year and month, the PDF page, the source file and
 why the row was drawn. `first_day` and `reading` are dropped before anything is
