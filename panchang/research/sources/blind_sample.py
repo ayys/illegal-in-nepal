@@ -22,6 +22,7 @@ up, all of SEEN_BOOKS (2016, 2022 and 2028 were read from other copies), SEEN.
 With 3, the census: every row in neither sample whose reading gives a गते १,
 except the rows the blind reader added. `why` says whether the reader had seen
 the row's reading before ("census-seen") or not ("census").
+Its rows are in month_starts_blind3.csv (200) and month_starts_blind4.csv (289).
 """
 
 import csv

@@ -218,26 +218,30 @@ read again without it (November 2026).
   weekday, and those agree too. One (2050 फागुन) was dropped from the count
   because the blind reader had added that row. Of the 76 rows of the six
   printed books above, 72 were read blind between the two samples.
-- *A census, part done.* Of the 489 rows left that have a गते १ reading and that
-  the blind reader did not add, 200 were read next
-  ([`data/month_starts_blind3.csv`](../data/month_starts_blind3.csv), books
-  2031–2056, committed before comparing): all agree. 172 had never been seen
-  with their reading, 28 had (`census-seen`), and 8 of those 28 were counted.
-  289 rows are not read blind.
-- *The error rate.* 272 rows with a full date were drawn blind, and all agree:
-  269 read at गते १ and 3 counted. 199 of them were drawn at random. No error in
-  199 puts the share of wrong dates below 1.3% at 95% confidence (about 10 of
-  784 rows), and the best estimate is zero. That treats the two random draws as
-  one simple sample, which they are not quite: the second leaves out the hard
-  books, already checked, and the rows seen before.
-  A one-day slip needs the ता. and the weekday, printed in separate columns, to
-  be misread together.
+- *A census.* All 489 rows left that have a गते १ reading and that the blind
+  reader did not add were then read:
+  200 ([`data/month_starts_blind3.csv`](../data/month_starts_blind3.csv), books
+  2031–2056) and 289 ([`data/month_starts_blind4.csv`](../data/month_starts_blind4.csv),
+  the rest, by another session), each committed before comparing. All 489 agree.
+  340 had never been seen with their reading; 149 had (`census-seen`), and 9 of
+  the 489 were counted. The second session had seen 21 of its 121 "seen" rows
+  that day (2016, 2022, 2028); the other 100 carry the first reader's mark. It
+  had worked with the readings file before, and no longer had it in view.
+- *The error rate.* 761 rows have now been read twice with their full date, and
+  none disagrees; 612 of the second readings were of rows the reader had not
+  seen. So there is no sampling error left to bound: what it can't see is a
+  figure that misleads both readers, or a misprint. A one-day slip needs the ता.
+  and the weekday, printed in separate columns, to be misread together. Of the
+  other 97 rows, 9 were read twice without a ता. (the 1991 booklet), 64 read once
+  with no prediction shown (the 2070 book, the other copies of 2016, 2022 and
+  2028, and 2050 फागुन), and 24 are inferred or counted.
 - *What was wrong.* `test_readings_are_consistent` counts every "गते N beside
   D" in the `reading` text from its month's start. It found 6 of 683 quoted
   last-गते details (2058 असार, 2060 असार, 2061 बैशाख, 2064 बैशाख, 2069 बैशाख,
   2028 फागुन) that the page does not print, such as ३० where it has २९, and
   two wrong pages. The गते १ and its date were right in all six; they have been
-  corrected from the page, as was the page of 2033 जेठ. These details were not
+  corrected from the page, as was the page of 2033 जेठ. The census found three more
+  wrong pages (2028 मंसिर, 2063 असोज, 2068 साउन; the dates right), now corrected. These details were not
   read with care, and the same reader wrote the गते १ ones, so they are a reason
   to want the blind check, not to skip it. The check can only see details that
   contradict the dates. The blind reader also misread one of the 2070

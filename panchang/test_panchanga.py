@@ -521,7 +521,7 @@ class MonthStartTest(unittest.TestCase):
         # read separately from its date.
         verified = {(r["book"], r["bs_year"], r["month"], r["source"]): r["first_day"]
                     for r in read_csv("month_starts_verified.csv")}
-        for row in [r for n in ("", "2", "3") for r in read_csv(f"month_starts_blind{n}.csv")]:
+        for row in [r for n in ("", "2", "3", "4") for r in read_csv(f"month_starts_blind{n}.csv")]:
             with self.subTest(book=row["book"], bs_year=row["bs_year"], month=row["month"]):
                 days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
                 if row["why"] == "disagrees":  # margins.BOOK_DISAGREES
