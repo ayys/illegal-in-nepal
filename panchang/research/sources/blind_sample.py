@@ -1,6 +1,7 @@
 """Draw the blind re-reading sample of data/month_starts_verified.csv.
 
     python3 research/sources/blind_sample.py > sample.csv
+    python3 research/sources/blind_sample.py 2 > sample2.csv
 
 Prints only the book, the BS year and month, the PDF page, the source file and
 why the row was drawn. `first_day` and `reading` are dropped before anything is
@@ -8,7 +9,14 @@ printed, so a reader can open this list without seeing an answer.
 
 100 rows at random (seeded): one from every book, the rest from all rows left.
 Then the book-read months whose sankranti stands nearest the era's boundary,
-and 2031 माघ, which margins.py keeps in BOOK_DISAGREES.
+and 2031 माघ, which margins.py keeps in BOOK_DISAGREES. (The first sample was
+drawn at commit e474440; run it there to draw the same rows.)
+
+With 2, the second sample: every row of the oldest and coarsest scans, where a
+misreading is likeliest, and 100 more at random from the other books, all not
+already in data/month_starts_blind.csv. Rows whose reading the sampler's author
+had seen while classifying them are left out: those marked inferred or looked
+up, all of SEEN_BOOKS (2016, 2022 and 2028 were read from other copies), SEEN.
 """
 
 import csv
@@ -24,6 +32,38 @@ with open(ROOT / "data" / "month_starts_verified.csv") as f:
     rows = [{k: r[k] for k in ("bs_year", "month", "book", "pdf_page", "source")} for r in csv.DictReader(f)]
 with open(ROOT / "data" / "month_start_margins.csv") as f:
     margin = {(r["bs_year"], r["month"]): abs(float(r["margin_pala"])) for r in csv.DictReader(f) if r["margin_pala"]}
+
+
+SEEN_BOOKS = {"2016", "2022", "2028", "2056", "2057", "2074", "2075", "2077", "2078", "2079"}
+SEEN = {("2045", 3), ("2046", 1), ("2058", 7), ("2058", 8), ("2059", 1), ("2061", 1), ("2062", 1), ("2062", 9),
+        ("2063", 1), ("2064", 1), ("2065", 1), ("2066", 1), ("2067", 1), ("2067", 2), ("2068", 1), ("2069", 1),
+        ("2071", 1), ("2072", 1), ("2073", 1), ("2073", 7), ("2076", 1), ("2032", 1), ("2033", 1), ("2038", 1),
+        ("2040", 1), ("2044", 1), ("2036", 1), ("2037", 1)}
+
+
+def second():
+    hard = {"1986", "1987", "1991", "1997", "2020", "2025", "2029"}
+    with open(ROOT / "data" / "month_starts_blind.csv") as f:
+        done = {tuple(r[k] for k in ("book", "bs_year", "month", "source")) for r in csv.DictReader(f)}
+    with open(ROOT / "data" / "month_starts_verified.csv") as f:
+        seen = {tuple(r[k] for k in ("book", "bs_year", "month", "source")) for r in csv.DictReader(f)
+                if r["reading"].startswith(("inferred", "गते १ read, day")) or "looked up" in r["reading"]}
+    new = {"https://archive.org/details/patra2022", "https://archive.org/details/JebiPatro2028",
+           "https://archive.org/details/nepali-patro-2028", "https://eap.bl.uk/archive-file/EAP1485-1-3-45",
+           "https://archive.org/download/2078_20211224/2070.pdf"}
+    left = [r for r in rows if (r["book"], r["bs_year"], r["month"], r["source"]) not in done | seen
+            and r["source"] not in new and r["book"] not in SEEN_BOOKS and (r["bs_year"], int(r["month"])) not in SEEN]
+    out = [dict(r, why="hard") for r in left if r["book"] in hard]
+    out += [dict(r, why="random2") for r in random.Random(SEED + 1).sample([r for r in left if r["book"] not in hard], 100)]
+    out.sort(key=lambda r: (r["book"], r["source"], int(r["bs_year"]), int(r["month"])))
+    w = csv.DictWriter(sys.stdout, ["book", "bs_year", "month", "pdf_page", "why", "source"], lineterminator="\n")
+    w.writeheader()
+    w.writerows(out)
+
+
+if sys.argv[1:] == ["2"]:
+    second()
+    sys.exit()
 
 rng = random.Random(SEED)
 books = defaultdict(list)
