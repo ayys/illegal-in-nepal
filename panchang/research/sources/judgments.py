@@ -39,7 +39,7 @@ MONTHS = {1: "बैशाख वैशाख वैसाख बैसाख", 
           10: "माघ", 11: "फागुन फाल्गुन फाल्गुण फागुण", 12: "चैत चैत्र"}
 NAME = {name: month for month, names in MONTHS.items() for name in names.split()}
 N = "[०-९0-9]"
-DATE = re.compile(rf"(?<![०-९0-9/।.])((?:२०|20)?{N}{{2}}|[०0]{N}{{2}})\s*साल(?:को)?\s*(" + "|".join(sorted(NAME, key=len, reverse=True)) +
+DATE = re.compile(rf"(?<![०-९0-9/।.])((?:२०|20|१९|19)?{N}{{2}}|[०0]{N}{{2}})\s*साल(?:को)?\s*(" + "|".join(sorted(NAME, key=len, reverse=True)) +
                   rf")\s*(?:महिना)?\s*(?:का|को)?\s*({N}{{1,2}})\s*(?:गते|ग\.)?\s*रोज\s*({N})(?!{N})\s*(?:[।.\-–]\s*)?(श[ुू]भ|स[ुू]भ)?")
 
 
@@ -95,7 +95,8 @@ def dates(text: str) -> list:
     """(kind, bs_year, month, gate, weekday as printed) of each date with a रोज."""
     out = []
     for m in DATE.finditer(text):
-        year = int(m[1].translate(DIGITS)) % 100 + 2000
+        digits = m[1].translate(DIGITS)
+        year = int(digits) if len(digits) == 4 else int(digits) % 100 + 2000
         gate, day = int(m[3].translate(DIGITS)), int(m[4].translate(DIGITS))
         if 1 <= gate <= 32 and 1 <= day <= 7:
             out.append(("closing" if m[5] else "quoted", year, NAME[m[2]], gate, day))

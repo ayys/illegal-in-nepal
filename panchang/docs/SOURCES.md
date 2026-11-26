@@ -596,8 +596,8 @@ Supreme Court's site those of the Pradhan Nyayalaya, its predecessor, of
 Pradhan Nyayalaya (November 2026, plain requests 1.5 s apart, no robots.txt),
 and reads every "साल … गते रोज" in them: the closing line, and any earlier date
 a judgment quotes with its weekday. They are in
-[`data/month_judgments.csv`](../data/month_judgments.csv) (3,132 dates in 348
-months, 2001–2079) and the `judgments` column of `month_start_margins.csv`.
+[`data/month_judgments.csv`](../data/month_judgments.csv) (3,143 dates in 357
+months, 1979–2079; the 11 before 2001 are earlier judgments a judgment quotes) and the `judgments` column of `month_start_margins.csv`.
 
 *Control.* In months a book prints, 741 of 779 closing lines give our weekday
 (95%). The 38 others are spread over every offset (a wrong month start can

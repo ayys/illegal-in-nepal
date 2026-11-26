@@ -1,4 +1,15 @@
 bs_year,month,gate,weekday,days_after_ours,kind,court,judgment
+1979,11,2,3,0,quoted,supreme,5204
+1982,9,15,3,0,quoted,supreme,6649
+1983,10,4,2,0,quoted,supreme,7351
+1983,10,4,2,0,quoted,supreme,7832
+1990,5,19,1,0,quoted,supreme,6481
+1992,2,25,7,1,quoted,supreme,7437
+1995,5,26,1,0,quoted,supreme,7474
+1995,7,15,2,0,quoted,supreme,6294
+1995,10,21,6,0,quoted,supreme,5822
+1996,2,26,5,0,quoted,supreme,5224
+1999,1,30,3,0,quoted,supreme,7437
 2001,1,18,1,0,quoted,supreme,6017
 2001,4,25,4,0,quoted,supreme,6038
 2003,10,3,5,0,quoted,supreme,7790
