@@ -125,6 +125,11 @@ better; CALIBRATION.md §9 has the numbers.
     X between 1.2 and 10.4, but 2058 (3.8 ghati before sunset) and 2062
     (1.25) refute it.
 
+- **What the court used.** Six Supreme Court judgments dated in that month
+  (Nepal Kanoon Patrika) give गते 1 as a Tuesday and गते 4, 11, 18 and 25 as
+  Fridays: माघ 1 on January 14, as this code has it. On the book's day those
+  Fridays would be Saturdays, the court's holiday. So the book printed a day
+  the courts did not use ([SOURCES.md](SOURCES.md#court-judgments-the-supreme-courts-own-calendar)).
   2031 is also the only book read that prints a पुण्यकाल day ("परेद्यु")
   beside its मकर sankranti. The details are in
   [CALIBRATION.md](CALIBRATION.md#36-मकर-near-sunset-2031-माघ-is-the-books-own-choice).

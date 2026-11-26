@@ -584,6 +584,53 @@ Kathmandu's day); documents of one office are not independent; and 7 of 57 are
 off by some other amount, so one document proves nothing. The seven stay listed
 "at risk" in `month_start_margins.csv`, which grades the calculation.
 
+### Court judgments: the Supreme Court's own calendar
+
+A judgment of the Supreme Court closes "इति सम्वत् २०३१ साल माघ ११ गते रोज ६
+शुभम्": रोज is the weekday, 1 for Sunday, so like a dated document each closing
+line says which day its court's month began. Nepal Kanoon Patrika
+(<https://nkp.gov.np>) prints the judgments in full from 2014 on, and the
+Supreme Court's site those of the Pradhan Nyayalaya, its predecessor, of
+2009–2012. `research/sources/judgments.py` saved the judgments of 2014–2037
+(listed by date of judgment and by yearly volume, 1,435) and all 2,599 of the
+Pradhan Nyayalaya (November 2026, plain requests 1.5 s apart, no robots.txt),
+and reads every "साल … गते रोज" in them: the closing line, and any earlier date
+a judgment quotes with its weekday. They are in
+[`data/month_judgments.csv`](../data/month_judgments.csv) (3,132 dates in 348
+months, 2001–2079) and the `judgments` column of `month_start_margins.csv`.
+
+*Control.* In months a book prints, 741 of 779 closing lines give our weekday
+(95%). The 38 others are spread over every offset (a wrong month start can
+only make 1 or 6), so they are misprints: a slip in the गते, the रोज or the
+year. In 2009–2013, years no book of ours reads, the Pradhan Nyayalaya's 1,498
+closing lines agree at the same rate, 1,433 (96%). That confirms the generator
+for every month of those years that has a judgment, independently of the
+books, tables and online calendars.
+
+*The open months.*
+
+| Month | Judgments on our day | Reading |
+|---|---|---|
+| 2031 माघ | 6 of 7: गते 1 (Tue), 4, 11, 11, 18, 25 (Fri) | **The court used Jan 14, against the 2031 book's Jan 15.** On the book's day the Fridays would be Saturdays, the weekly holiday. The seventh (गते 29, रोज ६) fits neither. |
+| 2027 बैशाख | 5 of 5 | supports ours (6.6 pala from the boundary) |
+| 2028 साउन | 5 of 5 | the book's Jul 17 again (0.3 pala) |
+| 2014 असार | 2 of 2 | supports ours, against ashesh.com.np's 15th |
+| 2008 चैत | 2 of 2 (quoted) | supports ours |
+| 2018 पुस | 1 of 1 | supports Dec 15 (the 2020 book's era) |
+| 2004 जेठ | 1 of 1 (quoted) | supports ours |
+
+No month has more judgments a day off ours than on it. The few months whose
+only judgment is a day off (2004 असार, 2009 जेठ, 2044 पुस, 2077 मंसिर, all
+quoted dates; 2025 असोज) are 104 pala or more from their boundary, and three
+of them are months a book prints and confirms, so they are the same misprints.
+`test_court_judgments` holds the file to this.
+
+So 2031 माघ, the one month a book contradicts, is settled in the generator's
+favour by the institution that used the calendar: the 2031 book printed the
+day the rest of the country did not. It stays listed at risk, because the
+margins file grades the calculation, but it is no longer a reason to doubt
+the date.
+
 ## Held-out books: does the model predict what it wasn't fitted to?
 
 The eras' offsets and the error bound above come from the same printed

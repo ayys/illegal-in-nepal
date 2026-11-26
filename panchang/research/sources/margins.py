@@ -58,7 +58,9 @@ BOUND_PALA = 11
 # The most the 1997 book differs from the 1975 era in any sign (CALIBRATION.md §3.5).
 SLACK_PALA = 39
 # Read from a book and contradicted by it (docs/VERIFICATION.md, "A book
-# against the model: 2031 माघ"); not in month_starts_verified.csv.
+# against the model: 2031 माघ"); not in month_starts_verified.csv. Six Supreme
+# Court judgments of that month have the generator's Jan 14 (SOURCES.md,
+# "Court judgments"), so the book is the outlier.
 BOOK_DISAGREES = {(2031, 10): ("1975-01-15", "2031 book p22: पौष गते ३० on Jan 14, माघ 1 on Jan 15")}
 
 
@@ -216,8 +218,22 @@ def evidence(first: str, seen: dict) -> str:
     return "witnesses disagree"
 
 
+def judgments() -> dict:
+    """(year, month) -> "agree/dated": of the Supreme Court and Pradhan
+    Nyayalaya judgments dated in that month by गते and weekday
+    (data/month_judgments.csv, research/sources/judgments.py), how many give
+    our weekday. Listed, not graded: about 1 in 20 is misprinted."""
+    out = {}
+    for r in read_csv(DATA / "month_judgments.csv"):
+        key = (int(r["bs_year"]), int(r["month"]))
+        agree, total = out.get(key, (0, 0))
+        out[key] = (agree + (r["days_after_ours"] == "0"), total + 1)
+    return {k: f"{a}/{n}" for k, (a, n) in out.items()}
+
+
 def rows() -> list[dict]:
     OTHER.update(other_tables())
+    court = judgments()
     books = sankranti_books()
     seen_all = witnesses()
     drik = {(int(r["bs_year"]), int(r["month"])): r["first_day"] for r in read_csv(DATA / "drik_month_starts.csv")}
@@ -254,7 +270,8 @@ def rows() -> list[dict]:
                 "evidence": evidence(first.isoformat(), seen) if reasons else "",
                 "book": seen.get("book", ""), "online": seen.get("online", ""),
                 "nepali_datetime": seen.get("nepali_datetime", ""), "py_nepali": seen.get("py_nepali", ""),
-                "documented": seen.get("documented", ""), "drik": drik.get((y, m), ""), "settle_with": settle,
+                "documented": seen.get("documented", ""), "drik": drik.get((y, m), ""),
+                "judgments": court.get((y, m), ""), "settle_with": settle,
             })
     return out
 

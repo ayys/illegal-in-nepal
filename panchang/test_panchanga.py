@@ -595,6 +595,32 @@ class MonthStartTest(unittest.TestCase):
                 agree = {r["gate"] for r in rows if (r["bs_year"], r["month"]) == month and r["days_after_ours"] == "0"}
                 self.assertGreaterEqual(len(agree), 3)
 
+    def test_court_judgments(self):
+        # data/month_judgments.csv: Supreme Court and Pradhan Nyayalaya
+        # judgments dated by गते and weekday (docs/SOURCES.md, "Court
+        # judgments"). Each row's offset is recomputed; in months a book prints,
+        # at least 9 in 10 give our weekday; and in no month do judgments a day
+        # off ours (offset 1 or 6, all a wrong month start can produce)
+        # outnumber those on it. Other offsets are misprints: 2012 माघ's two
+        # are a year typed ०१२ for ०२१ (5028) and a weekday that fits no year (4272).
+        rows = read_csv("month_judgments.csv")
+        book = {(r["bs_year"], r["month"]) for r in read_csv("month_starts_verified.csv")}
+        months = {}
+        for row in rows:
+            y, m, gate = int(row["bs_year"]), int(row["month"]), int(row["gate"])
+            ours = (panchanga.month_starts(y)[m - 1] + timedelta(days=gate - 1)).isoweekday() % 7 + 1
+            with self.subTest(judgment=row["judgment"], year=y, month=m, gate=gate):
+                self.assertEqual((int(row["weekday"]) - ours) % 7, int(row["days_after_ours"]))
+            months.setdefault((y, m), []).append(int(row["days_after_ours"]))
+        control = [r["days_after_ours"] == "0" for r in rows if (r["bs_year"], r["month"]) in book and r["kind"] == "closing"]
+        self.assertGreater(len(control), 700)
+        self.assertGreater(sum(control) / len(control), 0.9)
+        for (y, m), offsets in months.items():
+            with self.subTest(year=y, month=m, offsets=offsets):
+                for near in (1, 6):
+                    self.assertTrue(offsets.count(near) <= max(offsets.count(0), 1))
+        self.assertEqual(months[2031, 10].count(0), 6)
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change

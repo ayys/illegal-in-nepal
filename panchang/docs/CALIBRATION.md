@@ -346,7 +346,9 @@ below was tested against all the books:
 
 So no consistent rule gives 2031 and 2062 their printed dates. The rule
 stays, and 2031 माघ stays the one book-read month we don't reproduce
-(`margins.BOOK_DISAGREES`). The case would be settled by one more book of
+(`margins.BOOK_DISAGREES`). Supreme Court judgments of that month settle which day was
+in use: six of seven are dated on the generator's calendar (माघ 1 on
+Tuesday, January 14), none on the book's (SOURCES.md, "Court judgments"). The case would be settled by one more book of
 the 2017–2044 series with a daytime मकर sankranti in its last 10 ghati:
 2019 (7.5 ghati before sunset), 2023 (5.4) or 2027 (3.3) (none found).
 
