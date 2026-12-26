@@ -49,32 +49,51 @@ good as the books' printing.
 | One number: 27 pala earlier to 2059 | 5 | 1977 जेठ, 1981 चैत, 2024 साउन, 2035 जेठ, 2035 माघ |
 | Two numbers: also the obliquity term to 2020 | 4 | 1981 चैत, 2024 साउन, 2035 जेठ, 2035 माघ |
 | Five numbers: also a sine wave for 2021–2044 | 3 | 1981 चैत, 2027 बैशाख, 2033 भदौ |
+| **Derived, nothing fitted** (below) | **1** | 2027 बैशाख |
 
 The years in which each model starts and stops are extra, not counted above.
 The almanacs did change method, between known books (2020/2022, 2044/2045,
 2062/2063), so those change years will probably remain as named constants even
-when every per-sign number is gone. What
-is known so far:
+when every per-sign number is gone.
 
-- **1975 era: nearly solved.** Its 12 numbers fit `c + a·sin 2λ` (λ the
-  tropical longitude) to 3.3 pala, and the books themselves scatter by 2.5.
-  `a` = 25 pala is the size of the obliquity part of the equation of time
-  (उदयान्तर). `c` = −27 pala is about what a clock at 82.5° E would give
-  (28 pala from Kathmandu). That reading is a hypothesis, to be tested.
-- **2045 era:** its step is the same −27 pala.
-- **2005 and 2017 eras:** one book each, partly the same shape, not explained.
-- **2021–2044: the hard one.** A wave of about 110 pala, largest near कर्क and
-  मकर, as if the Sun's apogee or equation came from another book (ग्रहलाघव or a
-  karana table). Every month still wrong in the two-number model, which uses no
-  offset at all for these years, is either here or 1981 चैत.
-- **1981 चैत is the sharp test.** Its मीन offset must stay above about −19.2
-  pala. The fit gives −20.5, and 82.5° E with the textbook obliquity term about
-  −22, so both put it a day early. Eight documents of the time say that is
-  wrong. Any derivation has to explain this month first.
 
-Steps: (1) derive `c` and `a` from the longitude and obliquity instead of
-fitting them; (2) try the ग्रहलाघव and other karana Suns, with their rounding,
-on 2021–2044; (3) explain when each almanac changed method.
+**The derived rule (27 December 2026).** Three terms, each with a textbook or
+historical value:
+
+1. *A clock 10 minutes behind* (−25 pala), 1975–2059: the gap between Nepal's old
+   time, UTC+5:40, and India's, +5:30.
+2. *The obliquity part of the equation of time* (उदयान्तर) from the textbook 24°,
+   1975–2044.
+3. *The Sun's apogee at 78°*, the ग्रहलाघव value, in place of the सूर्य सिद्धान्त's
+   77°17′, 2021–2044.
+
+From 2060 there are no terms. It gives today's date in 1,511 of 1,512 months, and
+keeps every month read from a book and every document-backed month, 1981 चैत
+included. How good each part is:
+
+- **1975 era: explained.** Terms 1 and 2 give its 12 numbers to 3.2 pala, near the
+  books' own 2.5. Varanasi's longitude in place of the 10 minutes also saves
+  1981 चैत, but fits worse (4.5); 82.5° E fits as well (3.1) and loses it. The clock
+  was picked from four such guesses, so it is a good explanation, not proof.
+- **2021–2044: half explained.** Searching for the best apogee gives 78.0° without
+  being told. But about 22 pala is left over per sign, the same in 17 books to
+  1.5 pala, so it is a fixed table, not yearly rounding. ग्रहलाघव's own equation
+  fits worse than the सूर्य सिद्धान्त's, and whole-arcminute rounding doesn't help.
+- **2005 and 2017 eras:** about 21 and 12 pala are left over; one book each.
+- **2045–2059:** the clock alone, without term 2. Why it was dropped is unknown.
+
+So the printed sankranti *times* are missed by 21 pala rms (today's numbers: 1.1).
+The dates come out because few months fall that close to a boundary. The one
+that fails, 2027 बैशाख, has five court judgments on today's date.
+
+A tuned mix (apogee 77.8°, another constant) gets all 1,512, but it is the best
+of about 120 tries and has no source, so it doesn't count.
+
+Next: find the printed month-length table behind 2021–2044. Its month lengths,
+from the books, in days|ghati|pala: मेष 30|54|09, वृष 31|25|37, मिथुन 31|37|47,
+कर्क 31|29|29, सिंह 31|01|52, कन्या 30|26|49, तुला 29|54|51, वृश्चिक 29|29|39,
+धनु 29|19|43, मकर 29|25|48, कुम्भ 29|48|58, मीन 30|20|49 (each good to about 2
+pala). A सङ्क्रान्ति सारिणी with these numbers would finish the phase.
 
 **Pass, and only then swap it in:** no per-sign numbers; the same date as today
 in all 1,512 months, or a source of the time showing that today's date is

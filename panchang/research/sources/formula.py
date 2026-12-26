@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT / "research" / "sources"), str(ROOT)]
+import crossval  # noqa: E402
 import panchanga  # noqa: E402
 
 AYANAMSA = 22.7  # degrees, mid 20th century: sidereal to tropical longitude
@@ -30,6 +31,33 @@ def harmonic(constant: float, x: float, y: float) -> tuple:
                  for s in range(12))
 
 
+def clock(minutes: float, obliquity: float = 24) -> tuple:
+    """Nothing fitted: a clock `minutes` behind, and the obliquity part of the
+    equation of time from the textbook 24 degrees (10 pala to a degree)."""
+    out = []
+    for s in range(12):
+        lon = math.radians(30 * s + AYANAMSA)
+        ra = math.atan2(math.sin(lon) * math.cos(math.radians(obliquity)), math.cos(lon))
+        out.append((-2.5 * minutes + 10 * math.degrees((ra - lon + math.pi) % (2 * math.pi) - math.pi)) / 60)
+    return tuple(out)
+
+
+def apogee(degrees: float, constant: float) -> tuple:
+    """The SS Sun with its apogee moved from 77 deg 17' to `degrees`, plus a
+    constant in pala: how much later each sankranti falls, in ghati."""
+    def mean(lon, apsis):
+        m = lon
+        for _ in range(40):
+            sine = math.sin(math.radians(apsis - m))
+            m = lon - math.degrees(math.asin((14 - abs(sine) / 3) / 360 * sine))
+        return m
+    return tuple((constant + (mean(30 * s, degrees) - mean(30 * s, 77.28)) / 0.98560265 * 3600) / 60 for s in range(12))
+
+
+def add(*terms: tuple) -> tuple:
+    return tuple(sum(t) for t in zip(*terms))
+
+
 NONE = (0.0,) * 12
 MODELS = {
     "0 numbers: no offsets": [(1975, NONE)],
@@ -39,6 +67,8 @@ MODELS = {
     "5 numbers: the same, and a first harmonic 2021-2044":
         [(1975, udayantara(-26.9, -25.4)), (2021, harmonic(-45.7, -11.8, -108.8)),
          (2045, udayantara(-26.9, 0)), (2060, NONE)],
+    "derived, nothing fitted: 10-minute clock and obliquity 1975-2044, apogee 78 from 2021, clock alone 2045-2059":
+        [(1975, clock(10)), (2021, add(apogee(78, 0), clock(10))), (2045, udayantara(-25, 0)), (2060, NONE)],
 }
 
 
@@ -66,6 +96,7 @@ def calendar(eras: list) -> dict:
 
 
 def main() -> None:
+    printed = crossval.readings()  # (era, sign) -> [(book, ghati)]
     def key(r):
         return int(r["bs_year"]), int(r["month"])
     margins = {key(r): r for r in read("month_start_margins.csv")}
@@ -80,6 +111,9 @@ def main() -> None:
         tables = {c: sum(got[k] not in r[c].split("/") for k, r in margins.items() if r[c] and k[0] < 2084)
                   for c in ("nepali_datetime", "py_nepali")}
         print(name)
+        off = [60 * (ghati - next(e[1][sign] for e in reversed(eras) if e[0] <= era))
+               for (era, sign), values in printed.items() for _, ghati in values]
+        print(f"  printed sankrantis: rms {crossval.rms(off):.1f} pala, worst {max(off, key=abs):+.0f}")
         print("  books missed:", [k for k in book if got[k] != book[k]] or 0, " tables to 2083:", tables)
         print("  judged months lost:", [k for k, n in agree.items() if n >= 2 and got[k] != now[k]] or 0)
         print("  documented months lost:", [k for k in DOCUMENTED if got[k] != now[k]] or 0)

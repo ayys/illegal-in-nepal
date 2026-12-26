@@ -131,6 +131,13 @@ better; CALIBRATION.md §9 has the numbers.
   Fridays: माघ 1 on January 14, as this code has it. On the book's day those
   Fridays would be Saturdays, the court's holiday. So the book printed a day
   the courts did not use ([SOURCES.md](SOURCES.md#court-judgments-the-supreme-courts-own-calendar)).
+- **Decided (27 December 2026): keep January 14.** A person read the page again
+  and it does print ३० मं. 14, १ बु. 15, so the book is not misread. The court's
+  dates hold up as a witness to the calendar: none of the 1,358 closing lines
+  from 2014 on is printed as a Saturday, and on the book's day five of that
+  month's seven judgments would be. A false date would still carry the weekday
+  of the calendar in use. nepali-datetime and py-nepali have the 14th too.
+  Another 2031 almanac or a Gorkhapatra of that month would reopen it.
   2031 is also the only book read that prints a पुण्यकाल day ("परेद्यु")
   beside its मकर sankranti. The details are in
   [CALIBRATION.md](CALIBRATION.md#36-मकर-near-sunset-2031-माघ-is-the-books-own-choice).
