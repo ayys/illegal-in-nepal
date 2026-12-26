@@ -4,6 +4,15 @@ Goal: every month start of BS 1975–2100 computed, no table of dates or fitted
 offsets in the code, and no unexplained difference from any table-based
 calendar. Written 27 December 2026.
 
+## Decided (27 December 2026)
+
+- **Dates come first.** The live calendar keeps its 61 measured numbers until a
+  formula reproduces every month. The formula work is a research track.
+- **Evidence wins.** Where a popular app or table differs from a source of the
+  time, we follow the source and record the table's date as its error.
+- **The whole range counts,** 1975–2100. The old years need old almanacs; from
+  2084 the dates are a prediction until the committee's books appear.
+
 ## What 100% can mean
 
 The published tables contradict each other in 76 of the 1,512 months, so no
@@ -67,12 +76,11 @@ Steps: (1) derive `c` and `a` from the longitude and obliquity instead of
 fitting them; (2) try the ग्रहलाघव and other karana Suns, with their rounding,
 on 2021–2044; (3) explain when each almanac changed method.
 
-**Pass:** no era table; all months read from books, all court-judged months
-and the seven document-backed months (1977 जेठ, कात्तिक, माघ; 1981 चैत; 1989
-मंसिर; 2004 जेठ, कात्तिक) as now; `crossval.py` no worse. **Stop:** if no derivation of the 2021–2044 Sun
-is found after the published karana texts are tried, choose openly between a
-few fitted constants and a short list of known misses. No per-month exceptions
-in either case.
+**Pass, and only then swap it in:** no per-sign numbers; the same date as today
+in all 1,512 months, or a source of the time showing that today's date is
+wrong; `crossval.py` no worse. **Until then** the live calendar doesn't change.
+If the published karana texts are exhausted without a match, write down what
+was tried and leave the numbers in place. No per-month exceptions either way.
 
 ## Phase 2: every table-based calendar, not two
 
@@ -91,7 +99,7 @@ with its evidence.
 | 2000 बैशाख, 2008 माघ | one document, a day against us | a Kathmandu almanac or a dated paper |
 | 1988 फागुन, 1993 साउन, 1998 असोज | one or two documents | the same |
 | 2004 जेठ, 2008 चैत, 2018 पुस | one or two judgments, and documents for the first two | one more source |
-| The rest of the 357 with neither book nor judgment | calculation, calendars, tables | any almanac of 1975–1985, 1988–2008 |
+| The rest of the 357 with neither book nor judgment | calculation, calendars, tables | Kathmandu almanacs of 1975–1985 and 1988–2008 (list below) |
 
 **Pass:** at least two independent sources for each month listed by name.
 
@@ -151,10 +159,50 @@ Most of that collection is from the far west, so expect some to be no use.
 <http://rajpatra.dop.gov.np> never answers from this computer. Try it on mobile
 data. If it opens, find any issue of माघ 2008 and send its first page.
 
-## 5. Ask people, when you can
+## 5. Go to a library
 
-One old पात्रो settles 12 months. Most wanted, in order: **2000, 2008, 1998,
-1993, 1988, 2018**. Family trunks, a local jyotish, Madan Puraskar Pustakalaya,
-the National Archives, Keshar Library. A Gorkhapatra front page or a dated
-letter, tamasuk or receipt works too, if it shows a BS date with a weekday or
-an English date. A phone photo of the date line is enough.
+One Kathmandu पात्रो settles its whole year, and usually बैशाख of the next. Almost
+all of the 357 unbacked months are in the years below. Ask for जेबी पात्रो,
+पञ्चाङ्ग or तिथिपत्र printed in Kathmandu.
+
+| Priority | Years | Why |
+|---|---|---|
+| First | 2000, 2008, 1998, 1993, 1988 | hold a month still in doubt |
+| Second | 2004, 2018, 1977, 1981, 1989 | hold a doubtful month that other papers already back |
+| Third | 2002–2003, 2005–2007, 1999, 2001, 1994–1996, 1992, 1990 | nothing but calculation |
+| Fourth | 1978–1980, 1982–1985, 1975–1976 | the same, further back |
+
+Places to try: Madan Puraskar Pustakalaya, the National Archives, Keshar
+Library, Tribhuvan University Central Library. Ask first whether photos are
+allowed.
+
+What to photograph, flat and in daylight:
+
+1. The cover or first page, with the year and where it was made.
+2. Every page with a day table, from बैशाख १ to the last page of चैत. Check that
+   the English date column at the right end is in the frame and sharp.
+
+If there is no almanac for a year, ask for **Gorkhapatra** (from 1958 BS). One
+front page from inside a month settles that month if its date line has the गते
+and the weekday. For the months in doubt: 1988 फागुन, 1993 साउन, 1998 असोज,
+2000 बैशाख, 2008 माघ, 2004 जेठ, 2008 चैत, 2018 पुस.
+
+## 6. Ask people
+
+Message for family, a jyotish or a second-hand bookseller:
+
+> नमस्ते। म पुराना पात्रो (पञ्चाङ्ग) खोज्दै छु, विशेष गरी वि.सं. १९८८, १९९३, १९९८,
+> २००० र २००८ सालका, काठमाडौंमा छापिएका। १९७५ देखि २००८ सम्मको कुनै पनि साल भए
+> काम लाग्छ। पात्रो दिनु पर्दैन, पानाहरूको फोटो भए पुग्छ।
+
+Message for the panchang committee (नेपाल पञ्चाङ्ग निर्णायक विकास समिति):
+
+> नमस्ते। म पुराना पात्रोसँग रुजु गरेर वि.सं. १९७५ देखि २१०० सम्मको महिनाको पहिलो
+> गते गणना गर्ने कार्यक्रम बनाउँदै छु। तीनवटा कुरा बुझ्न चाहन्थेँ:
+> १) समितिसँग २००८ सालअघिका पात्रो छन्? हेर्न वा फोटो खिच्न मिल्छ?
+> २) वि.सं. २०२२–२०४४ का पात्रोमा सूर्यको संक्रान्ति कुन करण ग्रन्थ वा सारिणीबाट
+> गणना गरिन्थ्यो? २०४५ र २०६० तिर विधि फेरिएको हो?
+> ३) संक्रान्ति सूर्यास्त वा मध्यरातको ठ्याक्कै नजिक परे महिनाको पहिलो गते कसरी
+> निर्णय गरिन्छ? (जस्तै २०९३ माघ)
+
+The committee's second answer could solve Phase 1 outright.
