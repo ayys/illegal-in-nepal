@@ -89,7 +89,23 @@ that fails, 2027 बैशाख, has five court judgments on today's date.
 A tuned mix (apogee 77.8°, another constant) gets all 1,512, but it is the best
 of about 120 tries and has no source, so it doesn't count.
 
-Next: find the printed month-length table behind 2021–2044. Its month lengths,
+**Tried on 2021–2044 without success** (pala left over per sign, after the best
+constant; the 78° rule leaves 22):
+
+- Published month lengths, from OCR of Sewell and Dikshit (1896), Sewell's
+  *Siddhantas and the Indian Calendar* and Warren (1825): सूर्य सिद्धान्त 76, आर्य
+  89, आर्य with Lalla's correction 91, ब्रह्म 34, शिरोमणि 110, Warren 77. The first
+  matches 2045 on to 4–5, as expected.
+- 96 variants of a Sun table printed every 1 to 15 days to whole arcminutes: 22
+  at best, no better than no rounding.
+- 168 variants of the Sun's equation, its rounding and its apogee: 21 at best.
+
+No month table was found for ग्रहलाघव, मकरन्द, तिथिचिन्तामणि or Nepali practice. More
+guessing would only find a coincidence, so this waits for a source: the
+committee's answer, a सारिणी, or Uma et al., *JAHH* 21 (2018) 202–210, which
+compares मकरन्द with others and wasn't readable from here.
+
+What to look for: the printed month-length table behind 2021–2044. Its month lengths,
 from the books, in days|ghati|pala: मेष 30|54|09, वृष 31|25|37, मिथुन 31|37|47,
 कर्क 31|29|29, सिंह 31|01|52, कन्या 30|26|49, तुला 29|54|51, वृश्चिक 29|29|39,
 धनु 29|19|43, मकर 29|25|48, कुम्भ 29|48|58, मीन 30|20|49 (each good to about 2
