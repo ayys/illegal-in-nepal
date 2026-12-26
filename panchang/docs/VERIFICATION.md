@@ -71,8 +71,9 @@ and `test_documented_month_starts` checks it.
 | 2062 जेठ | py-nepali: May 14, 2005 | **May 15, 2005** | The 2062 book prints वृषेऽर्कः 46।44 on the May 14 row with दिनमान 33।23, so its night midpoint is 46।41½ and the sankranti goes to the next day (archive.org 2062.pdf, PDF page 5) |
 | 2084–2100, 65 months | nepali-datetime | as py-nepali | Drik Panchang agrees with py-nepali (and us) in 64 of the 65; see 2093 माघ below |
 
-The future part of the nepali-datetime table (2084 on) disagrees with
-py-nepali in 65 months, nearly all by one day. Drik Panchang was checked for
+The future part of the nepali-datetime table (2084 on) disagrees with us in
+65 months, all by one day: 63 where py-nepali agrees with us, and two of 2100,
+which py-nepali doesn't cover. Drik Panchang was checked for
 every one of them. It sides with py-nepali, and with this code, in all but
 one.
 
