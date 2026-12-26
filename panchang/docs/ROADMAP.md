@@ -124,8 +124,8 @@ own database, where Claude reads them. It never says whether a reading matches
 ours, only whether your two rows fit each other. The source is
 `panchang/research/human/`; new batches go beside the first.
 
-Notes for scoring: about half the pages have no १, on purpose, and item 16's १
-belongs to कात्तिक, not असोज.
+Some pages have no १, on purpose. When scoring, check which month a १ belongs to
+from the page's heading.
 
 *Settles:* every reading so far was made by Claude, twice. This is the first
 check by a different kind of reader, on the months where a slip matters most.
