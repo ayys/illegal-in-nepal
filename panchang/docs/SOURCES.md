@@ -619,10 +619,12 @@ books, tables and online calendars.
 | 2018 पुस | 1 of 1 | supports Dec 15 (the 2020 book's era) |
 | 2004 जेठ | 1 of 1 (quoted) | supports ours |
 
-No month has more judgments a day off ours than on it. The few months whose
-only judgment is a day off (2004 असार, 2009 जेठ, 2044 पुस, 2077 मंसिर, all
-quoted dates; 2025 असोज) are 104 pala or more from their boundary, and three
-of them are months a book prints and confirms, so they are the same misprints.
+In no month with two or more judgments do those one day off ours, on either
+side, outnumber those on it. Six months have a single judgment, and it is a
+day off: 1992 and 2009 जेठ, 2004 असार, 2025 असोज, 2044 पुस and 2077 मंसिर (all
+but 2025 quoted dates). None is within 100 pala of its boundary, and books
+print and confirm the last three, so they are read as the same misprints; for
+the first three no book can say.
 `test_court_judgments` holds the file to this.
 
 So 2031 माघ, the one month a book contradicts, is settled in the generator's
