@@ -257,6 +257,21 @@ read again without it (November 2026).
   1997 चैत and the next बैशाख, 2050 चैत and the next बैशाख, and 2016's next
   बैशाख have no page. None contradicts the generator.
 
+**Read by a person.** Both readers above were Claude sessions, so a digit that
+misleads both would go unseen. On 27 December 2026 the owner of this project, a
+person, read 20 pages in a small game (`research/human/`) that shows the scan,
+marks the गते and ता. columns, and gives no expected answer. The pages are the
+months closest to a boundary (2028 साउन, 2062 जेठ, 2066 चैत, 2083 असोज, 2016
+साउन), those that depend on a fitted offset (2016 मंसिर, 2035 जेठ and माघ, 2046
+फागुन), 2031 माघ, nine whose start was only inferred, and one more. Two rows a
+page, 40 in all ([`data/month_starts_human.csv`](../data/month_starts_human.csv)):
+39 are as generated. The other is 2031 माघ, read as Wednesday the 15th, as that
+book is known to print it. The game does say when a page's two rows don't fit
+each other; that happened on item 2, and on item 5 one गते was first left as
+"can't tell". An earlier try was thrown out: the game didn't say which column's
+१ it meant, and the reader took the तिथि's. This checks the readings, not the
+books.
+
 **Direct and inferred rows.** A row is *direct* when गते १ and its ता. were
 both seen on a page. As first recorded, 733 of the first 784 were, 42 were
 *inferred* from another गते, and 9 had गते १ and its weekday but the ता.

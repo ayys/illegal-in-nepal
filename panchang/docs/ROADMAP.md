@@ -115,20 +115,15 @@ anything else into it. Repeat each year. Run the Phase 2 report in the tests.
 Ordered by how much each settles. Please don't look up our answer first: a
 blind reading is worth far more. "Can't tell" is a useful answer.
 
-## 1. Read 20 images
+## 1. Read page images (first batch done)
 
-Play the **Patro page reader**: <https://claude.ai/artifact/XFt6X5xc99oj1NsRm44Lm4>
-(private to you; phone or computer). It shows one page at a time and asks for
-the गते, वार and ता. of two rows, by tapping. Its answers are saved in the page's
-own database, where Claude reads them. It never says whether a reading matches
-ours, only whether your two rows fit each other. The source is
-`panchang/research/human/`; new batches go beside the first.
+Batch 1, 27 December 2026: 20 pages, 40 rows, 39 as we have them. The other is
+2031 माघ, where the book is known to differ. New batches go in the same game, the
+**Patro page reader**: <https://claude.ai/artifact/XFt6X5xc99oj1NsRm44Lm4>
+(source in `panchang/research/human/`).
 
-Some pages have no १, on purpose. When scoring, check which month a १ belongs to
-from the page's heading.
-
-*Settles:* every reading so far was made by Claude, twice. This is the first
-check by a different kind of reader, on the months where a slip matters most.
+*Settles:* this was the first check by a different kind of reader, on the months
+where a slip matters most.
 
 ## 2. Look at five months in the app you use
 

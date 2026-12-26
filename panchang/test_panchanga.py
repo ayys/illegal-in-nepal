@@ -621,6 +621,21 @@ class MonthStartTest(unittest.TestCase):
                     self.assertTrue(offsets.count(near) <= max(offsets.count(0), 1))
         self.assertEqual(months[2031, 10].count(0), 6)
 
+    def test_human_readings(self):
+        # data/month_starts_human.csv: rows a person read off the page images
+        # with no answer shown (docs/SOURCES.md, "Read by a person"). Each
+        # row's date and weekday follow from our start of its month, but for
+        # 2031 माघ, which the book starts a day later (margins.BOOK_DISAGREES).
+        rows = read_csv("month_starts_human.csv")
+        self.assertEqual(len(rows), 40)
+        for row in rows:
+            y, m, gate = int(row["bs_year"]), int(row["month"]), int(row["gate"])
+            day = panchanga.month_starts(y)[m - 1] + timedelta(days=gate - 1 + ((y, m) == (2031, 10)))
+            with self.subTest(item=row["item"], gate=gate):
+                self.assertEqual(day.day, int(row["date"]))
+                if row["weekday"]:
+                    self.assertEqual(day.isoweekday() % 7 + 1, int(row["weekday"]))
+
     def test_month_starts_snapshot(self):
         # Every month start from 1970 to 2100, as generated when the sankranti
         # eras were last checked against all the books and tables. A change
