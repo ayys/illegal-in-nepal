@@ -117,16 +117,15 @@ blind reading is worth far more. "Can't tell" is a useful answer.
 
 ## 1. Read 20 images
 
-`panchang/research/oldbooks/human/batch1/`, 01.jpg to 20.jpg. Three columns matter:
-the first (गते), the second (वार) and the English number at the right end (ता.).
+Play the **Patro page reader**: <https://claude.ai/artifact/XFt6X5xc99oj1NsRm44Lm4>
+(private to you; phone or computer). It shows one page at a time and asks for
+the गते, वार and ता. of two rows, by tapping. Its answers are saved in the page's
+own database, where Claude reads them. It never says whether a reading matches
+ours, only whether your two rows fit each other. The source is
+`panchang/research/human/`; new batches go beside the first.
 
-- If गते goes back to १ on the page, give me that row and the row above it, if
-  there is one: `00: १ शनि 5, before ३२ शुक्र 4`.
-- If there is no १ (about half have none, on purpose), give me the first and
-  last rows you can read clearly: `00: ७ सोम 1, २० आइत 14`.
-
-(`00` and its numbers are made up.) Item 16 is meant to show a १ of another
-month; read it like the rest.
+Notes for scoring: about half the pages have no १, on purpose, and item 16's १
+belongs to कात्तिक, not असोज.
 
 *Settles:* every reading so far was made by Claude, twice. This is the first
 check by a different kind of reader, on the months where a slip matters most.

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patro page reader</title>
+<meta name="claude:search" content="A tapping game for reading numbers off scanned pages of old Nepali printed almanacs (patro). Zoom and follow a row with a ruler, answer short questions about weekdays and dates, and collect points across twenty pages. Looks like an old almanac in paper, ink and sindoor red, with light and dark modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+/* Layout: scan above (phone) or beside (desktop) a question sheet; almanac double rules, one sindoor seal. */
+:root{
+  --paper:#f4ead5; --sheet:#fcf6e8; --ink:#27180f; --faded:#6f5a48; --rule:#b9a283;
+  --sindoor:#b1261b; --on-sindoor:#fff6ea; --marigold:#dd8b00; --leaf:#2c6a4b; --desk:#3b2c22;
+  --display:"Yatra One","Kohinoor Devanagari","Devanagari Sangam MN","Noto Serif Devanagari",serif;
+  --body:"Mukta","Kohinoor Devanagari","Devanagari Sangam MN","Noto Sans Devanagari",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1a1310; --sheet:#251b16; --ink:#f1e4cc; --faded:#b7a189; --rule:#5b4738;
+  --sindoor:#ef6a55; --on-sindoor:#230a06; --marigold:#f2a928; --leaf:#7cc7a0; --desk:#0e0a08; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#1a1310; --sheet:#251b16; --ink:#f1e4cc; --faded:#b7a189; --rule:#5b4738;
+  --sindoor:#ef6a55; --on-sindoor:#230a06; --marigold:#f2a928; --leaf:#7cc7a0; --desk:#0e0a08; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 var(--body);overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:4px double var(--sindoor)}
+h1{font:400 20px/1.2 var(--display);margin:0;color:var(--sindoor);white-space:nowrap}
+.stats{flex:1;min-width:0;font-size:13px;color:var(--faded);line-height:1.25;font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink)}
+#save.warn{color:var(--sindoor);font-weight:600}
+.icon{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;min-width:38px;height:38px;padding:0 6px;font-size:15px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#left{display:flex;flex-direction:column;min-height:0;flex:0 0 50%}
+#viewer{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--desk);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#viewer:active{cursor:grabbing}
+#scan{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-touch-callout:none}
+#band{position:absolute;left:-50%;width:200%;top:0;background:rgba(232,150,0,.22);border-top:1px solid rgba(160,30,20,.8);border-bottom:1px solid rgba(160,30,20,.8);pointer-events:none}
+.grip{position:absolute;top:0;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:2px solid #fff6ea;background:rgba(177,38,27,.82);color:#fff6ea;display:grid;place-items:center;font-size:16px;cursor:ns-resize;touch-action:none;padding:0}
+#gripMove{left:2px}#gripTilt{right:2px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#f4ead5;padding:20px;text-align:center}
+.tools{display:flex;gap:4px;padding:5px 6px;border-bottom:1px solid var(--rule);background:var(--sheet)}
+.tools button{flex:1;min-width:0;height:40px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;font-size:15px;padding:0 2px;white-space:nowrap}
+.tools .side{flex:1.7;font-weight:700;border-color:var(--sindoor)}
+.tools button[aria-pressed="true"]{background:var(--marigold);color:#27180f}
+#panel{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--sheet)}
+#q{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 10px}
+.where{font-size:13px;color:var(--faded);margin:0;display:flex;justify-content:space-between;gap:8px}
+h2{font:700 19px/1.3 var(--body);margin:2px 0 8px;text-wrap:balance}
+.hint{color:var(--faded);margin:-4px 0 8px;font-size:14px}
+.grid{display:grid;gap:4px}
+.g8{grid-template-columns:repeat(8,minmax(0,1fr))}.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.key{min-height:42px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;font-size:18px;font-weight:600;padding:2px;font-variant-numeric:tabular-nums}
+.key small{display:block;font-size:12px;font-weight:400;color:var(--faded)}
+.key.big{min-height:56px;font-size:20px}
+.key.on,.key.on small{background:var(--sindoor);color:var(--on-sindoor);border-color:var(--sindoor)}
+.key:active{transform:scale(.96)}
+.wide{grid-column:1/-1}
+.nav{display:flex;gap:6px;padding:6px 12px;border-top:1px solid var(--rule)}
+.nav button{flex:1;height:44px;border:1px solid var(--rule);background:var(--paper);border-radius:4px}
+.nav button:disabled{opacity:.4;cursor:default}
+.go{background:var(--sindoor)!important;color:var(--on-sindoor);border-color:var(--sindoor)!important;font-weight:700;font-size:18px}
+table{width:100%;border-collapse:collapse;margin:4px 0 10px;border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+td,th{border:1px solid var(--rule);padding:4px 8px;text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:13px;color:var(--faded)}
+.note{border-left:4px solid var(--leaf);padding:4px 10px;margin:0 0 10px}
+.note.look{border-color:var(--marigold)}
+label.unsure{display:flex;gap:10px;align-items:center;min-height:40px;margin-bottom:6px}
+label.unsure input{width:22px;height:22px;accent-color:var(--sindoor)}
+.lock{width:100%;min-height:54px;border-radius:4px;border:1px solid;font-family:var(--display);font-weight:400;font-size:21px}
+dialog{border:6px double var(--sindoor);background:var(--sheet);color:var(--ink);border-radius:6px;width:min(440px,94vw);max-height:90dvh;padding:14px 16px;overflow:auto}
+dialog::backdrop{background:rgba(20,10,5,.65)}
+dialog h2{font:400 24px/1.3 var(--display);color:var(--sindoor)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+.tile{aspect-ratio:1;border:1px solid var(--rule);background:var(--paper);border-radius:4px;font-size:18px;font-weight:600;position:relative;padding:0}
+.tile.done::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--sindoor)}
+.tile.done{background:color-mix(in srgb,var(--marigold) 28%,var(--paper))}
+.tile.part{border-style:dashed;border-color:var(--sindoor)}
+.tile.cur{outline:3px solid var(--sindoor);outline-offset:-1px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row button{flex:1;min-height:44px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:0 10px}
+textarea{width:100%;height:120px;margin-top:8px;background:var(--paper);color:var(--ink);font:12px/1.4 ui-monospace,monospace}
+kbd{border:1px solid var(--rule);border-radius:3px;padding:0 5px;background:var(--paper)}
+#seal{position:fixed;left:50%;top:38%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:7px double var(--sindoor);color:var(--sindoor);background:color-mix(in srgb,var(--sheet) 90%,transparent);display:grid;place-items:center;font:400 38px var(--display);pointer-events:none;opacity:0;z-index:20}
+#seal.show{animation:stamp 1.1s ease-out}
+@keyframes stamp{0%{opacity:0;transform:scale(2) rotate(-25deg)}20%{opacity:1;transform:scale(.92) rotate(-10deg)}30%{transform:scale(1) rotate(-10deg)}80%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-10deg)}}
+#toast{position:fixed;left:50%;top:56px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;width:max-content;max-width:92vw;z-index:20;pointer-events:none;text-align:center}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:60% 0;pointer-events:none;z-index:30;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+@media (min-width:860px){
+  main{flex-direction:row}
+  #left{flex:1;min-width:0}
+  #panel{flex:0 0 420px;border-left:4px double var(--sindoor)}
+  .tools{border-bottom:0;border-top:1px solid var(--rule)}
+}
+@media (max-width:420px){h1{font-size:17px}.stats{font-size:12px}}
+@media (max-height:700px) and (max-width:859px){#left{flex-basis:45%}.key{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}#seal.show{animation:fade 1.1s}.key:active{transform:none}}
+@keyframes fade{10%,80%{opacity:1}}
+@media (hover:none),(max-width:859px){.keys{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>पात्रो पढाइ</h1>
+    <div class="stats" aria-live="polite"><div id="progress">Loading…</div><div id="save"></div></div>
+    <button class="icon" id="mapBtn" aria-label="All pages">▦</button>
+    <button class="icon" id="soundBtn" aria-pressed="false" aria-label="Sound">🔇</button>
+    <button class="icon" id="helpBtn" aria-label="Help">?</button>
+  </header>
+  <main>
+    <section id="left" aria-label="Scanned page">
+      <div id="viewer">
+        <img id="scan" alt="Scanned almanac page" draggable="false">
+        <div id="band"></div>
+        <button class="grip" id="gripMove" aria-label="Drag ruler up or down">↕</button>
+        <button class="grip" id="gripTilt" aria-label="Drag to tilt ruler">⤡</button>
+        <div id="loading">Opening the page…</div>
+      </div>
+      <div class="tools">
+        <button class="side" id="gSide" aria-label="गते side">◀ गते</button>
+        <button id="zOut" aria-label="Zoom out">−</button>
+        <button id="zIn" aria-label="Zoom in">+</button>
+        <button id="tiltL" aria-label="Tilt ruler left">⟲</button>
+        <button id="tiltR" aria-label="Tilt ruler right">⟳</button>
+        <button id="rulerBtn" aria-pressed="true" aria-label="Show or hide ruler">▬</button>
+        <button id="resetBtn" aria-label="Reset view">⌂</button>
+        <button class="side" id="dSide" aria-label="Date side">ता. ▶</button>
+      </div>
+    </section>
+    <section id="panel" aria-label="Questions">
+      <div id="q"></div>
+      <div class="nav">
+        <button id="backBtn">← Back</button>
+        <button id="cantBtn">Can’t tell</button>
+        <button id="skipBtn">Skip page →</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="seal" aria-hidden="true">भयो!</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+
+<script>
+"use strict";
+const BATCH = "batch1", KEY = "patro-" + BATCH + "-v1";
+const $ = id => document.getElementById(id);
+const DEV = n => String(n).replace(/\d/g, c => "०१२३४५६७८९"[c]);
+const DAYS = [["आइतबार","आ · र","Sun"],["सोमबार","सो","Mon"],["मंगलबार","मं · भौ","Tue"],["बुधबार","बु","Wed"],["बिहीबार","बृ · वि · गु","Thu"],["शुक्रबार","शु","Fri"],["शनिबार","श","Sat"]];
+const CHEERS = ["Locked in. बधाई!","अर्को पाना! Next leaf.","One more for the pile. राम्रो!","Ink noted. धन्यवाद।","Steady going. बिस्तारै, बिस्तारै।","पाना पल्टाऔं. Turn the page.","मेहनत देखियो. Good work putting in.","चिया खाने? Or one more page."];
+let PAGES = [], cur = 0, step = "has1", typed = "", db = null, dbState = "connecting", storageOK = true;
+let S = { answers:{}, drafts:{}, pending:{}, order:[], cur:0, sound:false, ruler:true };
+
+/* ---------- storage ---------- */
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; }
+  showSave();
+}
+function showSave(){
+  const el = $("save"), waiting = Object.keys(S.pending).length, any = Object.keys(S.answers).length;
+  let text, warn = false;
+  if (db && dbState === "ok" && !waiting) text = any ? "Saved ✓" : "Ready to save";
+  else if (db && dbState === "ok") text = "Saving…";
+  else if (!storageOK) { text = "Not saved. Copy your answers (▦)"; warn = true; }
+  else if (!any) text = dbState === "connecting" ? "Connecting…" : "Saves on this device only";
+  else text = "Saved on this device only";
+  el.textContent = text; el.className = warn ? "warn" : "";
+  if ($("finSave")) $("finSave").textContent = text;
+}
+const queue = {}; let retryTimer = 0, retryWait = 3000;
+async function push(id){
+  if (!db || queue[id]) return;
+  queue[id] = true;
+  const doc = S.answers[id];
+  try {
+    await db.doc("answers/" + BATCH + "-" + id).set(doc);
+    if (S.answers[id] === doc) delete S.pending[id];
+    dbState = "ok"; retryWait = 3000; queue[id] = false; persist();
+    if (S.pending[id]) push(id);
+  } catch (e) {
+    queue[id] = false; dbState = "failed"; persist();
+    if (!["invalid_argument","revoked","not_granted","capability_disabled","capability_removed"].includes(e && e.code)) scheduleRetry();
+  }
+}
+function scheduleRetry(){
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(() => { retryWait = Math.min(retryWait * 2, 60000); connectRead(); }, retryWait);
+}
+function flush(){ Object.keys(S.pending).forEach(push); }
+async function connectRead(){
+  if (!db) return;
+  try {
+    const snap = await db.collection("answers").get();
+    let changed = false;
+    snap.docs.forEach(d => {
+      const v = d.data(); if (!v || v.batch !== BATCH) return;
+      const mine = S.answers[v.id];
+      if (!mine || String(v.saved_at) > String(mine.saved_at)) {
+        S.answers[v.id] = JSON.parse(JSON.stringify(v)); delete S.pending[v.id]; delete S.drafts[v.id];
+        if (!S.order.includes(v.id)) S.order.push(v.id);
+        changed = true;
+      }
+    });
+    S.order.sort((a,b) => String(S.answers[a]?.saved_at).localeCompare(String(S.answers[b]?.saved_at)));
+    dbState = "ok"; persist(); flush();
+    if (changed && PAGES.length) { openPage(S.answers[PAGES[cur].id] ? nextOpen(cur) : cur); }
+  } catch (e) { dbState = "failed"; persist(); scheduleRetry(); }
+}
+async function connect(){
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { dbState = "none"; showSave(); return; }
+  connectRead();
+}
+addEventListener("online", () => connectRead());
+
+/* ---------- viewer ---------- */
+const V = { s:1, x:0, y:0, ry:300, tilt:0, w:1800, h:1200 };
+const vp = $("viewer"), img = $("scan");
+const size = () => [vp.clientWidth, vp.clientHeight];
+function clampView(){
+  const [W,H] = size(), min = Math.min(W / V.w, H / V.h) * .9;
+  V.s = Math.min(4, Math.max(min, V.s));
+  const lim = (p, view, len) => Math.min(view * .6, Math.max(view * .4 - len, p));
+  V.x = lim(V.x, W, V.w * V.s); V.y = lim(V.y, H, V.h * V.s);
+}
+const rulerImgY = xi => V.ry + Math.tan(V.tilt) * (xi - V.w / 2);
+function paint(){
+  clampView();
+  img.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`;
+  const [W] = size(), show = S.ruler;
+  $("band").hidden = $("gripMove").hidden = $("gripTilt").hidden = !show;
+  if (!show) return;
+  const mid = rulerImgY((W/2 - V.x) / V.s) * V.s + V.y, hh = Math.max(14, 54 * V.s);
+  Object.assign($("band").style, { height: hh + "px", transform: `translateY(${mid - hh/2}px) rotate(${V.tilt}rad)` });
+  const off = Math.tan(V.tilt) * (W/2 - 19);
+  $("gripMove").style.transform = `translateY(${mid - off}px)`;
+  $("gripTilt").style.transform = `translateY(${mid + off}px)`;
+}
+function zoomAt(f, cx, cy){
+  const [W,H] = size(); cx = cx ?? W/2; cy = cy ?? H/2;
+  const old = V.s; V.s = Math.min(4, Math.max(Math.min(W/V.w, H/V.h) * .9, V.s * f));
+  V.x = cx - (cx - V.x) * V.s / old; V.y = cy - (cy - V.y) * V.s / old; paint();
+}
+const baseScale = () => Math.max(size()[0] / V.w, size()[0] < 600 ? .6 : .8);
+function side(which){
+  const p = PAGES[cur], [W] = size(), before = (W/2 - V.x) / V.s;
+  V.x = which === "g" ? W * .16 - p.gx * V.w * V.s : W * (W < 600 ? .8 : .85) - p.dx * V.w * V.s;
+  clampView();
+  if (S.ruler) V.y -= Math.tan(V.tilt) * ((W/2 - V.x) / V.s - before) * V.s; // stay on the same tilted row
+  paint();
+}
+function resetView(){
+  const [,H] = size(); V.s = baseScale(); V.tilt = 0; V.y = 6 - 55 * V.s; V.ry = (H * .45 - V.y) / V.s; side("g");
+}
+function loadScan(){
+  const p = PAGES[cur];
+  $("loading").hidden = false; $("loading").textContent = "Opening the page…";
+  img.style.visibility = "hidden";
+  img.onload = () => { V.w = img.naturalWidth; V.h = img.naturalHeight; img.style.width = V.w + "px"; img.style.visibility = ""; $("loading").hidden = true; resetView(); };
+  img.onerror = () => { $("loading").textContent = "This scan didn’t load. Check the connection, then tap the page number in ▦ to try again."; };
+  img.src = p.img;
+  const n = PAGES[cur+1]; if (n) new Image().src = n.img;
+}
+const pts = new Map(); let lastTap = null, gesture = null;
+const local = e => { const r = vp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+vp.addEventListener("pointerdown", e => {
+  const [x,y] = local(e), grip = e.target.closest(".grip");
+  vp.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, {x, y, sx:x, sy:y, t:Date.now(), grip:grip && grip.id});
+});
+vp.addEventListener("pointermove", e => {
+  const p = pts.get(e.pointerId); if (!p) return;
+  const [x,y] = local(e), dx = x - p.x, dy = y - p.y, [W] = size();
+  if (p.grip === "gripMove") V.ry += dy / V.s;
+  else if (p.grip === "gripTilt") {
+    const xc = (W/2 - V.x) / V.s, yc = rulerImgY(xc);
+    V.tilt = Math.max(-.12, Math.min(.12, V.tilt + Math.atan(dy / (W/2 - 19))));
+    V.ry = yc - Math.tan(V.tilt) * (xc - V.w/2);
+  } else {
+    const other = [...pts.entries()].find(([k,v]) => k !== e.pointerId && !v.grip);
+    if (other) {
+      const o = other[1], d0 = Math.hypot(p.x-o.x, p.y-o.y), d1 = Math.hypot(x-o.x, y-o.y);
+      V.x += dx/2; V.y += dy/2; if (d0 > 10) zoomAt(d1/d0, (x+o.x)/2, (y+o.y)/2);
+      gesture = "pinch";
+    } else { V.x += dx; V.y += dy; }
+  }
+  p.x = x; p.y = y; paint();
+});
+function up(e){
+  const p = pts.get(e.pointerId); if (!p) return;
+  pts.delete(e.pointerId);
+  const tap = e.type === "pointerup" && !p.grip && gesture !== "pinch" && Math.hypot(p.x-p.sx, p.y-p.sy) < 10 && Date.now() - p.t < 300;
+  if (!pts.size) gesture = null;
+  if (!tap) return;
+  if (lastTap && Date.now() - lastTap.t < 350 && Math.hypot(p.x-lastTap.x, p.y-lastTap.y) < 40) {
+    zoomAt(V.s > baseScale() * 1.6 ? baseScale() / V.s : 2, p.x, p.y); lastTap = null;
+  } else lastTap = {x:p.x, y:p.y, t:Date.now()};
+}
+vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
+vp.addEventListener("wheel", e => { e.preventDefault(); const [x,y] = local(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), x, y); }, {passive:false});
+["gesturestart","gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+let lastSize = "";
+new ResizeObserver(() => {
+  const k = size().join("x"); if (!lastSize || !img.naturalWidth) { lastSize = k; return; }
+  if (k.split("x")[0] !== lastSize.split("x")[0]) resetView(); else paint();
+  lastSize = k;
+}).observe(vp);
+const tilt = d => { const [W] = size(), xc = (W/2 - V.x) / V.s, yc = rulerImgY(xc); V.tilt = Math.max(-.12, Math.min(.12, V.tilt + d)); V.ry = yc - Math.tan(V.tilt) * (xc - V.w/2); paint(); };
+$("zIn").onclick = () => zoomAt(1.35); $("zOut").onclick = () => zoomAt(1/1.35);
+$("tiltL").onclick = () => tilt(-.006); $("tiltR").onclick = () => tilt(.006);
+$("gSide").onclick = () => side("g"); $("dSide").onclick = () => side("d");
+$("resetBtn").onclick = resetView;
+$("rulerBtn").onclick = () => {
+  S.ruler = !S.ruler; $("rulerBtn").setAttribute("aria-pressed", S.ruler);
+  if (S.ruler) V.ry = (size()[1] * .45 - V.y) / V.s;
+  persist(); paint();
+};
+
+/* ---------- questions ---------- */
+const STEPS = {
+  has1:{kind:"has1"},
+  aw:{kind:"day", title:"In the row where गते is १, what is the वार?"},
+  ad:{kind:"date", title:"Same १ row: what is the English date (ता.)?"},
+  bg:{kind:"above", title:"Now the row just above the १ row. What is its गते?"},
+  bd:{kind:"date", title:"Row just above १: its English date?"},
+  fg:{kind:"gate", title:"Pick the first row you can read clearly. What is its गते?"},
+  fw:{kind:"day", title:"First clear row: what is the वार?"},
+  fd:{kind:"date", title:"First clear row: its English date?"},
+  lg:{kind:"gate", title:"Now the last clear row. What is its गते?"},
+  lw:{kind:"day", title:"Last clear row: what is the वार?"},
+  ld:{kind:"date", title:"Last clear row: its English date?"},
+};
+const draft = () => S.drafts[PAGES[cur].id] || (S.drafts[PAGES[cur].id] = {f:{}, unsure:false, rechecked:false, first:null, step:"has1"});
+function path(f){
+  if (f.has1 === "yes") return ["has1","aw","ad","bg", ...(f.bg === "none" ? [] : ["bd"]), "review"];
+  if (f.has1 === "no") return ["has1","fg","fw","fd","lg","lw","ld","review"];
+  if (f.has1 === "cant") return ["has1","review"];
+  return ["has1"];
+}
+function result(f){
+  const v = x => x === undefined ? null : x;
+  if (f.has1 === "cant") return {status:"cant_read", rows:[]};
+  if (f.has1 === "yes") return {status:"one", rows:[f.bg === "none" ? null : {gate:v(f.bg), weekday:null, date:v(f.bd)}, {gate:1, weekday:v(f.aw), date:v(f.ad)}]};
+  return {status:"none", rows:[{gate:v(f.fg), weekday:v(f.fw), date:v(f.fd)}, {gate:v(f.lg), weekday:v(f.lw), date:v(f.ld)}]};
+}
+/* Compares the player's own readings with each other only. null = nothing to compare. */
+function fits(r){
+  if (r.status === "cant_read") return null;
+  const [a,b] = r.rows; if (!a || !b) return null;
+  const dates = n => a.date === null || b.date === null ? null :
+    b.date - a.date === n || [28,29,30,31].some(len => a.date <= len && b.date + len - a.date === n);
+  const checks = [];
+  if (r.status === "one") checks.push(dates(1)); // the १ row is the next day after the row above
+  else {
+    if (a.gate === null || b.gate === null) return null;
+    const n = b.gate - a.gate;
+    if (n <= 0) return false;
+    checks.push(a.weekday === null || b.weekday === null ? null : (b.weekday - a.weekday + 7) % 7 === n % 7, dates(n));
+  }
+  if (checks.includes(false)) return false;
+  return checks.includes(true) ? true : null;
+}
+const cantCount = a => a.status === "cant_read" ? 2 : a.rows.reduce((n,r,i) => !r ? n : n + (r.date === null) + (r.gate === null) + (r.weekday === null && !(a.status === "one" && i === 0)), 0);
+function score(){
+  let points = 0, combo = 0, best = 0, cant = 0, agreed = 0;
+  S.order.forEach(id => {
+    const a = S.answers[id]; if (!a) return;
+    const c = cantCount(a); cant += c; points += 10 + 2 * c;
+    if (a.consistent === true) { combo++; agreed++; points += 5 + 2 * Math.min(combo, 5); }
+    else if (a.consistent === false) combo = 0;
+    best = Math.max(best, combo);
+  });
+  return {points, combo, best, cant, agreed, done:Object.keys(S.answers).length};
+}
+function showStats(){
+  const s = score();
+  $("progress").innerHTML = `<b>${s.done} of ${PAGES.length}</b> done · <b>${s.points}</b> pts${s.combo > 1 ? ` · combo ×${s.combo}` : ""}`;
+}
+function nextOpen(from){
+  for (let i = 1; i <= PAGES.length; i++) { const j = (from + i) % PAGES.length; if (!S.answers[PAGES[j].id]) return j; }
+  return from;
+}
+function fieldsFrom(a){
+  const n = x => x === null ? null : x;
+  if (a.status === "cant_read") return {has1:"cant"};
+  const [p,q] = a.rows;
+  if (a.status === "one") return p ? {has1:"yes", aw:n(q.weekday), ad:n(q.date), bg:p.gate, bd:p.date} : {has1:"yes", aw:q.weekday, ad:q.date, bg:"none"};
+  return {has1:"no", fg:p.gate, fw:p.weekday, fd:p.date, lg:q.gate, lw:q.weekday, ld:q.date};
+}
+function openPage(i){
+  const changed = i !== cur || !img.getAttribute("src");
+  cur = i; S.cur = i; typed = "";
+  const id = PAGES[i].id, a = S.answers[id];
+  if (a && !S.drafts[id]) S.drafts[id] = {f:fieldsFrom(a), unsure:a.unsure, rechecked:a.rechecked, first:a.first_attempt, step:"review"};
+  step = draft().step;
+  if (!path(draft().f).includes(step)) step = "has1";
+  if (changed) loadScan();
+  persist(); render();
+}
+function go(s){
+  const d = draft(); step = s; d.step = s; typed = "";
+  if (s === "review") {
+    const r = result(d.f);
+    if (!d.first) d.first = r;
+    if (fits(r) === false && d.kept !== JSON.stringify(r)) step = d.step = "mismatch";
+  }
+  persist(); render();
+}
+function answer(value){
+  const d = draft(), f = d.f;
+  if (step === "has1" && f.has1 !== value) d.f = {has1:value}; else d.f[step] = value;
+  blip(520);
+  const p = path(d.f); go(p[p.indexOf(step) + 1]);
+}
+function back(){
+  if (!PAGES.length) return;
+  const p = path(draft().f);
+  const i = step === "review" || step === "mismatch" ? p.length - 1 : p.indexOf(step);
+  if (i > 0) go(p[i-1]);
+}
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const k in attrs) if (k.startsWith("on")) n[k] = attrs[k]; else if (attrs[k] !== null && attrs[k] !== false) n.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  n.append(...kids.filter(x => x !== null && x !== undefined));
+  return n;
+}
+function key(value, label, sub, cls){
+  const on = draft().f[step] === value;
+  return el("button", {class:"key " + (cls || "") + (on ? " on" : ""), "aria-pressed":on, onclick:() => answer(value)}, label, sub ? el("small", {}, sub) : null);
+}
+const range = (n, fn) => Array.from({length:n}, (_,i) => fn(i+1));
+const dayName = w => w === null ? "?" : DAYS[w-1][0];
+function summary(r){
+  const rows = r.rows.map((x,i) => {
+    const name = r.status === "one" ? (i ? "१ row" : "Row above") : (i ? "Last clear" : "First clear");
+    if (!x) return el("tr", {}, el("th", {}, name), el("td", {colspan:"3"}, "No row above"));
+    return el("tr", {}, el("th", {}, name), el("td", {}, x.gate === null ? "?" : DEV(x.gate)),
+      el("td", {}, r.status === "one" && !i ? "–" : dayName(x.weekday)), el("td", {}, x.date === null ? "?" : String(x.date)));
+  });
+  return el("table", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "गते"), el("th", {}, "वार"), el("th", {}, "ता.")), ...rows);
+}
+function render(){
+  const q = $("q"), p = PAGES[cur], d = draft(), meta = STEPS[step], locked = S.answers[p.id];
+  showStats();
+  const out = [el("p", {class:"where"}, el("span", {}, `Page ${cur+1} of ${PAGES.length}`), el("span", {}, `${locked ? "Locked in · " : ""}book ${p.book}, p. ${p.page}`))];
+  const title = t => out.push(el("h2", {}, t));
+  if (step === "has1") {
+    title("Can you see a row where गते is १?");
+    out.push(el("p", {class:"hint"}, "गते is the first column. Scroll the page from top to bottom."),
+      el("div", {class:"grid g2"}, key("yes","Yes, देखेँ",null,"big"), key("no","No, छैन",null,"big"), key("cant","Can’t read this page",null,"big wide")));
+  } else if (meta) {
+    title(meta.title);
+    if (meta.kind === "day") out.push(el("div", {class:"grid g2"}, ...DAYS.map((x,i) => key(i+1, x[0], `${x[1]} · ${x[2]}`, i === 6 ? "wide" : ""))));
+    if (meta.kind === "date") out.push(el("div", {class:"grid g7"}, ...range(31, n => key(n, String(n)))));
+    if (meta.kind === "gate") out.push(el("div", {class:"grid g8"}, ...range(32, n => key(n, DEV(n)))));
+    if (meta.kind === "above") out.push(el("div", {class:"grid g4"}, ...[29,30,31,32].map(n => key(n, DEV(n), null, "big")), key("none","No row above",null,"wide")));
+  } else if (step === "mismatch") {
+    title("These two rows don’t fit each other. Look again?");
+    out.push(summary(result(d.f)), el("p", {class:"note look"}, "The ruler can help you stay on one row. Keeping your reading is fine too."),
+      el("div", {class:"grid g2"},
+        el("button", {class:"key big", onclick:() => { d.rechecked = true; go(path(d.f)[1]); }}, "Look again"),
+        el("button", {class:"key big", onclick:() => { d.kept = JSON.stringify(result(d.f)); go("review"); }}, "Keep it anyway")));
+  } else {
+    const r = result(d.f), c = fits(r);
+    title(r.status === "cant_read" ? "Marked as a page you can’t read" : "Your reading");
+    if (r.status !== "cant_read") out.push(summary(r));
+    const combo = score().combo + (locked ? 0 : 1);
+    out.push(el("p", {class:"note" + (c === false ? " look" : "")},
+      c === true ? `The two rows agree with each other.${!locked && combo > 1 ? ` Combo ×${combo} waiting.` : ""}` :
+      c === false ? "Keeping the rows as you read them." :
+      r.status === "cant_read" ? "Saying so is useful. It earns points too." : "Nothing to compare here, and that’s fine."));
+    const box = el("input", {type:"checkbox", id:"unsure", onchange:e => { d.unsure = e.target.checked; persist(); }});
+    box.checked = d.unsure;
+    out.push(el("label", {class:"unsure", for:"unsure"}, box, "I’m unsure about this one"),
+      el("button", {class:"lock go", onclick:lock}, locked ? "Lock in again" : "Lock it in"));
+  }
+  q.replaceChildren(...out); q.scrollTop = 0;
+  $("backBtn").disabled = step === "has1";
+  $("cantBtn").disabled = !meta;
+  $("skipBtn").textContent = locked ? "Next page →" : "Skip page →";
+}
+function lock(){
+  const d = draft(), id = PAGES[cur].id, r = result(d.f), was = score().done;
+  S.answers[id] = {batch:BATCH, id, status:r.status, rows:r.rows, unsure:!!d.unsure, consistent:fits(r), first_attempt:d.first || r, rechecked:!!d.rechecked, saved_at:new Date().toISOString()};
+  S.pending[id] = true;
+  if (!S.order.includes(id)) S.order.push(id);
+  delete S.drafts[id];
+  persist(); push(id);
+  stamp(); petals(14);
+  blip(660); setTimeout(() => blip(880), 110);
+  const s = score(), all = s.done === PAGES.length;
+  if (all && was < PAGES.length) { openPage(cur); petals(120); return finale(); }
+  toast(s.done === PAGES.length / 2 && was < s.done ? "आधा पुगियो! Halfway there." : CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  openPage(all ? (cur + 1) % PAGES.length : nextOpen(cur));
+}
+
+/* ---------- extras ---------- */
+let toastTimer;
+function toast(t){ $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 2200); }
+function stamp(){ const s = $("seal"); s.classList.remove("show"); void s.offsetWidth; s.classList.add("show"); }
+function petals(n){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < n; i++) {
+    const p = el("i", {class:"petal"});
+    p.style.cssText = `left:${Math.random()*100}vw;background:${["#e8930c","#f6b81f","#b1261b"][i%3]};animation-duration:${1.4+Math.random()*1.8}s;animation-delay:${Math.random()*(n>50?1.5:.2)}s;--dx:${Math.random()*160-80}px`;
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }
+}
+let audio;
+function blip(freq){
+  if (!S.sound) return;
+  try {
+    audio = audio || new AudioContext(); audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq; g.gain.setValueAtTime(.08, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .15);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .16);
+  } catch (e) {}
+}
+function soundLabel(){ $("soundBtn").textContent = S.sound ? "🔊" : "🔇"; $("soundBtn").setAttribute("aria-pressed", S.sound); }
+function openDialog(...kids){
+  const dlg = $("dlg");
+  dlg.replaceChildren(...kids.filter(Boolean)); if (!dlg.open) dlg.showModal();
+}
+const closeBtn = label => el("button", {onclick:() => $("dlg").close()}, label || "Close");
+function copyControls(){
+  const area = el("textarea", {id:"dump", readonly:true, hidden:true, "aria-label":"Your answers as JSON"});
+  const msg = el("p", {class:"hint", role:"status"});
+  const btn = el("button", {onclick:async () => {
+    const json = JSON.stringify({batch:BATCH, answers:PAGES.map(p => S.answers[p.id]).filter(Boolean)});
+    area.value = json; area.hidden = false;
+    try { await navigator.clipboard.writeText(json); msg.textContent = "Copied. Paste it into a message to send it."; }
+    catch (e) { area.select(); msg.textContent = "Copying was blocked. Select the text below and copy it."; }
+  }}, "Copy my answers");
+  return {btn, extra:[msg, area]};
+}
+function showMap(){
+  const c = copyControls();
+  openDialog(el("h2", {}, "All pages"),
+    el("div", {class:"map"}, ...PAGES.map((p,i) => {
+      const a = S.answers[p.id], part = !a && S.drafts[p.id]?.f.has1;
+      return el("button", {class:`tile${a ? " done" : ""}${part ? " part" : ""}${i === cur ? " cur" : ""}`, "aria-label":`Page ${i+1}, ${a ? "locked in" : part ? "started" : "not done"}`,
+        onclick:() => { $("dlg").close(); if (i === cur && !img.naturalWidth) loadScan(); openPage(i); }}, String(i+1));
+    })),
+    el("p", {class:"hint"}, "Red dot: locked in. Dashed: started. Tap any page to open or change it."),
+    el("div", {class:"row"}, c.btn, closeBtn()), ...c.extra);
+}
+function finale(){
+  const s = score(), c = copyControls();
+  openDialog(el("h2", {}, "सबै भयो! All pages read"),
+    el("p", {}, "धन्यवाद। Thank you for sitting with these old pages."),
+    el("table", {}, ...[["Pages locked in",s.done],["Points",s.points],["Best combo","×"+s.best],["Pages where rows agreed",s.agreed],["Honest “can’t tell”s",s.cant]].map(([a,b]) => el("tr", {}, el("th", {}, a), el("td", {}, String(b))))),
+    el("p", {class:"hint", id:"finSave"}, $("save").textContent),
+    el("div", {class:"row"}, c.btn, el("button", {onclick:showMap}, "Check pages"), closeBtn()), ...c.extra);
+}
+function help(){
+  const k = (a,b) => el("tr", {}, el("th", {}, ...a.split(" ").map(x => el("kbd", {}, x))), el("td", {}, b));
+  openDialog(el("h2", {}, "How to read a page"),
+    el("p", {}, "Drag to move, pinch or scroll to zoom, double-tap to zoom in. “◀ गते” and “ता. ▶” hop across the table. Drag ↕ to lay the ruler on a row, and ⤡ to tilt it along a slanted one."),
+    el("p", {class:"hint"}, "Points are for finishing pages, rows that agree with each other, and saying “can’t tell” when you can’t."),
+    el("table", {class:"keys"}, k("1–7","Weekday, Sunday to Saturday"), k("Y N","Yes or no"), k("0–9 Enter","Type a date or गते"), k("Enter","Lock it in"), k("Backspace","Back"), k("C","Can’t tell"), k("G D","गते side, date side"), k("+ −","Zoom")),
+    el("div", {class:"row"}, closeBtn("Start reading")));
+}
+// Mouse clicks leave focus alone, so Enter keeps meaning "lock it in"; Tab still focuses buttons.
+addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
+$("mapBtn").onclick = () => PAGES.length && showMap();
+$("helpBtn").onclick = help;
+$("soundBtn").onclick = () => { S.sound = !S.sound; soundLabel(); persist(); blip(700); };
+$("backBtn").onclick = back;
+$("cantBtn").onclick = () => { if (STEPS[step]) answer(step === "has1" ? "cant" : null); };
+$("skipBtn").onclick = () => openPage(S.answers[PAGES[cur].id] ? (cur+1) % PAGES.length : nextOpen(cur));
+
+addEventListener("keydown", e => {
+  if (!PAGES.length || $("dlg").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), kind = STEPS[step]?.kind;
+  if (k === "enter" && !typed && e.target.matches("button:focus-visible,input:focus-visible")) return; // keyboard-focused control does its own thing
+  if (k === "enter") e.preventDefault();
+  if (k === "backspace") { e.preventDefault(); if (typed) typed = typed.slice(0,-1); else back(); return; }
+  if (k === "g") return side("g");
+  if (k === "d") return side("d");
+  if (k === "+" || k === "=") return zoomAt(1.35);
+  if (k === "-") return zoomAt(1/1.35);
+  if (k === "?") return help();
+  if (k === "c" && kind) return $("cantBtn").click();
+  if (kind === "has1" && (k === "y" || k === "n")) return answer(k === "y" ? "yes" : "no");
+  if (kind === "day" && /^[1-7]$/.test(k)) return answer(+k);
+  if (kind === "above" && k === "n") return answer("none");
+  if (kind === "date" || kind === "gate" || kind === "above") {
+    const min = kind === "above" ? 29 : 1, max = kind === "date" ? 31 : 32;
+    if (/^\d$/.test(k)) {
+      typed = (typed + k).slice(-2);
+      const n = +typed;
+      if (typed.length === 2 || n * 10 > max) { typed = ""; if (n >= min && n <= max) answer(n); }
+      else toast(`${n}… press Enter, or type another digit`);
+    } else if (k === "enter" && typed) { const n = +typed; typed = ""; if (n >= min && n <= max) answer(n); }
+    return;
+  }
+  if (k === "enter" && step === "review") lock();
+});
+
+/* ---------- start ---------- */
+async function start(hot){
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { storageOK = false; }
+  Object.assign(S, hot && hot.S ? hot.S : saved);
+  window.claude?.hot?.snapshot?.(() => ({S}));
+  soundLabel(); $("rulerBtn").setAttribute("aria-pressed", S.ruler);
+  try {
+    const res = await fetch("batches/" + BATCH + ".json");
+    if (!res.ok) throw new Error(res.status);
+    PAGES = await res.json();
+  } catch (e) {
+    $("progress").textContent = "The page list didn’t load.";
+    $("loading").textContent = "Couldn’t load the page list. Check the connection and reload.";
+    return;
+  }
+  openPage(Math.min(S.cur || 0, PAGES.length - 1));
+  if (!saved && !(hot && hot.S)) help();
+  connect();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
