@@ -41,6 +41,11 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 #viewer:active{cursor:grabbing}
 #scan{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-touch-callout:none}
 #band{position:absolute;left:-50%;width:200%;top:0;background:rgba(232,150,0,.22);border-top:1px solid rgba(160,30,20,.8);border-bottom:1px solid rgba(160,30,20,.8);pointer-events:none}
+#col{position:absolute;top:0;bottom:0;border:3px solid;border-width:0 3px;pointer-events:none}
+#col span{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1px 10px;border-radius:0 0 6px 6px;color:#fff6ea;font-weight:700;font-size:15px}
+#col.g{border-color:#b1261b;background:rgba(177,38,27,.13)}#col.g span{background:#b1261b}
+#col.d{border-color:#1b5fa8;background:rgba(27,95,168,.15)}#col.d span{background:#1b5fa8}
+.mini td.g{background:#b1261b;color:#fff6ea}.mini td.d{background:#1b5fa8;color:#fff6ea}.mini td{padding:3px 4px}
 .grip{position:absolute;top:0;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:2px solid #fff6ea;background:rgba(177,38,27,.82);color:#fff6ea;display:grid;place-items:center;font-size:16px;cursor:ns-resize;touch-action:none;padding:0}
 #gripMove{left:2px}#gripTilt{right:2px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:#f4ead5;padding:20px;text-align:center}
@@ -119,6 +124,7 @@ kbd{border:1px solid var(--rule);border-radius:3px;padding:0 5px;background:var(
     <section id="left" aria-label="Scanned page">
       <div id="viewer">
         <img id="scan" alt="Scanned almanac page" draggable="false">
+        <div id="col"><span></span></div>
         <div id="band"></div>
         <button class="grip" id="gripMove" aria-label="Drag ruler up or down">↕</button>
         <button class="grip" id="gripTilt" aria-label="Drag to tilt ruler">⤡</button>
@@ -151,7 +157,7 @@ kbd{border:1px solid var(--rule);border-radius:3px;padding:0 5px;background:var(
 
 <script>
 "use strict";
-const BATCH = "batch1", KEY = "patro-" + BATCH + "-v1";
+const BATCH = "batch1", KEY = "patro-" + BATCH + "-v2";
 const $ = id => document.getElementById(id);
 const DEV = n => String(n).replace(/\d/g, c => "०१२३४५६७८९"[c]);
 const DAYS = [["आइतबार","आ · र","Sun"],["सोमबार","सो","Mon"],["मंगलबार","मं · भौ","Tue"],["बुधबार","बु","Wed"],["बिहीबार","बृ · वि · गु","Thu"],["शुक्रबार","शु","Fri"],["शनिबार","श","Sat"]];
@@ -232,10 +238,17 @@ function clampView(){
   V.x = lim(V.x, W, V.w * V.s); V.y = lim(V.y, H, V.h * V.s);
 }
 const rulerImgY = xi => V.ry + Math.tan(V.tilt) * (xi - V.w / 2);
+const colX = (ends, y) => (ends[0] + (ends[1] - ends[0]) * Math.min(1, Math.max(0, y / V.h))) * V.w;
 function paint(){
   clampView();
   img.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`;
-  const [W] = size(), show = S.ruler;
+  const [W] = size(), show = S.ruler, pg = PAGES[cur];
+  if (pg) { // the column being asked about, leaning as the scan does
+    const d = STEPS[step]?.kind === "date", y = (size()[1]/2 - V.y) / V.s, ends = d ? pg.d : pg.g;
+    const w = (d ? pg.dw : pg.gw) * V.w * V.s, lean = Math.atan((ends[1] - ends[0]) * V.w / V.h);
+    $("col").className = d ? "d" : "g"; $("col").firstChild.textContent = d ? "ता." : "गते";
+    Object.assign($("col").style, {width:w + "px", left:colX(ends, y) * V.s + V.x - w/2 + "px", transform:`skewX(${lean}rad)`});
+  }
   $("band").hidden = $("gripMove").hidden = $("gripTilt").hidden = !show;
   if (!show) return;
   const mid = rulerImgY((W/2 - V.x) / V.s) * V.s + V.y, hh = Math.max(14, 54 * V.s);
@@ -251,8 +264,8 @@ function zoomAt(f, cx, cy){
 }
 const baseScale = () => Math.max(size()[0] / V.w, size()[0] < 600 ? .6 : .8);
 function side(which){
-  const p = PAGES[cur], [W] = size(), before = (W/2 - V.x) / V.s;
-  V.x = which === "g" ? W * .16 - p.gx * V.w * V.s : W * (W < 600 ? .8 : .85) - p.dx * V.w * V.s;
+  const p = PAGES[cur], [W,H] = size(), before = (W/2 - V.x) / V.s, y = (H/2 - V.y) / V.s;
+  V.x = which === "g" ? W * .2 - colX(p.g, y) * V.s : W * .8 - colX(p.d, y) * V.s;
   clampView();
   if (S.ruler) V.y -= Math.tan(V.tilt) * ((W/2 - V.x) / V.s - before) * V.s; // stay on the same tilted row
   paint();
@@ -327,20 +340,22 @@ $("rulerBtn").onclick = () => {
 /* ---------- questions ---------- */
 const STEPS = {
   has1:{kind:"has1"},
-  aw:{kind:"day", title:"In the row where गते is १, what is the वार?"},
-  ad:{kind:"date", title:"Same १ row: what is the English date (ता.)?"},
-  bg:{kind:"above", title:"Now the row just above the १ row. What is its गते?"},
-  bd:{kind:"date", title:"Row just above १: its English date?"},
-  fg:{kind:"gate", title:"Pick the first row you can read clearly. What is its गते?"},
+  aw:{kind:"day", title:"In that row, what is the वार, just right of the red column?"},
+  ad:{kind:"date", title:"Same row, blue column: which number is in it?"},
+  bg:{kind:"above", title:"Row just above it: which number is in the red गते column?"},
+  bd:{kind:"date", title:"Row above: which number is in the blue column?"},
+  cg:{kind:"gate", title:"Then the row just below the १: which number is in the red गते column?"},
+  cd:{kind:"date", title:"Row below: which number is in the blue column?"},
+  fg:{kind:"gate", title:"Pick the first row you can read clearly. Its गते, in the red column?"},
   fw:{kind:"day", title:"First clear row: what is the वार?"},
-  fd:{kind:"date", title:"First clear row: its English date?"},
-  lg:{kind:"gate", title:"Now the last clear row. What is its गते?"},
+  fd:{kind:"date", title:"First clear row: which number is in the blue column?"},
+  lg:{kind:"gate", title:"Now the last clear row. Its गते, in the red column?"},
   lw:{kind:"day", title:"Last clear row: what is the वार?"},
-  ld:{kind:"date", title:"Last clear row: its English date?"},
+  ld:{kind:"date", title:"Last clear row: which number is in the blue column?"},
 };
 const draft = () => S.drafts[PAGES[cur].id] || (S.drafts[PAGES[cur].id] = {f:{}, unsure:false, rechecked:false, first:null, step:"has1"});
 function path(f){
-  if (f.has1 === "yes") return ["has1","aw","ad","bg", ...(f.bg === "none" ? [] : ["bd"]), "review"];
+  if (f.has1 === "yes") return ["has1","aw","ad","bg", ...(f.bg === "none" ? ["cg","cd"] : ["bd"]), "review"];
   if (f.has1 === "no") return ["has1","fg","fw","fd","lg","lw","ld","review"];
   if (f.has1 === "cant") return ["has1","review"];
   return ["has1"];
@@ -348,17 +363,19 @@ function path(f){
 function result(f){
   const v = x => x === undefined ? null : x;
   if (f.has1 === "cant") return {status:"cant_read", rows:[]};
-  if (f.has1 === "yes") return {status:"one", rows:[f.bg === "none" ? null : {gate:v(f.bg), weekday:null, date:v(f.bd)}, {gate:1, weekday:v(f.aw), date:v(f.ad)}]};
+  if (f.has1 === "yes") return {status:"one", rows:[f.bg === "none" ? null : {gate:v(f.bg), weekday:null, date:v(f.bd)}, {gate:1, weekday:v(f.aw), date:v(f.ad)}, ...(f.bg === "none" ? [{gate:v(f.cg), weekday:null, date:v(f.cd)}] : [])]};
   return {status:"none", rows:[{gate:v(f.fg), weekday:v(f.fw), date:v(f.fd)}, {gate:v(f.lg), weekday:v(f.lw), date:v(f.ld)}]};
 }
 /* Compares the player's own readings with each other only. null = nothing to compare. */
 function fits(r){
   if (r.status === "cant_read") return null;
-  const [a,b] = r.rows; if (!a || !b) return null;
+  const below = r.status === "one" && !r.rows[0] && r.rows[2];
+  const [a,b] = below ? [r.rows[1], below] : r.rows; if (!a || !b) return null;
   const dates = n => a.date === null || b.date === null ? null :
     b.date - a.date === n || [28,29,30,31].some(len => a.date <= len && b.date + len - a.date === n);
   const checks = [];
-  if (r.status === "one") checks.push(dates(1)); // the १ row is the next day after the row above
+  if (below) checks.push(below.gate === null ? null : below.gate === 2, dates(1));
+  else if (r.status === "one") checks.push(dates(1)); // the १ row is the next day after the row above
   else {
     if (a.gate === null || b.gate === null) return null;
     const n = b.gate - a.gate;
@@ -368,7 +385,7 @@ function fits(r){
   if (checks.includes(false)) return false;
   return checks.includes(true) ? true : null;
 }
-const cantCount = a => a.status === "cant_read" ? 2 : a.rows.reduce((n,r,i) => !r ? n : n + (r.date === null) + (r.gate === null) + (r.weekday === null && !(a.status === "one" && i === 0)), 0);
+const cantCount = a => a.status === "cant_read" ? 2 : a.rows.reduce((n,r,i) => !r ? n : n + (r.date === null) + (r.gate === null) + (r.weekday === null && !(a.status === "one" && i !== 1)), 0);
 function score(){
   let points = 0, combo = 0, best = 0, cant = 0, agreed = 0;
   S.order.forEach(id => {
@@ -392,7 +409,7 @@ function fieldsFrom(a){
   const n = x => x === null ? null : x;
   if (a.status === "cant_read") return {has1:"cant"};
   const [p,q] = a.rows;
-  if (a.status === "one") return p ? {has1:"yes", aw:n(q.weekday), ad:n(q.date), bg:p.gate, bd:p.date} : {has1:"yes", aw:q.weekday, ad:q.date, bg:"none"};
+  if (a.status === "one") return p ? {has1:"yes", aw:n(q.weekday), ad:n(q.date), bg:p.gate, bd:p.date} : {has1:"yes", aw:q.weekday, ad:q.date, bg:"none", cg:a.rows[2]?.gate, cd:a.rows[2]?.date};
   return {has1:"no", fg:p.gate, fw:p.weekday, fd:p.date, lg:q.gate, lw:q.weekday, ld:q.date};
 }
 function openPage(i){
@@ -440,10 +457,10 @@ const range = (n, fn) => Array.from({length:n}, (_,i) => fn(i+1));
 const dayName = w => w === null ? "?" : DAYS[w-1][0];
 function summary(r){
   const rows = r.rows.map((x,i) => {
-    const name = r.status === "one" ? (i ? "१ row" : "Row above") : (i ? "Last clear" : "First clear");
+    const name = r.status === "one" ? ["Row above","१ row","Row below"][i] : (i ? "Last clear" : "First clear");
     if (!x) return el("tr", {}, el("th", {}, name), el("td", {colspan:"3"}, "No row above"));
     return el("tr", {}, el("th", {}, name), el("td", {}, x.gate === null ? "?" : DEV(x.gate)),
-      el("td", {}, r.status === "one" && !i ? "–" : dayName(x.weekday)), el("td", {}, x.date === null ? "?" : String(x.date)));
+      el("td", {}, r.status === "one" && i !== 1 ? "–" : dayName(x.weekday)), el("td", {}, x.date === null ? "?" : String(x.date)));
   });
   return el("table", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "गते"), el("th", {}, "वार"), el("th", {}, "ता.")), ...rows);
 }
@@ -453,13 +470,13 @@ function render(){
   const out = [el("p", {class:"where"}, el("span", {}, `Page ${cur+1} of ${PAGES.length}`), el("span", {}, `${locked ? "Locked in · " : ""}book ${p.book}, p. ${p.page}`))];
   const title = t => out.push(el("h2", {}, t));
   if (step === "has1") {
-    title("Can you see a row where गते is १?");
-    out.push(el("p", {class:"hint"}, "गते is the first column. Scroll the page from top to bottom."),
+    title("Is there a १ anywhere in the red गते column?");
+    out.push(el("p", {class:"hint"}, "Only the red column counts. Drag up to see the whole page, then lay the ruler on that row."),
       el("div", {class:"grid g2"}, key("yes","Yes, देखेँ",null,"big"), key("no","No, छैन",null,"big"), key("cant","Can’t read this page",null,"big wide")));
   } else if (meta) {
     title(meta.title);
     if (meta.kind === "day") out.push(el("div", {class:"grid g2"}, ...DAYS.map((x,i) => key(i+1, x[0], `${x[1]} · ${x[2]}`, i === 6 ? "wide" : ""))));
-    if (meta.kind === "date") out.push(el("div", {class:"grid g7"}, ...range(31, n => key(n, String(n)))));
+    if (meta.kind === "date") out.push(el("div", {class:"grid g7"}, ...range(31, n => key(n, String(n), DEV(n)))));
     if (meta.kind === "gate") out.push(el("div", {class:"grid g8"}, ...range(32, n => key(n, DEV(n)))));
     if (meta.kind === "above") out.push(el("div", {class:"grid g4"}, ...[29,30,31,32].map(n => key(n, DEV(n), null, "big")), key("none","No row above",null,"wide")));
   } else if (step === "mismatch") {
@@ -483,6 +500,7 @@ function render(){
       el("button", {class:"lock go", onclick:lock}, locked ? "Lock in again" : "Lock it in"));
   }
   q.replaceChildren(...out); q.scrollTop = 0;
+  if (meta && img.naturalWidth && $("loading").hidden) side(meta.kind === "date" ? "d" : "g");
   $("backBtn").disabled = step === "has1";
   $("cantBtn").disabled = !meta;
   $("skipBtn").textContent = locked ? "Next page →" : "Skip page →";
@@ -565,6 +583,9 @@ function help(){
   const k = (a,b) => el("tr", {}, el("th", {}, ...a.split(" ").map(x => el("kbd", {}, x))), el("td", {}, b));
   openDialog(el("h2", {}, "How to read a page"),
     el("p", {}, "Drag to move, pinch or scroll to zoom, double-tap to zoom in. “◀ गते” and “ता. ▶” hop across the table. Drag ↕ to lay the ruler on a row, and ⤡ to tilt it along a slanted one."),
+    el("p", {}, "Only two columns matter: गते on the left, marked red, and the date (ता.) on the right, marked blue. The date is in English or Nepali digits. Many pages also have a १ in the ति. column. Ignore that one."),
+    el("table", {class:"mini"}, ...[["ग.","वा.","ति.","…","ता."],["३१","श","१३","…","4"],["१","आ","१४","…","5"],["२","सो","१५","…","6"]].map((r,i) => el("tr", {}, ...r.map((c,j) => el(i ? "td" : "th", {class:j === 0 ? "g" : j === 4 ? "d" : null}, c))))),
+    el("p", {class:"hint"}, "Made-up example: the १ row is आइतबार, 5."),
     el("p", {class:"hint"}, "Points are for finishing pages, rows that agree with each other, and saying “can’t tell” when you can’t."),
     el("table", {class:"keys"}, k("1–7","Weekday, Sunday to Saturday"), k("Y N","Yes or no"), k("0–9 Enter","Type a date or गते"), k("Enter","Lock it in"), k("Backspace","Back"), k("C","Can’t tell"), k("G D","गते side, date side"), k("+ −","Zoom")),
     el("div", {class:"row"}, closeBtn("Start reading")));
@@ -610,8 +631,9 @@ addEventListener("keydown", e => {
 async function start(hot){
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { storageOK = false; }
+  if (!hot || hot.key !== KEY) hot = null; // state of an older version of the game
   Object.assign(S, hot && hot.S ? hot.S : saved);
-  window.claude?.hot?.snapshot?.(() => ({S}));
+  window.claude?.hot?.snapshot?.(() => ({S, key:KEY}));
   soundLabel(); $("rulerBtn").setAttribute("aria-pressed", S.ruler);
   try {
     const res = await fetch("batches/" + BATCH + ".json");
