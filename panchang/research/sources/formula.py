@@ -34,12 +34,16 @@ NONE = (0.0,) * 12
 MODELS = {
     "0 numbers: no offsets": [(1975, NONE)],
     "1 number: -26.8 pala to 2059": [(1975, udayantara(-26.8, 0)), (2060, NONE)],
-    "2 numbers: constant and udayantara to 2020, constant 2045-2059":
+    "2 numbers: constant and udayantara to 2020, none 2021-2044, constant 2045-2059":
         [(1975, udayantara(-26.9, -25.4)), (2021, NONE), (2045, udayantara(-26.9, 0)), (2060, NONE)],
     "5 numbers: the same, and a first harmonic 2021-2044":
         [(1975, udayantara(-26.9, -25.4)), (2021, harmonic(-45.7, -11.8, -108.8)),
          (2045, udayantara(-26.9, 0)), (2060, NONE)],
 }
+
+
+# Months with at least three documents of the time on our day (SOURCES.md).
+DOCUMENTED = [(1977, 2), (1977, 7), (1977, 10), (1981, 12), (1989, 8), (2004, 2), (2004, 7)]
 
 
 def read(name: str) -> list:
@@ -78,6 +82,7 @@ def main() -> None:
         print(name)
         print("  books missed:", [k for k in book if got[k] != book[k]] or 0, " tables to 2083:", tables)
         print("  judged months lost:", [k for k, n in agree.items() if n >= 2 and got[k] != now[k]] or 0)
+        print("  documented months lost:", [k for k in DOCUMENTED if got[k] != now[k]] or 0)
         print("  differs from today:", [k for k in got if got[k] != now[k]] or 0)
 
 
